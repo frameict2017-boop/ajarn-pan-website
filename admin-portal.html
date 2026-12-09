@@ -37,7 +37,7 @@
     <header class="navbar">
       <div class="container nav-content">
         <div class="brand">
-          <span class="brand-symbol">❖</span>
+          <span class="brand-symbol">&#10070;</span>
           <span>แผงควบคุมแอดมิน (อัปเดตสด)</span>
         </div>
         <nav class="nav-links">
@@ -53,7 +53,7 @@
         <div class="card admin-banner">
           <div>
             <h2>แก้ไขและเพิ่มข้อมูลเว็บไซต์แบบเห็นผลทันที</h2>
-            <p class="muted small">ทุกหมวดสามารถเพิ่ม แก้ไข และลบได้อิสระ ระบบจะบันทึกขึ้นฐานข้อมูลกลางและอัปเดตหน้าเว็บจริงทันที</p>
+            <p class="muted small">ทุกหมวดสามารถเพิ่ม แก้ไขรายการเดิมได้ทันทีโดยไม่ต้องลบ และลบได้อิสระ</p>
           </div>
           <button type="button" id="save-all-profile-btn" class="btn-gold">บันทึกข้อมูลหลักทันที</button>
         </div>
@@ -96,9 +96,9 @@
           <input type="text" id="f-subtitle" />
         </section>
 
-        <!-- 2. เพิ่ม / ลบ รายชื่อแอดมิน -->
+        <!-- 2. เพิ่ม / แก้ไข / ลบ รายชื่อแอดมิน -->
         <section class="card admin-panel">
-          <h3>2. รายชื่อแอดมินผู้ประสานงาน (เพิ่ม / ลบ ได้อิสระ)</h3>
+          <h3>2. รายชื่อแอดมินผู้ประสานงาน (เพิ่ม / แก้ไข / ลบ ได้อิสระ)</h3>
           <form id="form-add-adm" class="form-grid-3">
             <input type="text" id="adm-name" placeholder="ชื่อแอดมิน เช่น แอดมินบูม" required />
             <input type="text" id="adm-phone" placeholder="เบอร์โทร เช่น 081-5642155" required />
@@ -108,9 +108,9 @@
           <div id="list-adm" class="manage-list"></div>
         </section>
 
-        <!-- 2.1 เพิ่ม / ลบ ช่องทางการติดต่อ -->
+        <!-- 2.1 เพิ่ม / แก้ไข / ลบ ช่องทางการติดต่อ -->
         <section class="card admin-panel">
-          <h3>2.1 ช่องทางการติดต่อสำนัก (เพิ่ม / ลบ ได้ไม่จำกัดช่องทาง)</h3>
+          <h3>2.1 ช่องทางการติดต่อสำนัก (เพิ่ม / แก้ไข / ลบ ได้ไม่จำกัดช่องทาง)</h3>
           <form id="form-add-soc" class="form-grid-3">
             <select id="soc-type" aria-label="ประเภทช่องทาง">
               <option value="facebook">Facebook (เพจ / เฟสส่วนตัว)</option>
@@ -133,9 +133,9 @@
           <div id="list-soc" class="manage-list"></div>
         </section>
 
-        <!-- 3. เพิ่ม / ลบ รูปตารางคิวประจำเดือน -->
+        <!-- 3. เพิ่ม / แก้ไข / ลบ รูปตารางคิวประจำเดือน -->
         <section class="card admin-panel">
-          <h3>3. รูปตารางคิวประจำเดือน (เพิ่ม / ลบ ได้ ใส่ได้ 2 รูปต่อชุด)</h3>
+          <h3>3. รูปตารางคิวประจำเดือน (เพิ่ม / แก้ไข / ลบ ได้ ใส่ได้ 2 รูปต่อชุด)</h3>
           <form id="form-add-queue" class="form-grid-2">
             <input type="text" id="q-title" placeholder="ชื่อชุดตารางคิว เช่น คิวประจำเดือนธันวาคม" />
             <input type="text" id="q-label1" placeholder="หัวข้อรูปที่ 1 เช่น ตารางคิวดูดวง" />
@@ -147,9 +147,9 @@
           <div id="list-queue" class="manage-list"></div>
         </section>
 
-        <!-- 4. เพิ่ม / ลบ ประกาศและกำหนดการ -->
+        <!-- 4. เพิ่ม / แก้ไข / ลบ ประกาศและกำหนดการ -->
         <section class="card admin-panel">
-          <h3>4. ประกาศและกำหนดการ (ใส่รูปได้ทุกหัวข้อ อย่างน้อย 2 รูป + จัดข้อความให้อ่านง่าย)</h3>
+          <h3>4. ประกาศและกำหนดการ (ใส่รูปได้ทุกหัวข้อ อย่างน้อย 2 รูป + แก้ไขรายการเดิมได้)</h3>
           <p class="muted small" style="margin-bottom: 12px;">
             เคล็ดลับจัดข้อความให้อ่านง่าย: กด Enter เว้นบรรทัดแบ่งย่อหน้า หรือขึ้นต้นบรรทัดด้วย <code>- </code> เพื่อทำหัวข้อย่อย และใส่ <code>หัวข้อ: รายละเอียด</code> เพื่อให้ระบบเน้นตัวอักษรสีทองให้อัตโนมัติ
           </p>
@@ -160,10 +160,7 @@
               <input type="text" id="ann-title" placeholder="หัวข้อประกาศ" required />
             </div>
 
-            <textarea id="ann-detail" rows="5" placeholder="พิมพ์รายละเอียดประกาศ...
-วันเวลา: วันอาทิตย์ที่ 15 ธ.ค. เวลา 09.00 น.
-- เตรียมดอกไม้ธูปเทียนให้พร้อม
-- กรุณามาก่อนเวลานัดหมาย 15 นาที" required></textarea>
+            <textarea id="ann-detail" rows="5" placeholder="พิมพ์รายละเอียดประกาศ...&#10;วันเวลา: วันอาทิตย์ที่ 15 ธ.ค. เวลา 09.00 น.&#10;- เตรียมดอกไม้ธูปเทียนให้พร้อม&#10;- กรุณามาก่อนเวลานัดหมาย 15 นาที" required></textarea>
 
             <div class="ann-img-builder">
               <div class="ann-img-builder-head">
@@ -184,21 +181,18 @@
           <div id="list-ann" class="manage-list"></div>
         </section>
 
-        <!-- 5. เพิ่ม / ลบ พิธีเสริมสิริมงคล (ปรับบรรทัดให้เป็นระเบียบได้) -->
+        <!-- 5. เพิ่ม / แก้ไข / ลบ พิธีเสริมสิริมงคล -->
         <section class="card admin-panel">
-          <h3>5. รายการพยากรณ์และพิธีเสริมสิริมงคล (กด Enter ปรับบรรทัดให้เป็นระเบียบได้)</h3>
+          <h3>5. รายการพยากรณ์และพิธีเสริมสิริมงคล (เพิ่ม / แก้ไขบรรทัด / ลบ ได้)</h3>
           <p class="muted small" style="margin-bottom: 12px;">
-            สามารถกด Enter เพื่อขึ้นบรรทัดใหม่ แบ่งย่อหน้า หรือขึ้นต้นด้วย <code>- </code> เพื่อจัดรายการขั้นตอน/สิ่งที่ต้องเตรียมให้เป็นระเบียบ
+            สามารถกด Enter เพื่อขึ้นบรรทัดใหม่ แบ่งย่อหน้า หรือขึ้นต้นด้วย <code>- </code> เพื่อจัดรายการขั้นตอนให้เป็นระเบียบ และกดปุ่ม <strong>แก้ไข</strong> ที่รายการเดิมได้ทันที
           </p>
           <form id="form-add-srv" class="ann-form-stack">
             <div class="form-grid-2">
               <input type="text" id="srv-title" placeholder="ชื่อบริการหรือพิธีกรรม เช่น พิธีบวงสรวงเสริมดวงชะตา" required />
               <input type="text" id="srv-note" placeholder="หมายเหตุ เช่น นัดหมายล่วงหน้า" required />
             </div>
-            <textarea id="srv-desc" rows="5" placeholder="พิมพ์รายละเอียดพิธีกรรม (กด Enter ขึ้นบรรทัดใหม่ได้)...
-รูปแบบพิธี: ทำพิธี ณ สำนักจังหวัดหนองคาย
-- แจ้งชื่อ-นามสกุล และวันเดือนปีเกิด
-- เตรียมเครื่องบูชาตามที่แอดมินแจ้ง" required></textarea>
+            <textarea id="srv-desc" rows="5" placeholder="พิมพ์รายละเอียดพิธีกรรม (กด Enter ขึ้นบรรทัดใหม่ได้)...&#10;รูปแบบพิธี: ทำพิธี ณ สำนักจังหวัดหนองคาย&#10;- แจ้งชื่อ-นามสกุล และวันเดือนปีเกิด&#10;- เตรียมเครื่องบูชาตามที่แอดมินแจ้ง" required></textarea>
             <div>
               <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ทันที</button>
             </div>
@@ -206,9 +200,9 @@
           <div id="list-srv" class="manage-list"></div>
         </section>
 
-        <!-- 5.1 เพิ่ม / ลบ วิดีโอประกอบหัวข้อ (เลือกใส่หัวข้อไหนก็ได้) -->
+        <!-- 5.1 เพิ่ม / แก้ไข / ลบ วิดีโอประกอบหัวข้อ -->
         <section class="card admin-panel">
-          <h3>5.1 วิดีโอประกอบเนื้อหา (เลือกใส่หัวข้อไหนก็ได้ไม่จำกัด)</h3>
+          <h3>5.1 วิดีโอประกอบเนื้อหา (เลือกใส่หัวข้อไหนก็ได้ + แก้ไขรายการเดิมได้)</h3>
           <p class="muted small" style="margin-bottom: 12px;">
             รองรับลิงก์ <strong>YouTube, TikTok, Facebook</strong> หรือชื่อไฟล์วิดีโอในโฟลเดอร์เว็บ เช่น <code>ceremony.mp4</code> โดยเลือกได้ว่าจะให้วิดีโอไปแสดงในหัวข้อไหนของหน้าเว็บ
           </p>
@@ -279,9 +273,9 @@
           </form>
         </section>
 
-        <!-- 6. เพิ่ม / ลบ รูปรีวิวเลื่อนวน -->
+        <!-- 6. เพิ่ม / แก้ไข / ลบ รูปรีวิวเลื่อนวน -->
         <section class="card admin-panel">
-          <h3>6. รีวิว / เสียงตอบรับ (เพิ่ม / ลบ ได้อิสระ รูปเลื่อนวนอัตโนมัติ)</h3>
+          <h3>6. รีวิว / เสียงตอบรับ (เพิ่ม / แก้ไข / ลบ ได้อิสระ รูปเลื่อนวนอัตโนมัติ)</h3>
           <form id="form-add-rev" class="form-grid-3">
             <input type="text" id="rev-img" placeholder="ชื่อไฟล์หรือลิงก์รูปรีวิว เช่น review-1.jpg" required />
             <input type="text" id="rev-name" placeholder="หัวข้อหรือชื่อผู้รีวิว (ไม่บังคับ)" />
@@ -292,6 +286,21 @@
         </section>
       </div>
     </main>
+  </div>
+
+  <!-- หน้าต่างแก้ไขรายการเดิมโดยไม่ต้องลบ -->
+  <div id="edit-item-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="card edit-modal-card">
+      <div class="edit-modal-head">
+        <h3 id="edit-modal-title">แก้ไขข้อมูล</h3>
+        <button type="button" id="close-edit-modal" class="btn-outline-sm">ปิด</button>
+      </div>
+      <div id="edit-modal-body" class="ann-form-stack"></div>
+      <div class="edit-modal-actions">
+        <button type="button" id="cancel-edit-modal" class="btn-outline-sm">ยกเลิก</button>
+        <button type="button" id="confirm-edit-modal" class="btn-gold small-btn">บันทึกการแก้ไข</button>
+      </div>
+    </div>
   </div>
 
   <script src="data.js"></script>
@@ -364,6 +373,7 @@
     };
 
     var siteState = JSON.parse(JSON.stringify(baseData));
+    var editingTarget = null;
 
     function normalizeState(raw) {
       var mergedColors = Object.assign({}, baseData.auspiciousColors || {}, (raw && raw.auspiciousColors) || {});
@@ -515,7 +525,7 @@
       wrap.appendChild(inp);
     });
 
-    function getAnnouncementImgCount(item) {
+    function extractAnnouncementImagesArray(item) {
       var imgs = [];
       if (Array.isArray(item.images)) {
         item.images.forEach(function (s) {
@@ -527,7 +537,16 @@
         var v = item && item[k] ? String(item[k]).trim() : "";
         if (v && imgs.indexOf(v) === -1) imgs.push(v);
       });
-      return imgs.length;
+      return imgs;
+    }
+
+    function actionButtonsHtml(sectionKey, idx) {
+      return (
+        '<div class="item-action-group">' +
+          '<button type="button" class="edit-btn" onclick="openEditItem(\x27' + sectionKey + '\x27, ' + idx + ')">แก้ไข</button>' +
+          '<button type="button" class="danger-btn" onclick="removeEntry(\x27' + sectionKey + '\x27, ' + idx + ')">ลบ</button>' +
+        '</div>'
+      );
     }
 
     function renderAllLists() {
@@ -535,11 +554,11 @@
         return (
           '<div class="manage-item">' +
             '<div>' +
-              '<strong>' + escapeText(adm.name) + '</strong> — ' +
+              '<strong>' + escapeText(adm.name) + '</strong> &mdash; ' +
               '<span class="gold-text">' + escapeText(adm.phone) + '</span>' +
               (adm.role ? ' <span class="muted small">(' + escapeText(adm.role) + ')</span>' : '') +
             '</div>' +
-            '<button type="button" class="danger-btn" onclick="removeEntry(\x27admins\x27, ' + i + ')">ลบ</button>' +
+            actionButtonsHtml("admins", i) +
           '</div>'
         );
       }).join("");
@@ -552,9 +571,9 @@
             '<div>' +
               '<span class="tag">' + escapeText(badge) + '</span> ' +
               '<strong>' + escapeText(ch.label || badge) + '</strong>' +
-              (detail ? ' — <span class="muted small">' + escapeText(detail) + '</span>' : '') +
+              (detail ? ' &mdash; <span class="muted small">' + escapeText(detail) + '</span>' : '') +
             '</div>' +
-            '<button type="button" class="danger-btn" onclick="removeEntry(\x27socialChannels\x27, ' + i + ')">ลบ</button>' +
+            actionButtonsHtml("socialChannels", i) +
           '</div>'
         );
       }).join("");
@@ -565,15 +584,15 @@
           '<div class="manage-item">' +
             '<div>' +
               '<strong>' + escapeText(q.title || ("ชุดตารางคิวที่ " + (i + 1))) + '</strong>' +
-              (imgSummary ? ' — <span class="muted small">' + escapeText(imgSummary) + '</span>' : '') +
+              (imgSummary ? ' &mdash; <span class="muted small">' + escapeText(imgSummary) + '</span>' : '') +
             '</div>' +
-            '<button type="button" class="danger-btn" onclick="removeEntry(\x27queueTables\x27, ' + i + ')">ลบ</button>' +
+            actionButtonsHtml("queueTables", i) +
           '</div>'
         );
       }).join("");
 
       document.getElementById("list-ann").innerHTML = (siteState.announcements || []).map(function (item, i) {
-        var imgCount = getAnnouncementImgCount(item);
+        var imgCount = extractAnnouncementImagesArray(item).length;
         return (
           '<div class="manage-item">' +
             '<div>' +
@@ -581,7 +600,7 @@
               '<span class="tag">' + imgCount + ' รูป</span>' +
               '<div class="muted small">' + escapeText(String(item.detail || "").replace(/\n+/g, " / ")) + '</div>' +
             '</div>' +
-            '<button type="button" class="danger-btn" onclick="removeEntry(\x27announcements\x27, ' + i + ')">ลบ</button>' +
+            actionButtonsHtml("announcements", i) +
           '</div>'
         );
       }).join("");
@@ -593,7 +612,7 @@
               '<strong>' + escapeText(item.title) + '</strong> <span class="tag">' + escapeText(item.note) + '</span>' +
               '<div class="muted small">' + escapeText(String(item.description || "").replace(/\n+/g, " / ")) + '</div>' +
             '</div>' +
-            '<button type="button" class="danger-btn" onclick="removeEntry(\x27services\x27, ' + i + ')">ลบ</button>' +
+            actionButtonsHtml("services", i) +
           '</div>'
         );
       }).join("");
@@ -607,7 +626,7 @@
               '<strong>' + escapeText(item.title) + '</strong>' +
               '<div class="muted small">' + escapeText(item.url) + '</div>' +
             '</div>' +
-            '<button type="button" class="danger-btn" onclick="removeEntry(\x27videos\x27, ' + i + ')">ลบ</button>' +
+            actionButtonsHtml("videos", i) +
           '</div>'
         );
       }).join("");
@@ -617,14 +636,173 @@
           '<div class="manage-item">' +
             '<div>' +
               '<strong>' + escapeText(item.image || item.name || ("รูปรีวิว #" + (i + 1))) + '</strong>' +
-              (item.name ? ' — <span class="muted">' + escapeText(item.name) + '</span>' : '') +
+              (item.name ? ' &mdash; <span class="muted">' + escapeText(item.name) + '</span>' : '') +
               (item.text ? ' <span class="muted small">(' + escapeText(item.text) + ')</span>' : '') +
             '</div>' +
-            '<button type="button" class="danger-btn" onclick="removeEntry(\x27testimonials\x27, ' + i + ')">ลบ</button>' +
+            actionButtonsHtml("testimonials", i) +
           '</div>'
         );
       }).join("");
     }
+
+    var editModal = document.getElementById("edit-item-modal");
+    var editModalTitle = document.getElementById("edit-modal-title");
+    var editModalBody = document.getElementById("edit-modal-body");
+
+    function closeEditModal() {
+      editingTarget = null;
+      if (editModal) editModal.classList.add("hidden");
+      if (editModalBody) editModalBody.innerHTML = "";
+    }
+
+    document.getElementById("close-edit-modal").addEventListener("click", closeEditModal);
+    document.getElementById("cancel-edit-modal").addEventListener("click", closeEditModal);
+    if (editModal) {
+      editModal.addEventListener("click", function (e) {
+        if (e.target === editModal) closeEditModal();
+      });
+    }
+
+    window.openEditItem = function (sectionKey, idx) {
+      var arr = siteState[sectionKey];
+      if (!Array.isArray(arr) || !arr[idx]) return;
+      var item = arr[idx];
+      editingTarget = { sectionKey: sectionKey, idx: idx };
+
+      if (sectionKey === "admins") {
+        editModalTitle.textContent = "แก้ไขข้อมูลแอดมิน";
+        editModalBody.innerHTML =
+          '<label>ชื่อแอดมิน</label><input type="text" id="ed-adm-name" value="' + escapeAttr(item.name || "") + '" />' +
+          '<label>เบอร์โทรศัพท์</label><input type="text" id="ed-adm-phone" value="' + escapeAttr(item.phone || "") + '" />' +
+          '<label>หน้าที่</label><input type="text" id="ed-adm-role" value="' + escapeAttr(item.role || "") + '" />';
+      } else if (sectionKey === "socialChannels") {
+        editModalTitle.textContent = "แก้ไขช่องทางการติดต่อ";
+        var opts = Object.keys(SOC_LABELS).map(function (k) {
+          return '<option value="' + k + '"' + (item.type === k ? ' selected' : '') + '>' + escapeText(SOC_LABELS[k]) + '</option>';
+        }).join("");
+        editModalBody.innerHTML =
+          '<label>ประเภทช่องทาง</label><select id="ed-soc-type">' + opts + '</select>' +
+          '<label>ป้ายชื่อย่อ (ไม่บังคับ)</label><input type="text" id="ed-soc-badge" value="' + escapeAttr(item.customBadge || "") + '" />' +
+          '<label>ชื่อช่องทาง</label><input type="text" id="ed-soc-label" value="' + escapeAttr(item.label || "") + '" />' +
+          '<label>ไอดี / ชื่อบัญชี / เบอร์</label><input type="text" id="ed-soc-value" value="' + escapeAttr(item.value || "") + '" />' +
+          '<label>ลิงก์ URL</label><input type="text" id="ed-soc-url" value="' + escapeAttr(item.url || "") + '" />' +
+          '<label>รูป QR Code</label><input type="text" id="ed-soc-qr" value="' + escapeAttr(item.qrImage || "") + '" />';
+      } else if (sectionKey === "queueTables") {
+        editModalTitle.textContent = "แก้ไขชุดตารางคิวประจำเดือน";
+        editModalBody.innerHTML =
+          '<label>ชื่อชุดตารางคิว</label><input type="text" id="ed-q-title" value="' + escapeAttr(item.title || "") + '" />' +
+          '<label>หัวข้อรูปที่ 1</label><input type="text" id="ed-q-label1" value="' + escapeAttr(item.label1 || "") + '" />' +
+          '<label>ไฟล์หรือลิงก์รูปที่ 1</label><input type="text" id="ed-q-img1" value="' + escapeAttr(item.image1 || "") + '" />' +
+          '<label>หัวข้อรูปที่ 2</label><input type="text" id="ed-q-label2" value="' + escapeAttr(item.label2 || "") + '" />' +
+          '<label>ไฟล์หรือลิงก์รูปที่ 2</label><input type="text" id="ed-q-img2" value="' + escapeAttr(item.image2 || "") + '" />';
+      } else if (sectionKey === "announcements") {
+        editModalTitle.textContent = "แก้ไขประกาศและกำหนดการ";
+        var imgs = extractAnnouncementImagesArray(item);
+        while (imgs.length < 2) imgs.push("");
+        editModalBody.innerHTML =
+          '<label>ป้ายกำกับ</label><input type="text" id="ed-ann-date" value="' + escapeAttr(item.date || "") + '" />' +
+          '<label>หัวข้อประกาศ</label><input type="text" id="ed-ann-title" value="' + escapeAttr(item.title || "") + '" />' +
+          '<label>รายละเอียด (กด Enter จัดย่อหน้าและบรรทัดได้)</label><textarea id="ed-ann-detail" rows="6">' + escapeText(item.detail || "") + '</textarea>' +
+          '<label>รายชื่อรูปประกอบ (อย่างน้อย 2 รูปต่อหัวข้อ แยกบรรทัดหรือคั่นด้วยจุลภาค)</label>' +
+          '<textarea id="ed-ann-imgs" rows="3">' + escapeText(imgs.join("\n")) + '</textarea>';
+      } else if (sectionKey === "services") {
+        editModalTitle.textContent = "แก้ไขรายการพิธีเสริมสิริมงคล";
+        editModalBody.innerHTML =
+          '<label>ชื่อบริการหรือพิธีกรรม</label><input type="text" id="ed-srv-title" value="' + escapeAttr(item.title || "") + '" />' +
+          '<label>หมายเหตุ</label><input type="text" id="ed-srv-note" value="' + escapeAttr(item.note || "") + '" />' +
+          '<label>รายละเอียด (กด Enter จัดบรรทัดและหัวข้อย่อยได้)</label><textarea id="ed-srv-desc" rows="6">' + escapeText(item.description || "") + '</textarea>';
+      } else if (sectionKey === "videos") {
+        editModalTitle.textContent = "แก้ไขวิดีโอประกอบเนื้อหา";
+        var secOpts = Object.keys(VIDEO_SECTION_NAMES).map(function (sk) {
+          return '<option value="' + sk + '"' + ((item.section || "services") === sk ? ' selected' : '') + '>หัวข้อ: ' + escapeText(VIDEO_SECTION_NAMES[sk]) + '</option>';
+        }).join("");
+        editModalBody.innerHTML =
+          '<label>หัวข้อที่จะแสดงวิดีโอ</label><select id="ed-vid-section">' + secOpts + '</select>' +
+          '<label>ชื่อวิดีโอ</label><input type="text" id="ed-vid-title" value="' + escapeAttr(item.title || "") + '" />' +
+          '<label>ลิงก์ YouTube / TikTok / Facebook หรือไฟล์ .mp4</label><input type="text" id="ed-vid-url" value="' + escapeAttr(item.url || "") + '" />' +
+          '<label>คำอธิบายวิดีโอ</label><textarea id="ed-vid-desc" rows="4">' + escapeText(item.description || "") + '</textarea>';
+      } else if (sectionKey === "testimonials") {
+        editModalTitle.textContent = "แก้ไขรูปรีวิว / เสียงตอบรับ";
+        editModalBody.innerHTML =
+          '<label>ไฟล์หรือลิงก์รูปรีวิว</label><input type="text" id="ed-rev-img" value="' + escapeAttr(item.image || "") + '" />' +
+          '<label>หัวข้อหรือชื่อผู้รีวิว</label><input type="text" id="ed-rev-name" value="' + escapeAttr(item.name || "") + '" />' +
+          '<label>คำบรรยายสั้นๆ</label><input type="text" id="ed-rev-text" value="' + escapeAttr(item.text || "") + '" />';
+      }
+
+      editModal.classList.remove("hidden");
+    };
+
+    document.getElementById("confirm-edit-modal").addEventListener("click", async function () {
+      if (!editingTarget) return;
+      var sectionKey = editingTarget.sectionKey;
+      var idx = editingTarget.idx;
+      var arr = siteState[sectionKey];
+      if (!Array.isArray(arr) || !arr[idx]) return;
+
+      if (sectionKey === "admins") {
+        var phoneVal = document.getElementById("ed-adm-phone").value.trim();
+        arr[idx] = Object.assign({}, arr[idx], {
+          name: document.getElementById("ed-adm-name").value.trim(),
+          phone: phoneVal,
+          telLink: phoneVal.replace(/[^0-9+]/g, ""),
+          role: document.getElementById("ed-adm-role").value.trim()
+        });
+      } else if (sectionKey === "socialChannels") {
+        arr[idx] = Object.assign({}, arr[idx], {
+          type: document.getElementById("ed-soc-type").value,
+          customBadge: document.getElementById("ed-soc-badge").value.trim(),
+          label: document.getElementById("ed-soc-label").value.trim(),
+          value: document.getElementById("ed-soc-value").value.trim(),
+          url: document.getElementById("ed-soc-url").value.trim(),
+          qrImage: document.getElementById("ed-soc-qr").value.trim()
+        });
+      } else if (sectionKey === "queueTables") {
+        arr[idx] = Object.assign({}, arr[idx], {
+          title: document.getElementById("ed-q-title").value.trim() || "ตารางคิวประจำเดือน",
+          label1: document.getElementById("ed-q-label1").value.trim() || "ตารางคิวรูปที่ 1",
+          image1: document.getElementById("ed-q-img1").value.trim(),
+          label2: document.getElementById("ed-q-label2").value.trim() || "ตารางคิวรูปที่ 2",
+          image2: document.getElementById("ed-q-img2").value.trim()
+        });
+      } else if (sectionKey === "announcements") {
+        var rawImgs = document.getElementById("ed-ann-imgs").value
+          .split(/[\n,]+/)
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean);
+        if (rawImgs.length < 2) {
+          alert("ประกาศต้องมีรูปประกอบอย่างน้อย 2 รูปครับ");
+          return;
+        }
+        arr[idx] = Object.assign({}, arr[idx], {
+          date: document.getElementById("ed-ann-date").value.trim(),
+          title: document.getElementById("ed-ann-title").value.trim(),
+          detail: document.getElementById("ed-ann-detail").value.trim(),
+          images: rawImgs
+        });
+      } else if (sectionKey === "services") {
+        arr[idx] = Object.assign({}, arr[idx], {
+          title: document.getElementById("ed-srv-title").value.trim(),
+          note: document.getElementById("ed-srv-note").value.trim(),
+          description: document.getElementById("ed-srv-desc").value.trim()
+        });
+      } else if (sectionKey === "videos") {
+        arr[idx] = Object.assign({}, arr[idx], {
+          section: document.getElementById("ed-vid-section").value,
+          title: document.getElementById("ed-vid-title").value.trim(),
+          url: document.getElementById("ed-vid-url").value.trim(),
+          description: document.getElementById("ed-vid-desc").value.trim()
+        });
+      } else if (sectionKey === "testimonials") {
+        arr[idx] = Object.assign({}, arr[idx], {
+          image: document.getElementById("ed-rev-img").value.trim(),
+          name: document.getElementById("ed-rev-name").value.trim(),
+          text: document.getElementById("ed-rev-text").value.trim()
+        });
+      }
+
+      closeEditModal();
+      await persistState(false);
+    });
 
     window.removeEntry = async function (sectionKey, idx) {
       if (!Array.isArray(siteState[sectionKey])) return;
@@ -760,6 +938,10 @@
       s = s.replace(/\x22/g, "\x26quot;");
       s = s.replace(/\x27/g, "\x26#39;");
       return s;
+    }
+
+    function escapeAttr(v) {
+      return escapeText(v);
     }
 
     if (useCloud && auth) {
