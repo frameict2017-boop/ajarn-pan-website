@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อาจารย์แพน เทพมงคล | ดูดวงชะตาและพิธีเสริมสิริมงคล หนองคาย</title>
+
+  <!-- SEO Meta Tags ให้บุคคลภายนอกค้นหาเจอบน Google -->
+  <meta name="description" content="เว็บไซต์ทางการ อาจารย์แพน เทพมงคล สำนักจังหวัดหนองคาย ดูดวงชะตา พิธีบวงสรวงเสริมสิริมงคล ตรวจสอบตารางคิวประจำเดือนและติดต่อแอดมินบูม 081-5642155 แอดมินเส 081-9154326" />
+  <meta name="keywords" content="อาจารย์แพน เทพมงคล, สำนักอาจารย์แพน หนองคาย, ดูดวง หนองคาย, พยากรณ์ดวงชะตา, พิธีเสริมสิริมงคล, ตารางคิวอาจารย์แพน, แอดมินบูม, แอดมินเส" />
+  <meta name="author" content="อาจารย์แพน เทพมงคล" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="canonical" href="https://example.com/" />
+
+  <!-- Open Graph สำหรับแชร์ลิงก์ลง Facebook / LINE -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:site_name" content="อาจารย์แพน เทพมงคล" />
+  <meta property="og:title" content="อาจารย์แพน เทพมงคล | เว็บไซต์ทางการ จังหวัดหนองคาย" />
+  <meta property="og:description" content="ดูดวง ณ จังหวัดหนองคาย ตรวจสอบตารางคิว ประกาศสำคัญ และติดต่อแอดมินทางการ" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:image" content="https://example.com/profile.jpg" />
+
+  <!-- Twitter / Social Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="อาจารย์แพน เทพมงคล | เว็บไซต์ทางการ" />
+  <meta name="twitter:description" content="ดูดวง ณ จังหวัดหนองคาย ตรวจสอบตารางคิวและติดต่อแอดมินทางการ" />
+  <meta name="twitter:image" content="https://example.com/profile.jpg" />
+
+  <!-- ข้อมูลโครงสร้าง (JSON-LD Schema) สำหรับ Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://example.com/#business",
+    "name": "สำนักอาจารย์แพน เทพมงคล",
+    "alternateName": "อาจารย์แพน เทพมงคล หนองคาย",
+    "url": "https://example.com/",
+    "image": "https://example.com/profile.jpg",
+    "description": "ดูดวงชะตาและพิธีกรรมเสริมสิริมงคล ณ จังหวัดหนองคาย",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "เมืองหนองคาย",
+      "addressRegion": "หนองคาย",
+      "addressCountry": "TH"
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "จังหวัดหนองคาย และทั่วประเทศ"
+    },
+    "telephone": "+66-81-564-2155",
+    "hasMap": "https://shorturl.asia/dkfvF"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="public-page">
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="brand-symbol">❖</span>
+        <span id="nav-name">อาจารย์แพน เทพมงคล</span>
+      </div>
+      <nav class="nav-links" aria-label="เมนูหลักของเว็บไซต์">
+        <a href="#announcements">ประกาศ</a>
+        <a href="#services">บริการและพิธีกรรม</a>
+        <a href="#auspicious">สีมงคล</a>
+        <a href="#testimonials">เสียงตอบรับ</a>
+        <a href="#contact" class="btn-outline-sm">ตารางคิว / ติดต่อสำนัก</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="badge-row">
+            <span class="verified-badge">✓ เพจทางการยืนยันตัวตน</span>
+            <span class="follower-badge">ผู้ติดตาม <strong id="hero-followers">1.7 หมื่น+ ท่าน</strong></span>
+          </div>
+          <h1 id="hero-name">อาจารย์แพน เทพมงคล</h1>
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn-gold">ดูตารางคิว / ติดต่อแอดมิน</a>
+            <a id="hero-map-link" href="https://shorturl.asia/dkfvF" target="_blank" rel="noopener" class="btn-outline">
+              แผนที่สำนัก (จังหวัดหนองคาย)
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="avatar-frame" id="avatar-container">
+            <span class="avatar-placeholder">❖</span>
+          </div>
+          <div class="card-caption">
+            <strong id="card-name">อาจารย์แพน เทพมงคล</strong>
+            <span id="card-location">จังหวัดหนองคาย</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="announcements" class="section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">ANNOUNCEMENTS</span>
+          <h2>ประกาศและกำหนดการจากสำนัก</h2>
+        </div>
+        <div id="announcement-list" class="stack-list"></div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">SACRED SERVICES</span>
+          <h2>พิธีเสริมสิริมงคล</h2>
+        </div>
+        <div id="service-list" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="auspicious" class="section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">DAILY GUIDANCE</span>
+          <h2>ตารางสีเสื้อมงคลประจำวัน</h2>
+        </div>
+        <div class="day-tabs" id="day-tabs"></div>
+        <div class="color-result-box" id="color-result"></div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">TESTIMONIALS</span>
+          <h2>ความคิดเห็นจากลูกดวง</h2>
+        </div>
+
+        <div class="review-carousel" id="review-carousel">
+          <div class="review-carousel-viewport">
+            <div class="review-carousel-track" id="review-carousel-track"></div>
+          </div>
+          <button type="button" class="carousel-btn prev" id="review-prev-btn" aria-label="รูปรีวิวก่อนหน้า">‹</button>
+          <button type="button" class="carousel-btn next" id="review-next-btn" aria-label="รูปรีวิวถัดไป">›</button>
+          <div class="carousel-dots" id="review-carousel-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">OFFICIAL CONTACT & SCHEDULE</span>
+          <h2>ตารางคิวประจำเดือนและช่องทางติดต่อแอดมิน</h2>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-left-stack">
+            <div id="admin-list" class="admin-column"></div>
+
+            <div class="card social-contact-card" id="social-contact-box">
+              <h3>ช่องทางการติดต่อสำนัก (ออนไลน์และโซเชียล)</h3>
+              <p class="muted small">เลือกช่องทางที่สะดวกเพื่อทักแชท สอบถามคิว หรือติดตามข่าวสารจากสำนัก</p>
+              <div id="social-channel-list" class="social-channel-grid"></div>
+            </div>
+          </div>
+
+          <div class="booking-box" id="monthly-queue-box">
+            <h3>ตารางคิวประจำเดือน</h3>
+            <p class="muted" id="queue-caption">ตรวจสอบวันและช่วงเวลาเปิดรับคิวของสำนักประจำเดือน (คลิกที่รูปเพื่อขยาย)</p>
+            <div id="queue-list-container" class="queue-group-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- หน้าต่างขยายรูปเต็มจอ -->
+  <div id="queue-lightbox" class="lightbox-modal hidden" role="dialog" aria-modal="true">
+    <button type="button" id="close-lightbox" class="lightbox-close" aria-label="ปิดรูปขยาย">×</button>
+    <img id="lightbox-img" src="" alt="รูปขยายขนาดใหญ่" />
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> <strong id="footer-name">อาจารย์แพน เทพมงคล</strong> — <span id="footer-location">จังหวัดหนองคาย</span></p>
+      <div class="footer-links" id="footer-social-links">
+        <a id="footer-map-link" href="https://shorturl.asia/dkfvF" target="_blank" rel="noopener">แผนที่สำนัก (Google Maps)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { FIREBASE_CONFIG, SITE_DOC_PATH, isFirebaseConfigured } from "./firebase-config.js";
+
+    var defaultDays = Object.keys(DEFAULT_SITE_DATA.auspiciousColors);
+    var selectedDay = defaultDays[new Date().getDay()] || "วันอาทิตย์";
+    var reviewSlideIndex = 0;
+    var reviewAutoTimer = null;
+
+    var PLATFORM_META = {
+      facebook: { badge: "FACEBOOK", actionText: "เปิดเพจ", placeholder: "เข้าชมเพจทางการ" },
+      messenger: { badge: "MESSENGER", actionText: "ทักแชท", placeholder: "ส่งข้อความทาง Messenger" },
+      line: { badge: "LINE", actionText: "แอดไลน์", placeholder: "แอดไลน์ติดต่อสำนัก" },
+      tiktok: { badge: "TIKTOK", actionText: "เปิดช่อง", placeholder: "ติดตามทาง TikTok" },
+      instagram: { badge: "INSTAGRAM", actionText: "เปิดไอจี", placeholder: "ติดตามทาง Instagram" },
+      youtube: { badge: "YOUTUBE", actionText: "เปิดช่อง", placeholder: "รับชมทาง YouTube" },
+      phone: { badge: "โทรศัพท์", actionText: "โทรออก", placeholder: "ติดต่อทางโทรศัพท์" },
+      map: { badge: "แผนที่", actionText: "นำทาง", placeholder: "เปิดแผนที่เดินทาง" },
+      other: { badge: "ช่องทางติดต่อ", actionText: "เปิดลิงก์", placeholder: "ติดต่อสำนัก" }
+    };
+
+    function openLightbox(src) {
+      var lightbox = document.getElementById("queue-lightbox");
+      var lightboxImg = document.getElementById("lightbox-img");
+      if (lightbox && lightboxImg && src) {
+        lightboxImg.src = src;
+        lightbox.classList.remove("hidden");
+      }
+    }
+
+    function formatReadableDetail(rawText) {
+      var normalized = String(rawText === undefined || rawText === null ? "" : rawText)
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim();
+      if (!normalized) return "";
+
+      var blocks = normalized.split(/\n{2,}/);
+      return blocks.map(function (blk) {
+        var lines = blk.split("\n").map(function (ln) { return ln.trim(); }).filter(Boolean);
+        if (!lines.length) return "";
+
+        var isBulletList = lines.every(function (ln) {
+          return /^[-*•●▪▸►]\s+/.test(ln);
+        });
+
+        if (isBulletList) {
+          var lis = lines.map(function (ln) {
+            var cleanItem = ln.replace(/^[-*•●▪▸►]\s+/, "");
+            return '<li>' + formatInlineHighlight(cleanItem) + '</li>';
+          }).join("");
+          return '<ul class="announcement-bullets">' + lis + '</ul>';
+        }
+
+        var innerLines = lines.map(function (ln) {
+          return formatInlineHighlight(ln);
+        }).join('<br />');
+
+        return '<p class="announcement-para">' + innerLines + '</p>';
+      }).filter(Boolean).join("");
+    }
+
+    function formatInlineHighlight(line) {
+      var escaped = escapeHtml(line);
+      return escaped.replace(/^([^:\n]{1,45}):(\s*)(.+)$/, function (_, label, space, rest) {
+        return '<span class="detail-lead">' + label + ':</span>' + space + rest;
+      });
+    }
+
+    function getAnnouncementImages(item) {
+      var imgs = [];
+      if (Array.isArray(item.images)) {
+        item.images.forEach(function (src) {
+          var s = src ? String(src).trim() : "";
+          if (s && imgs.indexOf(s) === -1) imgs.push(s);
+        });
+      }
+      ["image1", "image2", "image3", "image"].forEach(function (k) {
+        var s = item && item[k] ? String(item[k]).trim() : "";
+        if (s && imgs.indexOf(s) === -1) imgs.push(s);
+      });
+      return imgs;
+    }
+
+    function renderAnnouncements(data) {
+      var annContainer = document.getElementById("announcement-list");
+      if (!annContainer) return;
+
+      var list = Array.isArray(data.announcements) ? data.announcements : [];
+      if (!list.length) {
+        annContainer.innerHTML = '<p class="muted">ยังไม่มีประกาศใหม่ในขณะนี้</p>';
+        return;
+      }
+
+      annContainer.innerHTML = list.map(function (item, idx) {
+        var imgs = getAnnouncementImages(item);
+        var galleryHtml = "";
+
+        if (imgs.length) {
+          var gridColsClass = imgs.length === 1 ? "ann-gallery-1" : (imgs.length === 2 ? "ann-gallery-2" : "ann-gallery-multi");
+          galleryHtml =
+            '<div class="ann-gallery ' + gridColsClass + '">' +
+              imgs.map(function (src, imgIdx) {
+                var altText = (item.title ? item.title : "ประกาศ") + " รูปที่ " + (imgIdx + 1);
+                return (
+                  '<div class="ann-photo-frame">' +
+                    '<img src="' + escapeAttr(src) + '" alt="' + escapeAttr(altText) + '" class="ann-photo-img" data-zoom-src="' + escapeAttr(src) + '" />' +
+                  '</div>'
+                );
+              }).join("") +
+            '</div>';
+        }
+
+        return (
+          '<article class="card announcement-card" data-ann-index="' + idx + '">' +
+            '<div class="announcement-top-row">' +
+              '<span class="tag">' + escapeHtml(item.date || "ประกาศสำนัก") + '</span>' +
+              (imgs.length ? '<span class="ann-photo-count">รูปประกอบ ' + imgs.length + ' รูป (คลิกขยายได้)</span>' : '') +
+            '</div>' +
+            '<h3>' + escapeHtml(item.title || "") + '</h3>' +
+            '<div class="announcement-body">' + formatReadableDetail(item.detail || "") + '</div>' +
+            galleryHtml +
+          '</article>'
+        );
+      }).join("");
+
+      annContainer.onclick = function (e) {
+        var img = e.target.closest(".ann-photo-img");
+        if (img && img.dataset.zoomSrc) {
+          openLightbox(img.dataset.zoomSrc);
+        }
+      };
+    }
+
+    function getSocialChannels(data) {
+      if (Array.isArray(data.socialChannels)) {
+        return data.socialChannels.filter(function (ch) {
+          return ch && (ch.url || ch.value || ch.label || ch.qrImage);
+        });
+      }
+      var list = [];
+      var p = data.profile || {};
+      if (p.facebookUrl) {
+        list.push({
+          id: "soc-fb-default",
+          type: "facebook",
+          label: p.facebookLabel || "Facebook ทางการ",
+          value: p.facebookText || "เพจอาจารย์แพน เทพมงคล",
+          url: p.facebookUrl,
+          qrImage: ""
+        });
+      }
+      if (p.lineUrl || p.lineId) {
+        var lineHref = p.lineUrl
+          ? p.lineUrl
+          : ("https://line.me/ti/p/~" + String(p.lineId || "").replace(/^@/, "").trim());
+        list.push({
+          id: "soc-line-default",
+          type: "line",
+          label: p.lineLabel || "LINE สำนัก",
+          value: p.lineId || p.lineUrl || "",
+          url: lineHref,
+          qrImage: ""
+        });
+      }
+      return list;
+    }
+
+    function buildSocialHref(ch) {
+      var rawUrl = ch.url ? String(ch.url).trim() : "";
+      var rawVal = ch.value ? String(ch.value).trim() : "";
+
+      if (ch.type === "phone") {
+        var telNum = (rawUrl || rawVal).replace(/[^0-9+]/g, "");
+        return telNum ? ("tel:" + telNum) : "";
+      }
+
+      if (rawUrl) {
+        if (/^(https?:\/\/|tel:|mailto:)/i.test(rawUrl)) return rawUrl;
+        return "https://" + rawUrl.replace(/^\/+/, "");
+      }
+
+      if (ch.type === "line" && rawVal) {
+        return "https://line.me/ti/p/~" + encodeURIComponent(rawVal.replace(/^@/, ""));
+      }
+
+      return "";
+    }
+
+    function renderSocialChannels(data) {
+      var listEl = document.getElementById("social-channel-list");
+      var footerLinksEl = document.getElementById("footer-social-links");
+      var channels = getSocialChannels(data);
+
+      if (listEl) {
+        if (!channels.length) {
+          listEl.innerHTML = '<p class="muted small">ยังไม่ได้เพิ่มช่องทางการติดต่อในระบบแอดมิน</p>';
+        } else {
+          listEl.innerHTML = channels.map(function (ch) {
+            var typeKey = PLATFORM_META[ch.type] ? ch.type : "other";
+            var meta = PLATFORM_META[typeKey];
+            var badgeText = ch.customBadge ? escapeHtml(ch.customBadge) : meta.badge;
+            var titleText = ch.label ? escapeHtml(ch.label) : meta.badge;
+            var subText = ch.value ? escapeHtml(ch.value) : meta.placeholder;
+            var href = buildSocialHref(ch);
+            var copyVal = ch.value || ch.url || "";
+            var qrSrc = ch.qrImage ? String(ch.qrImage).trim() : "";
+
+            return (
+              '<div class="social-item-row">' +
+                '<div class="social-item-top">' +
+                  '<div class="social-item-info">' +
+                    '<span class="social-pill type-' + escapeAttr(typeKey) + '">' + badgeText + '</span>' +
+                    '<div>' +
+                      '<div class="social-item-title">' + titleText + '</div>' +
+                      '<div class="muted small">' + subText + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  (qrSrc
+                    ? '<button type="button" class="qr-thumb-btn" data-qr-src="' + escapeAttr(qrSrc) + '" title="คลิกเพื่อขยาย QR Code">' +
+                        '<img src="' + escapeAttr(qrSrc) + '" alt="QR ' + titleText + '" />' +
+                        '<span>ขยาย QR</span>' +
+                      '</button>'
+                    : '') +
+                '</div>' +
+                '<div class="social-item-actions">' +
+                  (href
+                    ? '<a href="' + escapeAttr(href) + '" ' + (typeKey === "phone" ? '' : 'target="_blank" rel="noopener" ') + 'class="btn-gold small-btn">' + meta.actionText + '</a>'
+                    : '') +
+                  (copyVal
+                    ? '<button type="button" class="btn-outline-sm copy-social-btn" data-copy="' + escapeAttr(copyVal) + '">คัดลอก</button>'
+                    : '') +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          listEl.onclick = async function (e) {
+            var qrBtn = e.target.closest(".qr-thumb-btn");
+            if (qrBtn && qrBtn.dataset.qrSrc) {
+              openLightbox(qrBtn.dataset.qrSrc);
+              return;
+            }
+
+            var btn = e.target.closest(".copy-social-btn");
+            if (!btn) return;
+            await copyText(btn.dataset.copy);
+            var oldText = btn.textContent;
+            btn.textContent = "คัดลอกแล้ว";
+            setTimeout(function () {
+              btn.textContent = oldText;
+            }, 1800);
+          };
+        }
+      }
+
+      if (footerLinksEl) {
+        var mapHref = (data.profile && data.profile.mapUrl) ? data.profile.mapUrl : "https://shorturl.asia/dkfvF";
+        var extraLinks = channels.map(function (ch) {
+          var h = buildSocialHref(ch);
+          if (!h) return "";
+          var txt = ch.label ? escapeHtml(ch.label) : (PLATFORM_META[ch.type] ? PLATFORM_META[ch.type].badge : "ติดต่อ");
+          return '<a href="' + escapeAttr(h) + '" ' + (ch.type === "phone" ? '' : 'target="_blank" rel="noopener"') + '>' + txt + '</a>';
+        }).filter(Boolean).join(" • ");
+
+        footerLinksEl.innerHTML =
+          '<a id="footer-map-link" href="' + escapeAttr(mapHref) + '" target="_blank" rel="noopener">แผนที่สำนัก (Google Maps)</a>' +
+          (extraLinks ? ' • ' + extraLinks : '');
+      }
+    }
+
+    function getQueueGroups(data) {
+      if (Array.isArray(data.queueTables) && data.queueTables.length) {
+        return data.queueTables;
+      }
+      var p = data.profile || {};
+      var legacyList = [];
+      if (p.queueImage) {
+        legacyList.push({
+          id: "q-legacy-1",
+          title: p.queueLabel1 || "ตารางคิวประจำเดือน",
+          image1: p.queueImage,
+          label1: p.queueLabel1 || "ตารางคิวรูปที่ 1",
+          image2: p.queueImage2 || "",
+          label2: p.queueLabel2 || "ตารางคิวรูปที่ 2"
+        });
+      } else if (p.queueImage2) {
+        legacyList.push({
+          id: "q-legacy-2",
+          title: p.queueLabel2 || "ตารางคิวประจำเดือน",
+          image1: p.queueImage2,
+          label1: p.queueLabel2 || "ตารางคิวรูปที่ 2",
+          image2: "",
+          label2: ""
+        });
+      }
+      return legacyList;
+    }
+
+    function renderQueueSection(data) {
+      var queueCaption = document.getElementById("queue-caption");
+      var queueListEl = document.getElementById("queue-list-container");
+      var queueNote = (data.profile && data.profile.queueNote)
+        ? data.profile.queueNote
+        : "ตรวจสอบวันและช่วงเวลาเปิดรับคิวของสำนักประจำเดือน (คลิกที่รูปเพื่อขยาย)";
+
+      if (queueCaption) {
+        queueCaption.textContent = queueNote;
+      }
+
+      if (!queueListEl) return;
+
+      var groups = getQueueGroups(data);
+      if (!groups.length) {
+        queueListEl.innerHTML = '<div class="queue-table-frame"><p class="muted small">ยังไม่ได้เพิ่มรูปตารางคิวประจำเดือนนี้</p></div>';
+        return;
+      }
+
+      queueListEl.innerHTML = groups.map(function (grp, gIdx) {
+        var img1 = grp.image1 ? String(grp.image1).trim() : "";
+        var img2 = grp.image2 ? String(grp.image2).trim() : "";
+        var lbl1 = grp.label1 ? escapeHtml(grp.label1) : "ตารางคิวรูปที่ 1";
+        var lbl2 = grp.label2 ? escapeHtml(grp.label2) : "ตารางคิวรูปที่ 2";
+        var groupTitle = grp.title ? escapeHtml(grp.title) : ("ชุดตารางคิวที่ " + (gIdx + 1));
+
+        var card1 = img1
+          ? '<div class="queue-item-card">' +
+              '<div class="queue-item-label">' + lbl1 + '</div>' +
+              '<div class="queue-table-frame">' +
+                '<img src="' + escapeAttr(img1) + '" alt="' + lbl1 + '" class="queue-table-img" data-zoom-src="' + escapeAttr(img1) + '" />' +
+              '</div>' +
+            '</div>'
+          : "";
+
+        var card2 = img2
+          ? '<div class="queue-item-card">' +
+              '<div class="queue-item-label">' + lbl2 + '</div>' +
+              '<div class="queue-table-frame">' +
+                '<img src="' + escapeAttr(img2) + '" alt="' + lbl2 + '" class="queue-table-img" data-zoom-src="' + escapeAttr(img2) + '" />' +
+              '</div>' +
+            '</div>'
+          : "";
+
+        var gridClass = (img1 && img2) ? "queue-dual-grid" : "queue-single-grid";
+
+        return (
+          '<div class="queue-group-block">' +
+            '<div class="queue-group-heading">' + groupTitle + '</div>' +
+            '<div class="' + gridClass + '">' + (card1 + card2) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      queueListEl.onclick = function (e) {
+        var targetImg = e.target.closest(".queue-table-img");
+        if (targetImg && targetImg.dataset.zoomSrc) {
+          openLightbox(targetImg.dataset.zoomSrc);
+        }
+      };
+    }
+
+    function getReviewSlides(data) {
+      var list = Array.isArray(data.testimonials) ? data.testimonials : [];
+      return list.filter(function (item) {
+        return item && ((item.image && String(item.image).trim()) || (item.text && String(item.text).trim()));
+      });
+    }
+
+    function renderReviewCarousel(data) {
+      var carouselEl = document.getElementById("review-carousel");
+      var trackEl = document.getElementById("review-carousel-track");
+      var dotsEl = document.getElementById("review-carousel-dots");
+      var prevBtn = document.getElementById("review-prev-btn");
+      var nextBtn = document.getElementById("review-next-btn");
+
+      if (!trackEl || !dotsEl) return;
+
+      if (reviewAutoTimer) {
+        clearInterval(reviewAutoTimer);
+        reviewAutoTimer = null;
+      }
+
+      var slides = getReviewSlides(data);
+      if (!slides.length) {
+        trackEl.innerHTML = '<div class="review-slide"><div class="card review-empty-card"><p class="muted">ยังไม่มีรูปรีวิวในขณะนี้</p></div></div>';
+        dotsEl.innerHTML = "";
+        if (prevBtn) prevBtn.classList.add("hidden");
+        if (nextBtn) nextBtn.classList.add("hidden");
+        return;
+      }
+
+      if (reviewSlideIndex >= slides.length) {
+        reviewSlideIndex = 0;
+      }
+
+      var showNav = slides.length > 1;
+      if (prevBtn) prevBtn.classList.toggle("hidden", !showNav);
+      if (nextBtn) nextBtn.classList.toggle("hidden", !showNav);
+
+      trackEl.innerHTML = slides.map(function (item, idx) {
+        var imgSrc = item.image ? String(item.image).trim() : "";
+        var label = item.name ? escapeHtml(item.name) : ("รีวิวที่ " + (idx + 1));
+        var caption = item.text ? escapeHtml(item.text) : "";
+
+        if (imgSrc) {
+          return (
+            '<div class="review-slide">' +
+              '<figure class="card review-photo-card">' +
+                '<div class="review-photo-frame">' +
+                  '<img src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(label) + '" class="review-slide-img" data-full-src="' + escapeAttr(imgSrc) + '" />' +
+                '</div>' +
+                ((item.name || item.text)
+                  ? '<figcaption class="review-photo-caption">' +
+                      (item.name ? '<strong>' + label + '</strong>' : '') +
+                      (caption ? '<p class="muted small">' + caption + '</p>' : '') +
+                    '</figcaption>'
+                  : '') +
+              '</figure>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<div class="review-slide">' +
+            '<article class="card quote-card">' +
+              '<p class="quote-text">“' + caption + '”</p>' +
+              '<div class="quote-author">— ' + label + '</div>' +
+            '</article>' +
+          '</div>'
+        );
+      }).join("");
+
+      dotsEl.innerHTML = showNav
+        ? slides.map(function (_, idx) {
+            return '<button type="button" class="carousel-dot' + (idx === reviewSlideIndex ? ' active' : '') + '" data-slide="' + idx + '" aria-label="ไปที่รูปรีวิวที่ ' + (idx + 1) + '"></button>';
+          }).join("")
+        : "";
+
+      function goToSlide(idx) {
+        reviewSlideIndex = (idx + slides.length) % slides.length;
+        trackEl.style.transform = "translateX(-" + (reviewSlideIndex * 100) + "%)";
+        dotsEl.querySelectorAll(".carousel-dot").forEach(function (dot, i) {
+          dot.classList.toggle("active", i === reviewSlideIndex);
+        });
+      }
+
+      goToSlide(reviewSlideIndex);
+
+      if (prevBtn) {
+        prevBtn.onclick = function () {
+          goToSlide(reviewSlideIndex - 1);
+          restartAutoSlide();
+        };
+      }
+
+      if (nextBtn) {
+        nextBtn.onclick = function () {
+          goToSlide(reviewSlideIndex + 1);
+          restartAutoSlide();
+        };
+      }
+
+      dotsEl.onclick = function (e) {
+        var dot = e.target.closest(".carousel-dot");
+        if (!dot) return;
+        goToSlide(Number(dot.dataset.slide));
+        restartAutoSlide();
+      };
+
+      trackEl.onclick = function (e) {
+        var img = e.target.closest(".review-slide-img");
+        if (!img) return;
+        openLightbox(img.dataset.fullSrc || img.src);
+      };
+
+      function restartAutoSlide() {
+        if (reviewAutoTimer) clearInterval(reviewAutoTimer);
+        if (slides.length > 1) {
+          reviewAutoTimer = setInterval(function () {
+            goToSlide(reviewSlideIndex + 1);
+          }, 3500);
+        }
+      }
+
+      if (carouselEl) {
+        carouselEl.onmouseenter = function () {
+          if (reviewAutoTimer) clearInterval(reviewAutoTimer);
+        };
+        carouselEl.onmouseleave = function () {
+          restartAutoSlide();
+        };
+      }
+
+      restartAutoSlide();
+    }
+
+    function renderSite(data) {
+      setText("nav-name", data.profile.name);
+      setText("hero-name", data.profile.name);
+      setText("card-name", data.profile.name);
+      setText("footer-name", data.profile.name);
+      setText("hero-followers", data.profile.followers);
+      setText("hero-tagline", data.profile.tagline);
+      setText("hero-subtitle", data.profile.subtitle);
+      setText("card-location", data.profile.location);
+      setText("footer-location", data.profile.location);
+      setText("year", String(new Date().getFullYear()));
+
+      var heroMap = document.getElementById("hero-map-link");
+      if (heroMap && data.profile.mapUrl) heroMap.href = data.profile.mapUrl;
+
+      var avatarContainer = document.getElementById("avatar-container");
+      if (avatarContainer) {
+        avatarContainer.innerHTML = data.profile.avatarImage
+          ? '<img src="' + escapeAttr(data.profile.avatarImage) + '" alt="' + escapeAttr(data.profile.name) + '" />'
+          : '<span class="avatar-placeholder">❖</span>';
+      }
+
+      renderAnnouncements(data);
+
+      var srvContainer = document.getElementById("service-list");
+      if (srvContainer) {
+        srvContainer.innerHTML = (data.services || []).map(function (srv) {
+          return (
+            '<article class="card service-card">' +
+              '<span class="service-note">' + escapeHtml(srv.note) + '</span>' +
+              '<h3>' + escapeHtml(srv.title) + '</h3>' +
+              '<p class="muted">' + escapeHtml(srv.description) + '</p>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      var dayTabs = document.getElementById("day-tabs");
+      var colorResult = document.getElementById("color-result");
+      var colorsMap = data.auspiciousColors || DEFAULT_SITE_DATA.auspiciousColors;
+      var days = Object.keys(colorsMap);
+
+      function renderDayColor(dayName) {
+        selectedDay = dayName;
+        var info = colorsMap[dayName];
+        if (!info || !colorResult) return;
+
+        document.querySelectorAll(".day-tab").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.day === dayName);
+        });
+
+        colorResult.innerHTML =
+          '<h3 class="result-day-title">สีมงคลประจำ' + escapeHtml(dayName) + '</h3>' +
+          '<div class="color-grid">' +
+            '<div class="color-item"><span>เสริมการงาน</span><strong>' + escapeHtml(info.work) + '</strong></div>' +
+            '<div class="color-item"><span>เสริมการเงิน</span><strong>' + escapeHtml(info.money) + '</strong></div>' +
+            '<div class="color-item"><span>เสริมความรักและเมตตา</span><strong>' + escapeHtml(info.love) + '</strong></div>' +
+            '<div class="color-item avoid"><span>สีที่ควรเลี่ยง / กาลกิณี</span><strong>' + escapeHtml(info.avoid) + '</strong></div>' +
+          '</div>';
+      }
+
+      if (dayTabs) {
+        dayTabs.innerHTML = days.map(function (day) {
+          return '<button type="button" class="day-tab" data-day="' + escapeAttr(day) + '">' + escapeHtml(day) + '</button>';
+        }).join("");
+        dayTabs.onclick = function (e) {
+          var btn = e.target.closest(".day-tab");
+          if (btn) renderDayColor(btn.dataset.day);
+        };
+        renderDayColor(selectedDay);
+      }
+
+      renderReviewCarousel(data);
+
+      var adminContainer = document.getElementById("admin-list");
+      if (adminContainer) {
+        adminContainer.innerHTML = (data.admins || []).map(function (adm) {
+          return (
+            '<div class="card admin-card">' +
+              '<div>' +
+                '<div class="admin-name">' + escapeHtml(adm.name) + '</div>' +
+                '<div class="muted small">' + escapeHtml(adm.role) + '</div>' +
+                '<div class="admin-phone">' + escapeHtml(adm.phone) + '</div>' +
+              '</div>' +
+              '<div class="admin-actions">' +
+                '<a href="tel:' + escapeAttr(adm.telLink) + '" class="btn-gold small-btn">โทรออก</a>' +
+                '<button type="button" class="btn-outline-sm copy-phone-btn" data-phone="' + escapeAttr(adm.phone) + '">คัดลอกเบอร์</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        adminContainer.onclick = async function (e) {
+          var btn = e.target.closest(".copy-phone-btn");
+          if (!btn) return;
+          await copyText(btn.dataset.phone);
+          var oldText = btn.textContent;
+          btn.textContent = "คัดลอกแล้ว";
+          setTimeout(function () {
+            btn.textContent = oldText;
+          }, 1800);
+        };
+      }
+
+      renderSocialChannels(data);
+      renderQueueSection(data);
+    }
+
+    var lightboxModal = document.getElementById("queue-lightbox");
+    var closeLightboxBtn = document.getElementById("close-lightbox");
+    if (closeLightboxBtn && lightboxModal) {
+      closeLightboxBtn.onclick = function () {
+        lightboxModal.classList.add("hidden");
+      };
+      lightboxModal.onclick = function (e) {
+        if (e.target === lightboxModal) {
+          lightboxModal.classList.add("hidden");
+        }
+      };
+    }
+
+    function setText(id, text) {
+      var el = document.getElementById(id);
+      if (el && text !== undefined) el.textContent = text;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+      }
+    }
+
+    function escapeHtml(str) {
+      var s = String(str === undefined || str === null ? "" : str);
+      s = s.replace(/&/g, "\x26amp;");
+      s = s.replace(/</g, "\x26lt;");
+      s = s.replace(/>/g, "\x26gt;");
+      s = s.replace(/\x22/g, "\x26quot;");
+      s = s.replace(/\x27/g, "\x26#39;");
+      return s;
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    renderSite(loadSiteData());
+
+    if (isFirebaseConfigured()) {
+      var app = initializeApp(FIREBASE_CONFIG);
+      var db = getFirestore(app);
+      var docRef = doc(db, SITE_DOC_PATH.collection, SITE_DOC_PATH.docId);
+
+      onSnapshot(
+        docRef,
+        function (snap) {
+          if (snap.exists()) {
+            var raw = snap.data() || {};
+            var merged = Object.assign({}, DEFAULT_SITE_DATA, raw, {
+              profile: Object.assign({}, DEFAULT_SITE_DATA.profile, raw.profile || {})
+            });
+            localStorage.setItem("AJARN_PAN_SITE_DATA", JSON.stringify(merged));
+            renderSite(merged);
+          }
+        },
+        function (err) {
+          console.warn("Firestore read fallback:", err);
+        }
+      );
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ระบบผู้ดูแลสำนัก | อาจารย์แพน เทพมงคล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+
+  <!-- หน้าจอสำหรับแอดมินล็อกอิน -->
+  <div id="auth-screen" class="login-wrapper">
+    <div class="card login-card">
+      <span class="eyebrow">ADMIN ACCESS</span>
+      <h2>เข้าสู่ระบบจัดการสำนัก</h2>
+      <p class="muted small">เฉพาะแอดมินที่ได้รับสิทธิ์เท่านั้น ข้อมูลที่บันทึกจะอัปเดตขึ้นหน้าเว็บจริงทันที</p>
+
+      <form id="login-form">
+        <label for="admin-email">อีเมลแอดมิน</label>
+        <input type="email" id="admin-email" required autocomplete="username" placeholder="กรอกอีเมลแอดมิน" />
+
+        <label for="admin-password">รหัสผ่าน</label>
+        <input type="password" id="admin-password" required autocomplete="current-password" placeholder="กรอกรหัสผ่านผู้ดูแล" />
+
+        <button type="submit" id="login-submit-btn" class="btn-gold full-width" style="margin-top: 18px;">เข้าสู่ระบบ</button>
+      </form>
+      <p id="login-status" class="status-msg"></p>
+    </div>
+  </div>
+
+  <!-- แผงควบคุมหลักหลังล็อกอินสำเร็จ -->
+  <div id="admin-dashboard" class="hidden">
+    <header class="navbar">
+      <div class="container nav-content">
+        <div class="brand">
+          <span class="brand-symbol">❖</span>
+          <span>แผงควบคุมแอดมิน (อัปเดตสด)</span>
+        </div>
+        <nav class="nav-links">
+          <span id="sync-badge" class="verified-badge">พร้อมใช้งาน</span>
+          <a href="index.html" target="_blank" rel="noopener">เปิดดูหน้าเว็บจริง</a>
+          <button type="button" id="logout-btn" class="btn-outline-sm">ออกจากระบบ</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container admin-container">
+        <div class="card admin-banner">
+          <div>
+            <h2>แก้ไขและเพิ่มข้อมูลเว็บไซต์</h2>
+            <p class="muted small">ทุกหมวดสามารถเพิ่มและลบได้ ระบบจะบันทึกขึ้นฐานข้อมูลกลางและอัปเดตหน้าเว็บ</p>
+          </div>
+          <button type="button" id="save-all-profile-btn" class="btn-gold">บันทึกข้อมูลหลักทันที</button>
+        </div>
+
+        <!-- 1. ข้อมูลหลักและโปรไฟล์ -->
+        <section class="card admin-panel">
+          <h3>1. ข้อมูลหลักและโปรไฟล์สำนัก</h3>
+          <div class="form-grid-2">
+            <div>
+              <label for="f-name">ชื่ออาจารย์ / ชื่อสำนัก</label>
+              <input type="text" id="f-name" />
+            </div>
+            <div>
+              <label for="f-followers">จำนวนผู้ติดตาม</label>
+              <input type="text" id="f-followers" />
+            </div>
+            <div>
+              <label for="f-tagline">คำแนะนำ</label>
+              <input type="text" id="f-tagline" />
+            </div>
+            <div>
+              <label for="f-location">จังหวัด / ที่ตั้ง</label>
+              <input type="text" id="f-location" />
+            </div>
+            <div>
+              <label for="f-map">ลิงก์แผนที่สำนัก</label>
+              <input type="text" id="f-map" />
+            </div>
+            <div>
+              <label for="f-avatar">ชื่อไฟล์หรือลิงก์รูปโปรไฟล์อาจารย์</label>
+              <input type="text" id="f-avatar" placeholder="เช่น profile.jpg หรือ https://..." />
+            </div>
+            <div>
+              <label for="f-queue-note">คำอธิบายรวมตารางคิวประจำเดือน</label>
+              <input type="text" id="f-queue-note" placeholder="เช่น ตารางคิวประจำเดือนธันวาคม" />
+            </div>
+          </div>
+
+          <label for="f-subtitle">คำอธิบายแนวทาง</label>
+          <input type="text" id="f-subtitle" />
+        </section>
+
+        <!-- 2. เพิ่ม / ลบ รายชื่อแอดมิน -->
+        <section class="card admin-panel">
+          <h3>2. รายชื่อแอดมินผู้ประสานงาน (เพิ่ม / ลบ ได้อิสระ)</h3>
+          <form id="form-add-adm" class="form-grid-3">
+            <input type="text" id="adm-name" placeholder="ชื่อแอดมิน เช่น แอดมินบูม" required />
+            <input type="text" id="adm-phone" placeholder="เบอร์โทร เช่น 081-5642155" required />
+            <input type="text" id="adm-role" placeholder="หน้าที่ เช่น ประสานงานจองคิวและพิธีกรรม" />
+            <button type="submit" class="btn-gold small-btn">+ เพิ่มแอดมินทันที</button>
+          </form>
+          <div id="list-adm" class="manage-list"></div>
+        </section>
+
+        <!-- 2.1 เพิ่ม / ลบ ช่องทางการติดต่อ (เพิ่มได้ไม่จำกัดทุกแพลตฟอร์ม) -->
+        <section class="card admin-panel">
+          <h3>2.1 ช่องทางการติดต่อสำนัก (เพิ่ม / ลบ ได้ไม่จำกัดช่องทาง)</h3>
+          <form id="form-add-soc" class="form-grid-3">
+            <select id="soc-type" aria-label="ประเภทช่องทาง">
+              <option value="facebook">Facebook (เพจ / เฟสส่วนตัว)</option>
+              <option value="messenger">Facebook Messenger (แชท)</option>
+              <option value="line">LINE (ไลน์แอด / ไลน์ส่วนตัว)</option>
+              <option value="tiktok">TikTok</option>
+              <option value="instagram">Instagram</option>
+              <option value="youtube">YouTube</option>
+              <option value="phone">เบอร์โทรศัพท์เพิ่มเติม</option>
+              <option value="map">ลิงก์แผนที่ / สถานที่</option>
+              <option value="other">ช่องทางอื่นๆ (ระบุป้ายชื่อเอง)</option>
+            </select>
+            <input type="text" id="soc-custom-badge" placeholder="ป้ายชื่อย่อ (ถ้าเลือกช่องทางอื่นๆ เช่น X, Threads)" />
+            <input type="text" id="soc-label" placeholder="ชื่อช่องทาง เช่น เพจอาจารย์แพน หรือ LINE จองคิว" required />
+            <input type="text" id="soc-value" placeholder="ไอดี / ชื่อบัญชี / เบอร์ เช่น @ajarnpan" />
+            <input type="text" id="soc-url" placeholder="ลิงก์ URL เช่น https://facebook.com/... หรือ https://line.me/ti/p/..." />
+            <input type="text" id="soc-qr" placeholder="ชื่อไฟล์หรือลิงก์รูป QR Code (ไม่บังคับ เช่น qr-line.jpg)" />
+            <button type="submit" class="btn-gold small-btn">+ เพิ่มช่องทางติดต่อทันที</button>
+          </form>
+          <div id="list-soc" class="manage-list"></div>
+        </section>
+
+        <!-- 3. เพิ่ม / ลบ รูปตารางคิวประจำเดือน (รองรับ 2 รูปต่อชุด) -->
+        <section class="card admin-panel">
+          <h3>3. รูปตารางคิวประจำเดือน (เพิ่ม / ลบ ได้ ใส่ได้ 2 รูปต่อชุด)</h3>
+          <form id="form-add-queue" class="form-grid-2">
+            <input type="text" id="q-title" placeholder="ชื่อชุดตารางคิว เช่น คิวประจำเดือนธันวาคม" />
+            <input type="text" id="q-label1" placeholder="หัวข้อรูปที่ 1 เช่น ตารางคิวดูดวง" />
+            <input type="text" id="q-img1" placeholder="ชื่อไฟล์หรือลิงก์รูปตารางคิวที่ 1 เช่น queue-1.jpg" required />
+            <input type="text" id="q-label2" placeholder="หัวข้อรูปที่ 2 เช่น ตารางคิวพิธีกรรม (ไม่บังคับ)" />
+            <input type="text" id="q-img2" placeholder="ชื่อไฟล์หรือลิงก์รูปตารางคิวที่ 2 (ไม่บังคับ)" />
+            <button type="submit" class="btn-gold small-btn">+ เพิ่มตารางคิวทันที</button>
+          </form>
+          <div id="list-queue" class="manage-list"></div>
+        </section>
+
+        <!-- 4. เพิ่ม / ลบ ประกาศและกำหนดการ (อย่างน้อย 2 รูปต่อหัวข้อ + จัดข้อความให้อ่านง่าย) -->
+        <section class="card admin-panel">
+          <h3>4. ประกาศและกำหนดการ (ใส่รูปได้ทุกหัวข้อ อย่างน้อย 2 รูป + จัดข้อความให้อ่านง่าย)</h3>
+          <p class="muted small" style="margin-bottom: 12px;">
+            เคล็ดลับจัดข้อความให้อ่านง่าย: กด Enter เว้นบรรทัดแบ่งย่อหน้า หรือขึ้นต้นบรรทัดด้วย <code>- </code> เพื่อทำหัวข้อย่อย และใส่ <code>หัวข้อ: รายละเอียด</code> เพื่อให้ระบบเน้นตัวอักษรสีทองให้อัตโนมัติ
+          </p>
+
+          <form id="form-add-ann" class="ann-form-stack">
+            <div class="form-grid-2">
+              <input type="text" id="ann-tag" placeholder="ป้ายกำกับ เช่น กำหนดการสำคัญ" required />
+              <input type="text" id="ann-title" placeholder="หัวข้อประกาศ" required />
+            </div>
+
+            <textarea id="ann-detail" rows="5" placeholder="พิมพ์รายละเอียดประกาศ...
+วันเวลา: วันอาทิตย์ที่ 15 ธ.ค. เวลา 09.00 น.
+- เตรียมดอกไม้ธูปเทียนให้พร้อม
+- กรุณามาก่อนเวลานัดหมาย 15 นาที" required></textarea>
+
+            <div class="ann-img-builder">
+              <div class="ann-img-builder-head">
+                <span class="gold-text small">รูปประกอบประกาศ (บังคับอย่างน้อย 2 รูปต่อหัวข้อ เพิ่มต่อได้)</span>
+                <button type="button" id="add-ann-img-field-btn" class="btn-outline-sm">+ เพิ่มช่องรูปที่ 3 เป็นต้นไป</button>
+              </div>
+              <div id="ann-img-inputs" class="form-grid-2">
+                <input type="text" class="ann-img-input" placeholder="รูปที่ 1 (บังคับ) เช่น ann-1.jpg หรือ https://..." required />
+                <input type="text" class="ann-img-input" placeholder="รูปที่ 2 (บังคับ) เช่น ann-2.jpg หรือ https://..." required />
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ประกาศทันที</button>
+            </div>
+          </form>
+
+          <div id="list-ann" class="manage-list"></div>
+        </section>
+
+        <!-- 5. เพิ่ม / ลบ บริการ -->
+        <section class="card admin-panel">
+          <h3>5. ดูดวงและพิธีกรรม (เพิ่ม / ลบ ได้อิสระ)</h3>
+          <form id="form-add-srv" class="form-grid-3">
+            <input type="text" id="srv-title" placeholder="ชื่อบริการหรือพิธีกรรม" required />
+            <input type="text" id="srv-note" placeholder="หมายเหตุ เช่น นัดหมายล่วงหน้า" required />
+            <input type="text" id="srv-desc" placeholder="รายละเอียดบริการ" required />
+            <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ทันที</button>
+          </form>
+          <div id="list-srv" class="manage-list"></div>
+        </section>
+
+        <!-- 6. เพิ่ม / ลบ รูปรีวิวเลื่อนวน -->
+        <section class="card admin-panel">
+          <h3>6. รีวิว /  (เพิ่ม / ลบ ได้อิสระ รูปเลื่อนวนอัตโนมัติ)</h3>
+          <form id="form-add-rev" class="form-grid-3">
+            <input type="text" id="rev-img" placeholder="ชื่อไฟล์หรือลิงก์รูปรีวิว เช่น review-1.jpg" required />
+            <input type="text" id="rev-name" placeholder="หัวข้อหรือชื่อผู้รีวิว (ไม่บังคับ)" />
+            <input type="text" id="rev-text" placeholder="คำบรรยายสั้นๆ (ไม่บังคับ)" />
+            <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ทันที</button>
+          </form>
+          <div id="list-rev" class="manage-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script type="module">
+    var loginForm = document.getElementById("login-form");
+    var loginStatus = document.getElementById("login-status");
+    var authScreen = document.getElementById("auth-screen");
+    var dashboard = document.getElementById("admin-dashboard");
+    var syncBadge = document.getElementById("sync-badge");
+
+    if (window.location.protocol === "file:") {
+      loginStatus.textContent = "กรุณาเปิดหน้านี้ผ่าน Live Server (http://127.0.0.1:5500/...) ห้ามเปิดไฟล์ตรงๆ";
+    }
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { FIREBASE_CONFIG, SITE_DOC_PATH, isFirebaseConfigured } from "./firebase-config.js";
+
+    var useCloud = Boolean(typeof isFirebaseConfigured === "function" && isFirebaseConfigured());
+    var app, auth, db, docRef;
+
+    if (useCloud) {
+      app = initializeApp(FIREBASE_CONFIG);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      docRef = doc(db, SITE_DOC_PATH.collection, SITE_DOC_PATH.docId);
+    }
+
+    var baseData = typeof DEFAULT_SITE_DATA !== "undefined" ? DEFAULT_SITE_DATA : {
+      profile: { name: "อาจารย์แพน เทพมงคล", followers: "1.7 หมื่น+ ท่าน", tagline: "", subtitle: "", location: "จังหวัดหนองคาย", mapUrl: "https://shorturl.asia/dkfvF", avatarImage: "", queueNote: "" },
+      admins: [],
+      socialChannels: [],
+      queueTables: [],
+      announcements: [],
+      services: [],
+      testimonials: []
+    };
+
+    var SOC_LABELS = {
+      facebook: "FACEBOOK",
+      messenger: "MESSENGER",
+      line: "LINE",
+      tiktok: "TIKTOK",
+      instagram: "INSTAGRAM",
+      youtube: "YOUTUBE",
+      phone: "โทรศัพท์",
+      map: "แผนที่",
+      other: "ช่องทางติดต่อ"
+    };
+
+    var siteState = JSON.parse(JSON.stringify(baseData));
+
+    function normalizeState(raw) {
+      var merged = Object.assign({}, baseData, raw || {}, {
+        profile: Object.assign({}, baseData.profile, (raw && raw.profile) || {}),
+        admins: Array.isArray(raw && raw.admins) ? raw.admins.slice() : (baseData.admins || []).slice(),
+        socialChannels: Array.isArray(raw && raw.socialChannels) ? raw.socialChannels.slice() : [],
+        queueTables: Array.isArray(raw && raw.queueTables) ? raw.queueTables.slice() : [],
+        announcements: Array.isArray(raw && raw.announcements) ? raw.announcements.slice() : (baseData.announcements || []).slice(),
+        services: Array.isArray(raw && raw.services) ? raw.services.slice() : (baseData.services || []).slice(),
+        testimonials: Array.isArray(raw && raw.testimonials) ? raw.testimonials.slice() : (baseData.testimonials || []).slice()
+      });
+
+      if (!merged.queueTables.length && merged.profile && (merged.profile.queueImage || merged.profile.queueImage2)) {
+        merged.queueTables.push({
+          id: "q-init-1",
+          title: merged.profile.queueLabel1 || "ตารางคิวประจำเดือน",
+          image1: merged.profile.queueImage || "",
+          label1: merged.profile.queueLabel1 || "ตารางคิวรูปที่ 1",
+          image2: merged.profile.queueImage2 || "",
+          label2: merged.profile.queueLabel2 || "ตารางคิวรูปที่ 2"
+        });
+      }
+      return merged;
+    }
+
+    function setSyncStatus(text) {
+      if (syncBadge) syncBadge.textContent = text;
+    }
+
+    async function loadInitialState() {
+      if (useCloud && docRef) {
+        var snap = await getDoc(docRef);
+        if (snap.exists()) {
+          siteState = normalizeState(snap.data());
+          return;
+        }
+      }
+      var localSaved = localStorage.getItem("AJARN_PAN_SITE_DATA");
+      if (localSaved) {
+        siteState = normalizeState(JSON.parse(localSaved));
+      } else {
+        siteState = normalizeState(baseData);
+      }
+    }
+
+    async function persistState(showAlertMessage) {
+      localStorage.setItem("AJARN_PAN_SITE_DATA", JSON.stringify(siteState));
+      if (useCloud && docRef) {
+        try {
+          setSyncStatus("กำลังบันทึกขึ้นระบบ...");
+          await setDoc(docRef, siteState, { merge: true });
+          setSyncStatus("อัปเดตขึ้นเว็บจริงแล้ว");
+        } catch (err) {
+          console.error(err);
+          setSyncStatus("บันทึกไม่สำเร็จ (ตรวจสอบสิทธิ์ Firestore)");
+          alert("ไม่สามารถบันทึกลงฐานข้อมูลได้ กรุณาตรวจสอบสิทธิ์ผู้ใช้งานใน Firestore Rules");
+          return;
+        }
+      } else {
+        setSyncStatus("บันทึกในเครื่อง (ยังไม่ได้ตั้งค่า Firebase)");
+      }
+      renderAllLists();
+      if (showAlertMessage) {
+        alert("บันทึกข้อมูลและอัปเดตหน้าเว็บเรียบร้อยแล้ว");
+      }
+    }
+
+    function fillProfileInputs() {
+      document.getElementById("f-name").value = siteState.profile.name || "";
+      document.getElementById("f-followers").value = siteState.profile.followers || "";
+      document.getElementById("f-tagline").value = siteState.profile.tagline || "";
+      document.getElementById("f-subtitle").value = siteState.profile.subtitle || "";
+      document.getElementById("f-location").value = siteState.profile.location || "";
+      document.getElementById("f-map").value = siteState.profile.mapUrl || "";
+      document.getElementById("f-avatar").value = siteState.profile.avatarImage || "";
+      document.getElementById("f-queue-note").value = siteState.profile.queueNote || "";
+    }
+
+    function readProfileInputs() {
+      siteState.profile.name = document.getElementById("f-name").value.trim();
+      siteState.profile.followers = document.getElementById("f-followers").value.trim();
+      siteState.profile.tagline = document.getElementById("f-tagline").value.trim();
+      siteState.profile.subtitle = document.getElementById("f-subtitle").value.trim();
+      siteState.profile.location = document.getElementById("f-location").value.trim();
+      siteState.profile.mapUrl = document.getElementById("f-map").value.trim();
+      siteState.profile.avatarImage = document.getElementById("f-avatar").value.trim();
+      siteState.profile.queueNote = document.getElementById("f-queue-note").value.trim();
+    }
+
+    function resetAnnouncementImageInputs() {
+      var wrap = document.getElementById("ann-img-inputs");
+      if (!wrap) return;
+      wrap.innerHTML =
+        '<input type="text" class="ann-img-input" placeholder="รูปที่ 1 (บังคับ) เช่น ann-1.jpg หรือ https://..." required />' +
+        '<input type="text" class="ann-img-input" placeholder="รูปที่ 2 (บังคับ) เช่น ann-2.jpg หรือ https://..." required />';
+    }
+
+    document.getElementById("add-ann-img-field-btn").addEventListener("click", function () {
+      var wrap = document.getElementById("ann-img-inputs");
+      if (!wrap) return;
+      var currentCount = wrap.querySelectorAll(".ann-img-input").length;
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "ann-img-input";
+      inp.placeholder = "รูปที่ " + (currentCount + 1) + " (เพิ่มเติม) เช่น ann-" + (currentCount + 1) + ".jpg";
+      wrap.appendChild(inp);
+    });
+
+    function getAnnouncementImgCount(item) {
+      var imgs = [];
+      if (Array.isArray(item.images)) {
+        item.images.forEach(function (s) {
+          var v = s ? String(s).trim() : "";
+          if (v && imgs.indexOf(v) === -1) imgs.push(v);
+        });
+      }
+      ["image1", "image2", "image3", "image"].forEach(function (k) {
+        var v = item && item[k] ? String(item[k]).trim() : "";
+        if (v && imgs.indexOf(v) === -1) imgs.push(v);
+      });
+      return imgs.length;
+    }
+
+    function renderAllLists() {
+      document.getElementById("list-adm").innerHTML = (siteState.admins || []).map(function (adm, i) {
+        return (
+          '<div class="manage-item">' +
+            '<div>' +
+              '<strong>' + escapeText(adm.name) + '</strong> — ' +
+              '<span class="gold-text">' + escapeText(adm.phone) + '</span>' +
+              (adm.role ? ' <span class="muted small">(' + escapeText(adm.role) + ')</span>' : '') +
+            '</div>' +
+            '<button type="button" class="danger-btn" onclick="removeEntry(\x27admins\x27, ' + i + ')">ลบ</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("list-soc").innerHTML = (siteState.socialChannels || []).map(function (ch, i) {
+        var badge = ch.customBadge ? ch.customBadge : (SOC_LABELS[ch.type] || "ช่องทางติดต่อ");
+        var detail = [ch.value, ch.url, ch.qrImage ? ("QR: " + ch.qrImage) : ""].filter(Boolean).join(" | ");
+        return (
+          '<div class="manage-item">' +
+            '<div>' +
+              '<span class="tag">' + escapeText(badge) + '</span> ' +
+              '<strong>' + escapeText(ch.label || badge) + '</strong>' +
+              (detail ? ' — <span class="muted small">' + escapeText(detail) + '</span>' : '') +
+            '</div>' +
+            '<button type="button" class="danger-btn" onclick="removeEntry(\x27socialChannels\x27, ' + i + ')">ลบ</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("list-queue").innerHTML = (siteState.queueTables || []).map(function (q, i) {
+        var imgSummary = [q.image1, q.image2].filter(Boolean).join(" , ");
+        return (
+          '<div class="manage-item">' +
+            '<div>' +
+              '<strong>' + escapeText(q.title || ("ชุดตารางคิวที่ " + (i + 1))) + '</strong>' +
+              (imgSummary ? ' — <span class="muted small">' + escapeText(imgSummary) + '</span>' : '') +
+            '</div>' +
+            '<button type="button" class="danger-btn" onclick="removeEntry(\x27queueTables\x27, ' + i + ')">ลบ</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("list-ann").innerHTML = (siteState.announcements || []).map(function (item, i) {
+        var imgCount = getAnnouncementImgCount(item);
+        return (
+          '<div class="manage-item">' +
+            '<div>' +
+              '<strong>[' + escapeText(item.date) + '] ' + escapeText(item.title) + '</strong> ' +
+              '<span class="tag">' + imgCount + ' รูป</span>' +
+              '<div class="muted small">' + escapeText(String(item.detail || "").replace(/\n+/g, " / ")) + '</div>' +
+            '</div>' +
+            '<button type="button" class="danger-btn" onclick="removeEntry(\x27announcements\x27, ' + i + ')">ลบ</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("list-srv").innerHTML = (siteState.services || []).map(function (item, i) {
+        return (
+          '<div class="manage-item">' +
+            '<div><strong>' + escapeText(item.title) + '</strong> <span class="tag">' + escapeText(item.note) + '</span></div>' +
+            '<button type="button" class="danger-btn" onclick="removeEntry(\x27services\x27, ' + i + ')">ลบ</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("list-rev").innerHTML = (siteState.testimonials || []).map(function (item, i) {
+        return (
+          '<div class="manage-item">' +
+            '<div>' +
+              '<strong>' + escapeText(item.image || item.name || ("รูปรีวิว #" + (i + 1))) + '</strong>' +
+              (item.name ? ' — <span class="muted">' + escapeText(item.name) + '</span>' : '') +
+              (item.text ? ' <span class="muted small">(' + escapeText(item.text) + ')</span>' : '') +
+            '</div>' +
+            '<button type="button" class="danger-btn" onclick="removeEntry(\x27testimonials\x27, ' + i + ')">ลบ</button>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    window.removeEntry = async function (sectionKey, idx) {
+      if (!Array.isArray(siteState[sectionKey])) return;
+      siteState[sectionKey].splice(idx, 1);
+      await persistState(false);
+    };
+
+    document.getElementById("save-all-profile-btn").addEventListener("click", async function () {
+      readProfileInputs();
+      await persistState(true);
+    });
+
+    document.getElementById("form-add-adm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var phoneVal = document.getElementById("adm-phone").value.trim();
+      siteState.admins.push({
+        id: "adm-" + Date.now(),
+        name: document.getElementById("adm-name").value.trim(),
+        phone: phoneVal,
+        telLink: phoneVal.replace(/[^0-9+]/g, ""),
+        role: document.getElementById("adm-role").value.trim() || "แอดมินผู้ประสานงานสำนัก"
+      });
+      e.target.reset();
+      await persistState(false);
+    });
+
+    document.getElementById("form-add-soc").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var typeVal = document.getElementById("soc-type").value;
+      var customBadgeVal = document.getElementById("soc-custom-badge").value.trim();
+      var labelVal = document.getElementById("soc-label").value.trim();
+      var valueVal = document.getElementById("soc-value").value.trim();
+      var urlVal = document.getElementById("soc-url").value.trim();
+      var qrVal = document.getElementById("soc-qr").value.trim();
+
+      if (!valueVal && !urlVal && !qrVal) {
+        alert("กรุณากรอกไอดี/ชื่อบัญชี ลิงก์ URL หรือรูป QR Code อย่างน้อย 1 ช่อง");
+        return;
+      }
+
+      siteState.socialChannels.push({
+        id: "soc-" + Date.now(),
+        type: typeVal,
+        customBadge: customBadgeVal,
+        label: labelVal,
+        value: valueVal,
+        url: urlVal,
+        qrImage: qrVal
+      });
+      e.target.reset();
+      await persistState(false);
+    });
+
+    document.getElementById("form-add-queue").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      siteState.queueTables.push({
+        id: "q-" + Date.now(),
+        title: document.getElementById("q-title").value.trim() || "ตารางคิวประจำเดือน",
+        label1: document.getElementById("q-label1").value.trim() || "ตารางคิวรูปที่ 1",
+        image1: document.getElementById("q-img1").value.trim(),
+        label2: document.getElementById("q-label2").value.trim() || "ตารางคิวรูปที่ 2",
+        image2: document.getElementById("q-img2").value.trim()
+      });
+      e.target.reset();
+      await persistState(false);
+    });
+
+    document.getElementById("form-add-ann").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var imgInputs = Array.prototype.slice.call(document.querySelectorAll("#ann-img-inputs .ann-img-input"));
+      var imgs = imgInputs.map(function (el) { return el.value.trim(); }).filter(Boolean);
+
+      if (imgs.length < 2) {
+        alert("กรุณาใส่รูปประกอบประกาศอย่างน้อย 2 รูปต่อหัวข้อครับ");
+        return;
+      }
+
+      siteState.announcements.unshift({
+        id: "ann-" + Date.now(),
+        date: document.getElementById("ann-tag").value.trim(),
+        title: document.getElementById("ann-title").value.trim(),
+        detail: document.getElementById("ann-detail").value.trim(),
+        images: imgs
+      });
+      e.target.reset();
+      resetAnnouncementImageInputs();
+      await persistState(false);
+    });
+
+    document.getElementById("form-add-srv").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      siteState.services.push({
+        id: "srv-" + Date.now(),
+        title: document.getElementById("srv-title").value.trim(),
+        note: document.getElementById("srv-note").value.trim(),
+        description: document.getElementById("srv-desc").value.trim()
+      });
+      e.target.reset();
+      await persistState(false);
+    });
+
+    document.getElementById("form-add-rev").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      siteState.testimonials.unshift({
+        id: "rev-" + Date.now(),
+        image: document.getElementById("rev-img").value.trim(),
+        name: document.getElementById("rev-name").value.trim(),
+        text: document.getElementById("rev-text").value.trim()
+      });
+      e.target.reset();
+      await persistState(false);
+    });
+
+    function escapeText(v) {
+      var s = String(v === undefined || v === null ? "" : v);
+      s = s.replace(/&/g, "\x26amp;");
+      s = s.replace(/</g, "\x26lt;");
+      s = s.replace(/>/g, "\x26gt;");
+      s = s.replace(/\x22/g, "\x26quot;");
+      s = s.replace(/\x27/g, "\x26#39;");
+      return s;
+    }
+
+    if (useCloud && auth) {
+      onAuthStateChanged(auth, async function (user) {
+        if (user) {
+          authScreen.classList.add("hidden");
+          dashboard.classList.remove("hidden");
+          await loadInitialState();
+          fillProfileInputs();
+          renderAllLists();
+          setSyncStatus("เชื่อมต่อฐานข้อมูลแล้ว");
+        } else {
+          authScreen.classList.remove("hidden");
+          dashboard.classList.add("hidden");
+        }
+      });
+
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        loginStatus.textContent = "กำลังตรวจสอบสิทธิ์...";
+        try {
+          await signInWithEmailAndPassword(
+            auth,
+            document.getElementById("admin-email").value.trim(),
+            document.getElementById("admin-password").value
+          );
+          loginStatus.textContent = "";
+        } catch (err) {
+          loginStatus.textContent = "ล็อกอินไม่สำเร็จ: " + (err && err.code ? err.code : "อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+        }
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", async function () {
+        await signOut(auth);
+      });
+    } else {
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        loginStatus.textContent = "ยังไม่ได้ตั้งค่า Firebase Config ในไฟล์ firebase-config.js";
+      });
+      authScreen.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      loadInitialState().then(function () {
+        fillProfileInputs();
+        renderAllLists();
+        setSyncStatus("โหมดทดลอง (ตั้งค่า firebase-config.js เพื่ออัปเดตสด)");
+      });
+    }
+  </script>
+</body>
+</html>
