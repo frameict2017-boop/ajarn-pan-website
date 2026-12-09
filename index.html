@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>อาจารย์แพน เทพมงคล | ดูดวงชะตาและพิธีเสริมสิริมงคล หนองคาย</title>
 
-  <!-- SEO Meta Tags ให้คนค้นหาเจอบน Google -->
+  <!-- SEO Meta Tags ให้บุคคลภายนอกค้นหาเจอบน Google -->
   <meta name="description" content="เว็บไซต์ทางการ อาจารย์แพน เทพมงคล สำนักจังหวัดหนองคาย ดูดวงชะตา พิธีบวงสรวงเสริมสิริมงคล ตรวจสอบตารางคิวประจำเดือนและติดต่อแอดมินบูม 081-5642155 แอดมินเส 081-9154326" />
   <meta name="keywords" content="อาจารย์แพน เทพมงคล, สำนักอาจารย์แพน หนองคาย, ดูดวง หนองคาย, พยากรณ์ดวงชะตา, พิธีเสริมสิริมงคล, ตารางคิวอาจารย์แพน, แอดมินบูม, แอดมินเส" />
   <meta name="author" content="อาจารย์แพน เทพมงคล" />
@@ -70,7 +70,7 @@
       <nav class="nav-links" aria-label="เมนูหลักของเว็บไซต์">
         <a href="#announcements">ประกาศ</a>
         <a href="#services">บริการและพิธีกรรม</a>
-        <a href="#auspicious">สีมงคล</a>
+        <a href="#auspicious">สีและเครื่องประดับมงคล</a>
         <a href="#testimonials">เสียงตอบรับ</a>
         <a href="#contact" class="btn-outline-sm">ตารางคิว / ติดต่อสำนัก</a>
       </nav>
@@ -116,6 +116,7 @@
           <h2>ประกาศและกำหนดการจากสำนัก</h2>
         </div>
         <div id="announcement-list" class="stack-list"></div>
+        <div id="videos-announcements" class="section-video-wrap"></div>
       </div>
     </section>
 
@@ -126,6 +127,7 @@
           <h2>พิธีเสริมสิริมงคล</h2>
         </div>
         <div id="service-list" class="grid-3"></div>
+        <div id="videos-services" class="section-video-wrap"></div>
       </div>
     </section>
 
@@ -133,10 +135,11 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">DAILY GUIDANCE</span>
-          <h2>ตารางสีเสื้อมงคลประจำวัน</h2>
+          <h2>ตารางสีเสื้อมงคลและเครื่องประดับประจำวัน</h2>
         </div>
         <div class="day-tabs" id="day-tabs"></div>
         <div class="color-result-box" id="color-result"></div>
+        <div id="videos-auspicious" class="section-video-wrap"></div>
       </div>
     </section>
 
@@ -155,6 +158,7 @@
           <button type="button" class="carousel-btn next" id="review-next-btn" aria-label="รูปรีวิวถัดไป">›</button>
           <div class="carousel-dots" id="review-carousel-dots"></div>
         </div>
+        <div id="videos-testimonials" class="section-video-wrap"></div>
       </div>
     </section>
 
@@ -182,6 +186,8 @@
             <div id="queue-list-container" class="queue-group-stack"></div>
           </div>
         </div>
+
+        <div id="videos-contact" class="section-video-wrap"></div>
       </div>
     </section>
   </main>
@@ -211,6 +217,16 @@
     var selectedDay = defaultDays[new Date().getDay()] || "วันอาทิตย์";
     var reviewSlideIndex = 0;
     var reviewAutoTimer = null;
+
+    var DEFAULT_ACCESSORIES_BY_DAY = {
+      "วันอาทิตย์": "ทองคำ, ทับทิม, เครื่องประดับโทนสีแดงหรือสีทอง",
+      "วันจันทร์": "ไข่มุก, เงินแท้, ทองคำขาว, พลอยสีเหลืองนวล",
+      "วันอังคาร": "พิงค์โกลด์, โรสควอตซ์, ปะการัง, พลอยสีชมพู",
+      "วันพุธ": "หยกเขียว, มรกต, โกเมน, เครื่องประดับโทนสีเขียว",
+      "วันพฤหัสบดี": "บุษราคัม, อำพัน, ทองคำ, พลอยสีส้มหรือสีเหลืองทอง",
+      "วันศุกร์": "ไพลิน, เพชร, อความารีน, เครื่องประดับโทนสีฟ้าหรือน้ำเงิน",
+      "วันเสาร์": "นิลดำ, อเมทิสต์, ไหมทอง, เครื่องประดับโทนสีม่วงหรือดำ"
+    };
 
     var PLATFORM_META = {
       facebook: { badge: "FACEBOOK", actionText: "เปิดเพจ", placeholder: "เข้าชมเพจทางการ" },
@@ -269,6 +285,124 @@
       var escaped = escapeHtml(line);
       return escaped.replace(/^([^:\n]{1,45}):(\s*)(.+)$/, function (_, label, space, rest) {
         return '<span class="detail-lead">' + label + ':</span>' + space + rest;
+      });
+    }
+
+    function parseVideoSource(rawUrl) {
+      var url = String(rawUrl || "").trim();
+      if (!url) return { kind: "none", src: "", raw: "" };
+
+      // YouTube (watch, youtu.be, shorts, embed)
+      var ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          kind: "iframe",
+          platform: "YouTube",
+          src: "https://www.youtube.com/embed/" + ytMatch[1],
+          raw: url
+        };
+      }
+
+      // TikTok
+      var ttMatch = url.match(/tiktok\.com\/(?:@[^/]+\/video\/|v\/)(\d+)/);
+      if (ttMatch && ttMatch[1]) {
+        return {
+          kind: "iframe",
+          platform: "TikTok",
+          src: "https://www.tiktok.com/embed/v2/" + ttMatch[1],
+          raw: url
+        };
+      }
+
+      // Facebook Video / Reel
+      if (/facebook\.com|fb\.watch/i.test(url)) {
+        return {
+          kind: "iframe",
+          platform: "Facebook",
+          src: "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(url) + "&show_text=false",
+          raw: url
+        };
+      }
+
+      // ไฟล์วิดีโอตรง (.mp4, .webm, .ogg, .mov)
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+        return {
+          kind: "video",
+          platform: "วิดีโอ",
+          src: url,
+          raw: url
+        };
+      }
+
+      return {
+        kind: "link",
+        platform: "ลิงก์วิดีโอ",
+        src: url,
+        raw: url
+      };
+    }
+
+    function renderSectionVideos(data) {
+      var sections = ["announcements", "services", "auspicious", "testimonials", "contact"];
+      var allVideos = Array.isArray(data.videos) ? data.videos : [];
+
+      sections.forEach(function (secKey) {
+        var container = document.getElementById("videos-" + secKey);
+        if (!container) return;
+
+        var matched = allVideos.filter(function (v) {
+          return v && (v.section || "services") === secKey && v.url;
+        });
+
+        if (!matched.length) {
+          container.innerHTML = "";
+          return;
+        }
+
+        var gridClass = matched.length === 1 ? "video-grid-1" : "video-grid-2";
+
+        container.innerHTML =
+          '<div class="video-subsection-head">' +
+            '<span class="tag">วิดีโอประกอบหัวข้อนี้ (' + matched.length + ' คลิป)</span>' +
+          '</div>' +
+          '<div class="video-grid ' + gridClass + '">' +
+            matched.map(function (v) {
+              var parsed = parseVideoSource(v.url);
+              var titleHtml = v.title ? '<h4 class="video-card-title">' + escapeHtml(v.title) + '</h4>' : '';
+              var descHtml = v.description
+                ? '<div class="video-card-desc">' + formatReadableDetail(v.description) + '</div>'
+                : '';
+
+              var mediaHtml = "";
+              if (parsed.kind === "iframe") {
+                mediaHtml =
+                  '<div class="video-embed-frame">' +
+                    '<iframe src="' + escapeAttr(parsed.src) + '" title="' + escapeAttr(v.title || "วิดีโอ") + '" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>' +
+                  '</div>';
+              } else if (parsed.kind === "video") {
+                mediaHtml =
+                  '<div class="video-embed-frame">' +
+                    '<video controls preload="metadata" playsinline src="' + escapeAttr(parsed.src) + '"></video>' +
+                  '</div>';
+              } else {
+                mediaHtml =
+                  '<div class="video-link-fallback">' +
+                    '<p class="muted small">คลิกปุ่มด้านล่างเพื่อรับชมวิดีโอ</p>' +
+                    '<a href="' + escapeAttr(parsed.raw) + '" target="_blank" rel="noopener" class="btn-gold small-btn">เปิดรับชมวิดีโอ</a>' +
+                  '</div>';
+              }
+
+              return (
+                '<article class="card video-card">' +
+                  mediaHtml +
+                  '<div class="video-card-body">' +
+                    titleHtml +
+                    descHtml +
+                  '</div>' +
+                '</article>'
+              );
+            }).join("") +
+          '</div>';
       });
     }
 
@@ -730,7 +864,7 @@
             '<article class="card service-card">' +
               '<span class="service-note">' + escapeHtml(srv.note) + '</span>' +
               '<h3>' + escapeHtml(srv.title) + '</h3>' +
-              '<p class="muted">' + escapeHtml(srv.description) + '</p>' +
+              '<div class="service-body">' + formatReadableDetail(srv.description || "") + '</div>' +
             '</article>'
           );
         }).join("");
@@ -746,16 +880,21 @@
         var info = colorsMap[dayName];
         if (!info || !colorResult) return;
 
+        var accessoryText = (info.accessory && String(info.accessory).trim())
+          ? info.accessory
+          : (DEFAULT_ACCESSORIES_BY_DAY[dayName] || "ทองคำ, เงินแท้, อัญมณีมงคลประจำวัน");
+
         document.querySelectorAll(".day-tab").forEach(function (btn) {
           btn.classList.toggle("active", btn.dataset.day === dayName);
         });
 
         colorResult.innerHTML =
-          '<h3 class="result-day-title">สีมงคลประจำ' + escapeHtml(dayName) + '</h3>' +
-          '<div class="color-grid">' +
+          '<h3 class="result-day-title">สีมงคลและเครื่องประดับประจำ' + escapeHtml(dayName) + '</h3>' +
+          '<div class="color-grid color-grid-5">' +
             '<div class="color-item"><span>เสริมการงาน</span><strong>' + escapeHtml(info.work) + '</strong></div>' +
             '<div class="color-item"><span>เสริมการเงิน</span><strong>' + escapeHtml(info.money) + '</strong></div>' +
             '<div class="color-item"><span>เสริมความรักและเมตตา</span><strong>' + escapeHtml(info.love) + '</strong></div>' +
+            '<div class="color-item accessory"><span>เครื่องประดับมงคล</span><strong>' + escapeHtml(accessoryText) + '</strong></div>' +
             '<div class="color-item avoid"><span>สีที่ควรเลี่ยง / กาลกิณี</span><strong>' + escapeHtml(info.avoid) + '</strong></div>' +
           '</div>';
       }
@@ -805,6 +944,7 @@
 
       renderSocialChannels(data);
       renderQueueSection(data);
+      renderSectionVideos(data);
     }
 
     var lightboxModal = document.getElementById("queue-lightbox");
@@ -865,7 +1005,8 @@
           if (snap.exists()) {
             var raw = snap.data() || {};
             var merged = Object.assign({}, DEFAULT_SITE_DATA, raw, {
-              profile: Object.assign({}, DEFAULT_SITE_DATA.profile, raw.profile || {})
+              profile: Object.assign({}, DEFAULT_SITE_DATA.profile, raw.profile || {}),
+              auspiciousColors: Object.assign({}, DEFAULT_SITE_DATA.auspiciousColors, raw.auspiciousColors || {})
             });
             localStorage.setItem("AJARN_PAN_SITE_DATA", JSON.stringify(merged));
             renderSite(merged);

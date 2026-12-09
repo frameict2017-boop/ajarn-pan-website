@@ -52,8 +52,8 @@
       <div class="container admin-container">
         <div class="card admin-banner">
           <div>
-            <h2>แก้ไขและเพิ่มข้อมูลเว็บไซต์</h2>
-            <p class="muted small">ทุกหมวดสามารถเพิ่มและลบได้ ระบบจะบันทึกขึ้นฐานข้อมูลกลางและอัปเดตหน้าเว็บ</p>
+            <h2>แก้ไขและเพิ่มข้อมูลเว็บไซต์แบบเห็นผลทันที</h2>
+            <p class="muted small">ทุกหมวดสามารถเพิ่ม แก้ไข และลบได้อิสระ ระบบจะบันทึกขึ้นฐานข้อมูลกลางและอัปเดตหน้าเว็บจริงทันที</p>
           </div>
           <button type="button" id="save-all-profile-btn" class="btn-gold">บันทึกข้อมูลหลักทันที</button>
         </div>
@@ -71,7 +71,7 @@
               <input type="text" id="f-followers" />
             </div>
             <div>
-              <label for="f-tagline">คำแนะนำ</label>
+              <label for="f-tagline">คำโปรยหลัก</label>
               <input type="text" id="f-tagline" />
             </div>
             <div>
@@ -108,7 +108,7 @@
           <div id="list-adm" class="manage-list"></div>
         </section>
 
-        <!-- 2.1 เพิ่ม / ลบ ช่องทางการติดต่อ (เพิ่มได้ไม่จำกัดทุกแพลตฟอร์ม) -->
+        <!-- 2.1 เพิ่ม / ลบ ช่องทางการติดต่อ -->
         <section class="card admin-panel">
           <h3>2.1 ช่องทางการติดต่อสำนัก (เพิ่ม / ลบ ได้ไม่จำกัดช่องทาง)</h3>
           <form id="form-add-soc" class="form-grid-3">
@@ -133,7 +133,7 @@
           <div id="list-soc" class="manage-list"></div>
         </section>
 
-        <!-- 3. เพิ่ม / ลบ รูปตารางคิวประจำเดือน (รองรับ 2 รูปต่อชุด) -->
+        <!-- 3. เพิ่ม / ลบ รูปตารางคิวประจำเดือน -->
         <section class="card admin-panel">
           <h3>3. รูปตารางคิวประจำเดือน (เพิ่ม / ลบ ได้ ใส่ได้ 2 รูปต่อชุด)</h3>
           <form id="form-add-queue" class="form-grid-2">
@@ -147,7 +147,7 @@
           <div id="list-queue" class="manage-list"></div>
         </section>
 
-        <!-- 4. เพิ่ม / ลบ ประกาศและกำหนดการ (อย่างน้อย 2 รูปต่อหัวข้อ + จัดข้อความให้อ่านง่าย) -->
+        <!-- 4. เพิ่ม / ลบ ประกาศและกำหนดการ -->
         <section class="card admin-panel">
           <h3>4. ประกาศและกำหนดการ (ใส่รูปได้ทุกหัวข้อ อย่างน้อย 2 รูป + จัดข้อความให้อ่านง่าย)</h3>
           <p class="muted small" style="margin-bottom: 12px;">
@@ -184,21 +184,104 @@
           <div id="list-ann" class="manage-list"></div>
         </section>
 
-        <!-- 5. เพิ่ม / ลบ บริการ -->
+        <!-- 5. เพิ่ม / ลบ พิธีเสริมสิริมงคล (ปรับบรรทัดให้เป็นระเบียบได้) -->
         <section class="card admin-panel">
-          <h3>5. ดูดวงและพิธีกรรม (เพิ่ม / ลบ ได้อิสระ)</h3>
-          <form id="form-add-srv" class="form-grid-3">
-            <input type="text" id="srv-title" placeholder="ชื่อบริการหรือพิธีกรรม" required />
-            <input type="text" id="srv-note" placeholder="หมายเหตุ เช่น นัดหมายล่วงหน้า" required />
-            <input type="text" id="srv-desc" placeholder="รายละเอียดบริการ" required />
-            <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ทันที</button>
+          <h3>5. รายการพยากรณ์และพิธีเสริมสิริมงคล (กด Enter ปรับบรรทัดให้เป็นระเบียบได้)</h3>
+          <p class="muted small" style="margin-bottom: 12px;">
+            สามารถกด Enter เพื่อขึ้นบรรทัดใหม่ แบ่งย่อหน้า หรือขึ้นต้นด้วย <code>- </code> เพื่อจัดรายการขั้นตอน/สิ่งที่ต้องเตรียมให้เป็นระเบียบ
+          </p>
+          <form id="form-add-srv" class="ann-form-stack">
+            <div class="form-grid-2">
+              <input type="text" id="srv-title" placeholder="ชื่อบริการหรือพิธีกรรม เช่น พิธีบวงสรวงเสริมดวงชะตา" required />
+              <input type="text" id="srv-note" placeholder="หมายเหตุ เช่น นัดหมายล่วงหน้า" required />
+            </div>
+            <textarea id="srv-desc" rows="5" placeholder="พิมพ์รายละเอียดพิธีกรรม (กด Enter ขึ้นบรรทัดใหม่ได้)...
+รูปแบบพิธี: ทำพิธี ณ สำนักจังหวัดหนองคาย
+- แจ้งชื่อ-นามสกุล และวันเดือนปีเกิด
+- เตรียมเครื่องบูชาตามที่แอดมินแจ้ง" required></textarea>
+            <div>
+              <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ทันที</button>
+            </div>
           </form>
           <div id="list-srv" class="manage-list"></div>
         </section>
 
+        <!-- 5.1 เพิ่ม / ลบ วิดีโอประกอบหัวข้อ (เลือกใส่หัวข้อไหนก็ได้) -->
+        <section class="card admin-panel">
+          <h3>5.1 วิดีโอประกอบเนื้อหา (เลือกใส่หัวข้อไหนก็ได้ไม่จำกัด)</h3>
+          <p class="muted small" style="margin-bottom: 12px;">
+            รองรับลิงก์ <strong>YouTube, TikTok, Facebook</strong> หรือชื่อไฟล์วิดีโอในโฟลเดอร์เว็บ เช่น <code>ceremony.mp4</code> โดยเลือกได้ว่าจะให้วิดีโอไปแสดงในหัวข้อไหนของหน้าเว็บ
+          </p>
+          <form id="form-add-vid" class="ann-form-stack">
+            <div class="form-grid-3">
+              <select id="vid-section" aria-label="เลือกหัวข้อที่ต้องการแสดงวิดีโอ">
+                <option value="services">แสดงในหัวข้อ: พิธีเสริมสิริมงคล</option>
+                <option value="announcements">แสดงในหัวข้อ: ประกาศและกำหนดการ</option>
+                <option value="auspicious">แสดงในหัวข้อ: ตารางสีมงคลและเครื่องประดับ</option>
+                <option value="testimonials">แสดงในหัวข้อ: ความคิดเห็นจากลูกดวง</option>
+                <option value="contact">แสดงในหัวข้อ: ตารางคิวและติดต่อสำนัก</option>
+              </select>
+              <input type="text" id="vid-title" placeholder="ชื่อวิดีโอ เช่น บรรยากาศพิธีเสริมสิริมงคล" required />
+              <input type="text" id="vid-url" placeholder="ลิงก์ YouTube / TikTok / Facebook หรือไฟล์ .mp4" required />
+            </div>
+            <textarea id="vid-desc" rows="3" placeholder="คำอธิบายวิดีโอ (ไม่บังคับ กด Enter จัดบรรทัดได้)"></textarea>
+            <div>
+              <button type="submit" class="btn-gold small-btn">+ เพิ่มวิดีโอทันที</button>
+            </div>
+          </form>
+          <div id="list-vid" class="manage-list"></div>
+        </section>
+
+        <!-- 5.2 แก้ไขตารางสีมงคลและเครื่องประดับประจำวัน -->
+        <section class="card admin-panel">
+          <h3>5.2 แก้ไขตารางสีมงคลและเครื่องประดับประจำวัน</h3>
+          <p class="muted small" style="margin-bottom: 12px;">
+            เลือกวันที่ต้องการแก้ไข ระบบจะดึงข้อมูลปัจจุบันมาให้แก้ เมื่อกดบันทึกจะอัปเดตตารางสีมงคลและเครื่องประดับบนหน้าเว็บทันที
+          </p>
+          <form id="form-edit-color" class="ann-form-stack">
+            <div class="form-grid-3">
+              <div>
+                <label for="col-day-select">เลือกวันประจำสัปดาห์</label>
+                <select id="col-day-select">
+                  <option value="วันอาทิตย์">วันอาทิตย์</option>
+                  <option value="วันจันทร์">วันจันทร์</option>
+                  <option value="วันอังคาร">วันอังคาร</option>
+                  <option value="วันพุธ">วันพุธ</option>
+                  <option value="วันพฤหัสบดี">วันพฤหัสบดี</option>
+                  <option value="วันศุกร์">วันศุกร์</option>
+                  <option value="วันเสาร์">วันเสาร์</option>
+                </select>
+              </div>
+              <div>
+                <label for="col-work">สีเสริมการงาน</label>
+                <input type="text" id="col-work" required />
+              </div>
+              <div>
+                <label for="col-money">สีเสริมการเงิน</label>
+                <input type="text" id="col-money" required />
+              </div>
+              <div>
+                <label for="col-love">สีเสริมความรักและเมตตา</label>
+                <input type="text" id="col-love" required />
+              </div>
+              <div>
+                <label for="col-accessory">เครื่องประดับมงคล</label>
+                <input type="text" id="col-accessory" placeholder="เช่น ทองคำ, ทับทิม, หยกเขียว" required />
+              </div>
+              <div>
+                <label for="col-avoid">สีที่ควรเลี่ยง / กาลกิณี</label>
+                <input type="text" id="col-avoid" required />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn-gold small-btn">บันทึกตารางสีและเครื่องประดับวันนี้</button>
+            </div>
+          </form>
+        </section>
+
         <!-- 6. เพิ่ม / ลบ รูปรีวิวเลื่อนวน -->
         <section class="card admin-panel">
-          <h3>6. รีวิว /  (เพิ่ม / ลบ ได้อิสระ รูปเลื่อนวนอัตโนมัติ)</h3>
+          <h3>6. รีวิว / เสียงตอบรับ (เพิ่ม / ลบ ได้อิสระ รูปเลื่อนวนอัตโนมัติ)</h3>
           <form id="form-add-rev" class="form-grid-3">
             <input type="text" id="rev-img" placeholder="ชื่อไฟล์หรือลิงก์รูปรีวิว เช่น review-1.jpg" required />
             <input type="text" id="rev-name" placeholder="หัวข้อหรือชื่อผู้รีวิว (ไม่บังคับ)" />
@@ -238,6 +321,24 @@
       docRef = doc(db, SITE_DOC_PATH.collection, SITE_DOC_PATH.docId);
     }
 
+    var DEFAULT_ACCESSORIES_BY_DAY = {
+      "วันอาทิตย์": "ทองคำ, ทับทิม, เครื่องประดับโทนสีแดงหรือสีทอง",
+      "วันจันทร์": "ไข่มุก, เงินแท้, ทองคำขาว, พลอยสีเหลืองนวล",
+      "วันอังคาร": "พิงค์โกลด์, โรสควอตซ์, ปะการัง, พลอยสีชมพู",
+      "วันพุธ": "หยกเขียว, มรกต, โกเมน, เครื่องประดับโทนสีเขียว",
+      "วันพฤหัสบดี": "บุษราคัม, อำพัน, ทองคำ, พลอยสีส้มหรือสีเหลืองทอง",
+      "วันศุกร์": "ไพลิน, เพชร, อความารีน, เครื่องประดับโทนสีฟ้าหรือน้ำเงิน",
+      "วันเสาร์": "นิลดำ, อเมทิสต์, ไหมทอง, เครื่องประดับโทนสีม่วงหรือดำ"
+    };
+
+    var VIDEO_SECTION_NAMES = {
+      announcements: "ประกาศและกำหนดการ",
+      services: "พิธีเสริมสิริมงคล",
+      auspicious: "ตารางสีมงคลและเครื่องประดับ",
+      testimonials: "ความคิดเห็นจากลูกดวง",
+      contact: "ตารางคิวและติดต่อสำนัก"
+    };
+
     var baseData = typeof DEFAULT_SITE_DATA !== "undefined" ? DEFAULT_SITE_DATA : {
       profile: { name: "อาจารย์แพน เทพมงคล", followers: "1.7 หมื่น+ ท่าน", tagline: "", subtitle: "", location: "จังหวัดหนองคาย", mapUrl: "https://shorturl.asia/dkfvF", avatarImage: "", queueNote: "" },
       admins: [],
@@ -245,6 +346,8 @@
       queueTables: [],
       announcements: [],
       services: [],
+      videos: [],
+      auspiciousColors: {},
       testimonials: []
     };
 
@@ -263,6 +366,13 @@
     var siteState = JSON.parse(JSON.stringify(baseData));
 
     function normalizeState(raw) {
+      var mergedColors = Object.assign({}, baseData.auspiciousColors || {}, (raw && raw.auspiciousColors) || {});
+      Object.keys(mergedColors).forEach(function (d) {
+        if (mergedColors[d] && !mergedColors[d].accessory) {
+          mergedColors[d].accessory = DEFAULT_ACCESSORIES_BY_DAY[d] || "";
+        }
+      });
+
       var merged = Object.assign({}, baseData, raw || {}, {
         profile: Object.assign({}, baseData.profile, (raw && raw.profile) || {}),
         admins: Array.isArray(raw && raw.admins) ? raw.admins.slice() : (baseData.admins || []).slice(),
@@ -270,6 +380,8 @@
         queueTables: Array.isArray(raw && raw.queueTables) ? raw.queueTables.slice() : [],
         announcements: Array.isArray(raw && raw.announcements) ? raw.announcements.slice() : (baseData.announcements || []).slice(),
         services: Array.isArray(raw && raw.services) ? raw.services.slice() : (baseData.services || []).slice(),
+        videos: Array.isArray(raw && raw.videos) ? raw.videos.slice() : [],
+        auspiciousColors: mergedColors,
         testimonials: Array.isArray(raw && raw.testimonials) ? raw.testimonials.slice() : (baseData.testimonials || []).slice()
       });
 
@@ -349,6 +461,40 @@
       siteState.profile.avatarImage = document.getElementById("f-avatar").value.trim();
       siteState.profile.queueNote = document.getElementById("f-queue-note").value.trim();
     }
+
+    function fillColorEditorForDay(dayName) {
+      var map = siteState.auspiciousColors || {};
+      var info = map[dayName] || {
+        work: "",
+        money: "",
+        love: "",
+        accessory: DEFAULT_ACCESSORIES_BY_DAY[dayName] || "",
+        avoid: ""
+      };
+      document.getElementById("col-work").value = info.work || "";
+      document.getElementById("col-money").value = info.money || "";
+      document.getElementById("col-love").value = info.love || "";
+      document.getElementById("col-accessory").value = info.accessory || DEFAULT_ACCESSORIES_BY_DAY[dayName] || "";
+      document.getElementById("col-avoid").value = info.avoid || "";
+    }
+
+    document.getElementById("col-day-select").addEventListener("change", function (e) {
+      fillColorEditorForDay(e.target.value);
+    });
+
+    document.getElementById("form-edit-color").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var dayName = document.getElementById("col-day-select").value;
+      if (!siteState.auspiciousColors) siteState.auspiciousColors = {};
+      siteState.auspiciousColors[dayName] = {
+        work: document.getElementById("col-work").value.trim(),
+        money: document.getElementById("col-money").value.trim(),
+        love: document.getElementById("col-love").value.trim(),
+        accessory: document.getElementById("col-accessory").value.trim(),
+        avoid: document.getElementById("col-avoid").value.trim()
+      };
+      await persistState(true);
+    });
 
     function resetAnnouncementImageInputs() {
       var wrap = document.getElementById("ann-img-inputs");
@@ -443,8 +589,25 @@
       document.getElementById("list-srv").innerHTML = (siteState.services || []).map(function (item, i) {
         return (
           '<div class="manage-item">' +
-            '<div><strong>' + escapeText(item.title) + '</strong> <span class="tag">' + escapeText(item.note) + '</span></div>' +
+            '<div>' +
+              '<strong>' + escapeText(item.title) + '</strong> <span class="tag">' + escapeText(item.note) + '</span>' +
+              '<div class="muted small">' + escapeText(String(item.description || "").replace(/\n+/g, " / ")) + '</div>' +
+            '</div>' +
             '<button type="button" class="danger-btn" onclick="removeEntry(\x27services\x27, ' + i + ')">ลบ</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("list-vid").innerHTML = (siteState.videos || []).map(function (item, i) {
+        var secLabel = VIDEO_SECTION_NAMES[item.section] || item.section || "พิธีเสริมสิริมงคล";
+        return (
+          '<div class="manage-item">' +
+            '<div>' +
+              '<span class="tag">หัวข้อ: ' + escapeText(secLabel) + '</span> ' +
+              '<strong>' + escapeText(item.title) + '</strong>' +
+              '<div class="muted small">' + escapeText(item.url) + '</div>' +
+            '</div>' +
+            '<button type="button" class="danger-btn" onclick="removeEntry(\x27videos\x27, ' + i + ')">ลบ</button>' +
           '</div>'
         );
       }).join("");
@@ -563,6 +726,20 @@
       await persistState(false);
     });
 
+    document.getElementById("form-add-vid").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!Array.isArray(siteState.videos)) siteState.videos = [];
+      siteState.videos.unshift({
+        id: "vid-" + Date.now(),
+        section: document.getElementById("vid-section").value,
+        title: document.getElementById("vid-title").value.trim(),
+        url: document.getElementById("vid-url").value.trim(),
+        description: document.getElementById("vid-desc").value.trim()
+      });
+      e.target.reset();
+      await persistState(false);
+    });
+
     document.getElementById("form-add-rev").addEventListener("submit", async function (e) {
       e.preventDefault();
       siteState.testimonials.unshift({
@@ -592,6 +769,7 @@
           dashboard.classList.remove("hidden");
           await loadInitialState();
           fillProfileInputs();
+          fillColorEditorForDay(document.getElementById("col-day-select").value);
           renderAllLists();
           setSyncStatus("เชื่อมต่อฐานข้อมูลแล้ว");
         } else {
@@ -627,6 +805,7 @@
       dashboard.classList.remove("hidden");
       loadInitialState().then(function () {
         fillProfileInputs();
+        fillColorEditorForDay(document.getElementById("col-day-select").value);
         renderAllLists();
         setSyncStatus("โหมดทดลอง (ตั้งค่า firebase-config.js เพื่ออัปเดตสด)");
       });
