@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>อาจารย์แพน เทพมงคล | ดูดวงชะตาและพิธีเสริมสิริมงคล หนองคาย</title>
 
-  <!-- SEO Meta Tags ให้บุคคลภายนอกค้นหาเจอบน Google -->
   <meta name="description" content="เว็บไซต์ทางการ อาจารย์แพน เทพมงคล สำนักจังหวัดหนองคาย ดูดวงชะตา พิธีบวงสรวงเสริมสิริมงคล ตรวจสอบตารางคิวประจำเดือนและติดต่อแอดมินบูม 081-5642155 แอดมินเส 081-9154326" />
   <meta name="keywords" content="อาจารย์แพน เทพมงคล, สำนักอาจารย์แพน หนองคาย, ดูดวง หนองคาย, พยากรณ์ดวงชะตา, พิธีเสริมสิริมงคล, ตารางคิวอาจารย์แพน, แอดมินบูม, แอดมินเส" />
   <meta name="author" content="อาจารย์แพน เทพมงคล" />
@@ -13,7 +12,6 @@
   <meta name="googlebot" content="index, follow" />
   <link rel="canonical" href="https://frameict2017-boop.github.io/ajarn-pan-website/" />
 
-  <!-- Open Graph สำหรับแชร์ลิงก์ลง Facebook / LINE -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://frameict2017-boop.github.io/ajarn-pan-website/" />
   <meta property="og:site_name" content="อาจารย์แพน เทพมงคล" />
@@ -22,13 +20,11 @@
   <meta property="og:locale" content="th_TH" />
   <meta property="og:image" content="https://frameict2017-boop.github.io/ajarn-pan-website/profile.jpg" />
 
-  <!-- Twitter / Social Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="อาจารย์แพน เทพมงคล | เว็บไซต์ทางการ" />
   <meta name="twitter:description" content="ดูดวง ณ จังหวัดหนองคาย ตรวจสอบตารางคิวและติดต่อแอดมินทางการ" />
   <meta name="twitter:image" content="https://frameict2017-boop.github.io/ajarn-pan-website/profile.jpg" />
 
-  <!-- ข้อมูลโครงสร้าง (JSON-LD Schema) สำหรับ Google Search -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261209d" />
 </head>
 <body class="public-page">
 
@@ -192,7 +188,6 @@
     </section>
   </main>
 
-  <!-- หน้าต่างขยายรูปเต็มจอ -->
   <div id="queue-lightbox" class="lightbox-modal hidden" role="dialog" aria-modal="true">
     <button type="button" id="close-lightbox" class="lightbox-close" aria-label="ปิดรูปขยาย">×</button>
     <img id="lightbox-img" src="" alt="รูปขยายขนาดใหญ่" />
@@ -239,6 +234,28 @@
       map: { badge: "แผนที่", actionText: "นำทาง", placeholder: "เปิดแผนที่เดินทาง" },
       other: { badge: "ช่องทางติดต่อ", actionText: "เปิดลิงก์", placeholder: "ติดต่อสำนัก" }
     };
+
+    function mergeSiteData(raw) {
+      var incoming = raw || {};
+      var mergedColors = Object.assign({}, DEFAULT_SITE_DATA.auspiciousColors || {}, incoming.auspiciousColors || {});
+      Object.keys(mergedColors).forEach(function (d) {
+        if (mergedColors[d] && !mergedColors[d].accessory) {
+          mergedColors[d].accessory = DEFAULT_ACCESSORIES_BY_DAY[d] || "";
+        }
+      });
+
+      return Object.assign({}, DEFAULT_SITE_DATA, incoming, {
+        profile: Object.assign({}, DEFAULT_SITE_DATA.profile, incoming.profile || {}),
+        admins: Array.isArray(incoming.admins) ? incoming.admins : (DEFAULT_SITE_DATA.admins || []),
+        socialChannels: Array.isArray(incoming.socialChannels) ? incoming.socialChannels : (DEFAULT_SITE_DATA.socialChannels || []),
+        queueTables: Array.isArray(incoming.queueTables) ? incoming.queueTables : (DEFAULT_SITE_DATA.queueTables || []),
+        announcements: Array.isArray(incoming.announcements) ? incoming.announcements : (DEFAULT_SITE_DATA.announcements || []),
+        services: Array.isArray(incoming.services) ? incoming.services : (DEFAULT_SITE_DATA.services || []),
+        videos: Array.isArray(incoming.videos) ? incoming.videos : (DEFAULT_SITE_DATA.videos || []),
+        auspiciousColors: mergedColors,
+        testimonials: Array.isArray(incoming.testimonials) ? incoming.testimonials : (DEFAULT_SITE_DATA.testimonials || [])
+      });
+    }
 
     function openLightbox(src) {
       var lightbox = document.getElementById("queue-lightbox");
@@ -288,49 +305,65 @@
       });
     }
 
+    function detectVideoFrameClass(rawUrl) {
+      var u = String(rawUrl || "").toLowerCase();
+      if (/\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u) || /^(\.\/|\/|videos\/|assets\/|media\/)/i.test(u)) {
+        return "is-native-video";
+      }
+      if (/facebook\.com|fb\.watch/i.test(u)) {
+        return "is-facebook";
+      }
+      if (u.indexOf("tiktok.com") !== -1 || u.indexOf("/shorts/") !== -1 || u.indexOf("reels") !== -1) {
+        return "is-portrait";
+      }
+      return "is-landscape";
+    }
+
     function parseVideoSource(rawUrl) {
       var url = String(rawUrl || "").trim();
-      if (!url) return { kind: "none", src: "", raw: "" };
+      if (!url) return { kind: "none", src: "", raw: "", frameClass: "is-landscape" };
 
-      // YouTube (watch, youtu.be, shorts, embed)
+      var frameClass = detectVideoFrameClass(url);
+
       var ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       if (ytMatch && ytMatch[1]) {
         return {
           kind: "iframe",
           platform: "YouTube",
           src: "https://www.youtube.com/embed/" + ytMatch[1],
-          raw: url
+          raw: url,
+          frameClass: frameClass
         };
       }
 
-      // TikTok
       var ttMatch = url.match(/tiktok\.com\/(?:@[^/]+\/video\/|v\/)(\d+)/);
       if (ttMatch && ttMatch[1]) {
         return {
           kind: "iframe",
           platform: "TikTok",
           src: "https://www.tiktok.com/embed/v2/" + ttMatch[1],
-          raw: url
+          raw: url,
+          frameClass: "is-portrait"
         };
       }
 
-      // Facebook Video / Reel
       if (/facebook\.com|fb\.watch/i.test(url)) {
         return {
           kind: "iframe",
           platform: "Facebook",
-          src: "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(url) + "&show_text=false",
-          raw: url
+          src: "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(url) + "&show_text=false&width=720",
+          raw: url,
+          frameClass: "is-facebook"
         };
       }
 
-      // ไฟล์วิดีโอตรง (.mp4, .webm, .ogg, .mov)
-      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+      if (/\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(url) || /^(\.\/|\/|videos\/|assets\/|media\/)/i.test(url)) {
         return {
           kind: "video",
-          platform: "วิดีโอ",
+          platform: "วิดีโอในเครื่อง",
           src: url,
-          raw: url
+          raw: url,
+          frameClass: "is-native-video"
         };
       }
 
@@ -338,7 +371,8 @@
         kind: "link",
         platform: "ลิงก์วิดีโอ",
         src: url,
-        raw: url
+        raw: url,
+        frameClass: frameClass
       };
     }
 
@@ -375,13 +409,16 @@
 
               var mediaHtml = "";
               if (parsed.kind === "iframe") {
+                var fbBar = parsed.frameClass === "is-facebook"
+                  ? '<div class="video-external-bar"><span class="muted small">ดูเต็มหน้าจอหรือเปิดบน Facebook</span><a href="' + escapeAttr(parsed.raw) + '" target="_blank" rel="noopener" class="btn-outline-sm">เปิดดูบน Facebook</a></div>'
+                  : '';
                 mediaHtml =
-                  '<div class="video-embed-frame">' +
+                  '<div class="video-embed-frame ' + parsed.frameClass + '">' +
                     '<iframe src="' + escapeAttr(parsed.src) + '" title="' + escapeAttr(v.title || "วิดีโอ") + '" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>' +
-                  '</div>';
+                  '</div>' + fbBar;
               } else if (parsed.kind === "video") {
                 mediaHtml =
-                  '<div class="video-embed-frame">' +
+                  '<div class="video-embed-frame is-native-video">' +
                     '<video controls preload="metadata" playsinline src="' + escapeAttr(parsed.src) + '"></video>' +
                   '</div>';
               } else {
@@ -992,7 +1029,7 @@
       return escapeHtml(str);
     }
 
-    renderSite(loadSiteData());
+    renderSite(mergeSiteData(typeof loadSiteData === "function" ? loadSiteData() : {}));
 
     if (isFirebaseConfigured()) {
       var app = initializeApp(FIREBASE_CONFIG);
@@ -1003,11 +1040,7 @@
         docRef,
         function (snap) {
           if (snap.exists()) {
-            var raw = snap.data() || {};
-            var merged = Object.assign({}, DEFAULT_SITE_DATA, raw, {
-              profile: Object.assign({}, DEFAULT_SITE_DATA.profile, raw.profile || {}),
-              auspiciousColors: Object.assign({}, DEFAULT_SITE_DATA.auspiciousColors, raw.auspiciousColors || {})
-            });
+            var merged = mergeSiteData(snap.data() || {});
             localStorage.setItem("AJARN_PAN_SITE_DATA", JSON.stringify(merged));
             renderSite(merged);
           }

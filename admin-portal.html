@@ -3,332 +3,448 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>ระบบผู้ดูแลสำนัก | อาจารย์แพน เทพมงคล</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261209f" />
 </head>
 <body class="admin-page">
 
-  <!-- หน้าจอสำหรับแอดมินล็อกอิน -->
-  <div id="auth-screen" class="login-wrapper">
+  <!-- หน้าเข้าสู่ระบบผู้ดูแล -->
+  <div id="login-view" class="login-wrapper">
     <div class="card login-card">
-      <span class="eyebrow">ADMIN ACCESS</span>
-      <h2>เข้าสู่ระบบจัดการสำนัก</h2>
-      <p class="muted small">เฉพาะแอดมินที่ได้รับสิทธิ์เท่านั้น ข้อมูลที่บันทึกจะอัปเดตขึ้นหน้าเว็บจริงทันที</p>
+      <span class="eyebrow">ADMIN PORTAL</span>
+      <h2>เข้าสู่ระบบจัดการเว็บไซต์</h2>
+      <p class="muted small">สำหรับผู้ดูแลเพจอาจารย์แพน เทพมงคล เท่านั้น</p>
 
       <form id="login-form">
-        <label for="admin-email">อีเมลแอดมิน</label>
-        <input type="email" id="admin-email" required autocomplete="username" placeholder="กรอกอีเมลแอดมิน" />
+        <label for="login-email">อีเมลผู้ดูแลระบบ</label>
+        <input type="email" id="login-email" required placeholder="admin@example.com" autocomplete="username" />
 
-        <label for="admin-password">รหัสผ่าน</label>
-        <input type="password" id="admin-password" required autocomplete="current-password" placeholder="กรอกรหัสผ่านผู้ดูแล" />
+        <label for="login-password">รหัสผ่าน</label>
+        <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
 
-        <button type="submit" id="login-submit-btn" class="btn-gold full-width" style="margin-top: 18px;">เข้าสู่ระบบ</button>
+        <button type="submit" class="btn-gold full-width" style="margin-top: 20px;">เข้าสู่ระบบ</button>
+        <p id="login-status" class="status-msg"></p>
       </form>
-      <p id="login-status" class="status-msg"></p>
     </div>
   </div>
 
-  <!-- แผงควบคุมหลักหลังล็อกอินสำเร็จ -->
-  <div id="admin-dashboard" class="hidden">
-    <header class="navbar">
-      <div class="container nav-content">
-        <div class="brand">
-          <span class="brand-symbol">&#10070;</span>
-          <span>แผงควบคุมแอดมิน (อัปเดตสด)</span>
+  <!-- หน้าแดชบอร์ดหลังบ้าน -->
+  <div id="dashboard-view" class="hidden" style="padding: 36px 0 70px;">
+    <div class="container admin-container">
+
+      <div class="card admin-banner">
+        <div>
+          <span class="eyebrow">DASHBOARD</span>
+          <h2 style="color: var(--gold-light);">แผงควบคุมแอดมิน (อัปเดตสด)</h2>
+          <p class="muted small" id="sync-status">กำลังเชื่อมต่อฐานข้อมูล...</p>
         </div>
-        <nav class="nav-links">
-          <span id="sync-badge" class="verified-badge">พร้อมใช้งาน</span>
-          <a href="index.html" target="_blank" rel="noopener">เปิดดูหน้าเว็บจริง</a>
-          <button type="button" id="logout-btn" class="btn-outline-sm">ออกจากระบบ</button>
-        </nav>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="index.html" target="_blank" class="btn-outline-sm">เปิดดูหน้าเว็บจริง</a>
+          <button type="button" id="logout-btn" class="danger-btn">ออกจากระบบ</button>
+        </div>
       </div>
-    </header>
 
-    <main class="section">
-      <div class="container admin-container">
-        <div class="card admin-banner">
-          <div>
-            <h2>แก้ไขและเพิ่มข้อมูลเว็บไซต์แบบเห็นผลทันที</h2>
-            <p class="muted small">ทุกหมวดสามารถเพิ่ม แก้ไขรายการเดิมได้ทันทีโดยไม่ต้องลบ และลบได้อิสระ</p>
-          </div>
-          <button type="button" id="save-all-profile-btn" class="btn-gold">บันทึกข้อมูลหลักทันที</button>
-        </div>
-
-        <!-- 1. ข้อมูลหลักและโปรไฟล์ -->
-        <section class="card admin-panel">
-          <h3>1. ข้อมูลหลักและโปรไฟล์สำนัก</h3>
+      <!-- 1. ข้อมูลหลักและรูปโปรไฟล์ -->
+      <section class="card admin-panel">
+        <h3>1. ข้อมูลหลักของสำนัก</h3>
+        <form id="profile-form">
           <div class="form-grid-2">
             <div>
-              <label for="f-name">ชื่ออาจารย์ / ชื่อสำนัก</label>
-              <input type="text" id="f-name" />
+              <label for="p-name">ชื่อเพจ / ชื่ออาจารย์</label>
+              <input type="text" id="p-name" required />
             </div>
             <div>
-              <label for="f-followers">จำนวนผู้ติดตาม</label>
-              <input type="text" id="f-followers" />
-            </div>
-            <div>
-              <label for="f-tagline">คำโปรยหลัก</label>
-              <input type="text" id="f-tagline" />
-            </div>
-            <div>
-              <label for="f-location">จังหวัด / ที่ตั้ง</label>
-              <input type="text" id="f-location" />
-            </div>
-            <div>
-              <label for="f-map">ลิงก์แผนที่สำนัก</label>
-              <input type="text" id="f-map" />
-            </div>
-            <div>
-              <label for="f-avatar">ชื่อไฟล์หรือลิงก์รูปโปรไฟล์อาจารย์</label>
-              <input type="text" id="f-avatar" placeholder="เช่น profile.jpg หรือ https://..." />
-            </div>
-            <div>
-              <label for="f-queue-note">คำอธิบายรวมตารางคิวประจำเดือน</label>
-              <input type="text" id="f-queue-note" placeholder="เช่น ตารางคิวประจำเดือนธันวาคม" />
+              <label for="p-followers">จำนวนผู้ติดตาม</label>
+              <input type="text" id="p-followers" required />
             </div>
           </div>
 
-          <label for="f-subtitle">คำอธิบายแนวทาง</label>
-          <input type="text" id="f-subtitle" />
-        </section>
+          <label for="p-tagline">คำโปรยหลัก</label>
+          <input type="text" id="p-tagline" required />
 
-        <!-- 2. เพิ่ม / แก้ไข / ลบ รายชื่อแอดมิน -->
-        <section class="card admin-panel">
-          <h3>2. รายชื่อแอดมินผู้ประสานงาน (เพิ่ม / แก้ไข / ลบ ได้อิสระ)</h3>
-          <form id="form-add-adm" class="form-grid-3">
-            <input type="text" id="adm-name" placeholder="ชื่อแอดมิน เช่น แอดมินบูม" required />
-            <input type="text" id="adm-phone" placeholder="เบอร์โทร เช่น 081-5642155" required />
-            <input type="text" id="adm-role" placeholder="หน้าที่ เช่น ประสานงานจองคิวและพิธีกรรม" />
-            <button type="submit" class="btn-gold small-btn">+ เพิ่มแอดมินทันที</button>
-          </form>
-          <div id="list-adm" class="manage-list"></div>
-        </section>
+          <label for="p-subtitle">คำอธิบายเพิ่มเติม</label>
+          <input type="text" id="p-subtitle" required />
 
-        <!-- 2.1 เพิ่ม / แก้ไข / ลบ ช่องทางการติดต่อ -->
-        <section class="card admin-panel">
-          <h3>2.1 ช่องทางการติดต่อสำนัก (เพิ่ม / แก้ไข / ลบ ได้ไม่จำกัดช่องทาง)</h3>
-          <form id="form-add-soc" class="form-grid-3">
-            <select id="soc-type" aria-label="ประเภทช่องทาง">
-              <option value="facebook">Facebook (เพจ / เฟสส่วนตัว)</option>
-              <option value="messenger">Facebook Messenger (แชท)</option>
-              <option value="line">LINE (ไลน์แอด / ไลน์ส่วนตัว)</option>
-              <option value="tiktok">TikTok</option>
-              <option value="instagram">Instagram</option>
-              <option value="youtube">YouTube</option>
-              <option value="phone">เบอร์โทรศัพท์เพิ่มเติม</option>
-              <option value="map">ลิงก์แผนที่ / สถานที่</option>
-              <option value="other">ช่องทางอื่นๆ (ระบุป้ายชื่อเอง)</option>
-            </select>
-            <input type="text" id="soc-custom-badge" placeholder="ป้ายชื่อย่อ (ถ้าเลือกช่องทางอื่นๆ เช่น X, Threads)" />
-            <input type="text" id="soc-label" placeholder="ชื่อช่องทาง เช่น เพจอาจารย์แพน หรือ LINE จองคิว" required />
-            <input type="text" id="soc-value" placeholder="ไอดี / ชื่อบัญชี / เบอร์ เช่น @ajarnpan" />
-            <input type="text" id="soc-url" placeholder="ลิงก์ URL เช่น https://facebook.com/... หรือ https://line.me/ti/p/..." />
-            <input type="text" id="soc-qr" placeholder="ชื่อไฟล์หรือลิงก์รูป QR Code (ไม่บังคับ เช่น qr-line.jpg)" />
-            <button type="submit" class="btn-gold small-btn">+ เพิ่มช่องทางติดต่อทันที</button>
-          </form>
-          <div id="list-soc" class="manage-list"></div>
-        </section>
-
-        <!-- 3. เพิ่ม / แก้ไข / ลบ รูปตารางคิวประจำเดือน -->
-        <section class="card admin-panel">
-          <h3>3. รูปตารางคิวประจำเดือน (เพิ่ม / แก้ไข / ลบ ได้ ใส่ได้ 2 รูปต่อชุด)</h3>
-          <form id="form-add-queue" class="form-grid-2">
-            <input type="text" id="q-title" placeholder="ชื่อชุดตารางคิว เช่น คิวประจำเดือนธันวาคม" />
-            <input type="text" id="q-label1" placeholder="หัวข้อรูปที่ 1 เช่น ตารางคิวดูดวง" />
-            <input type="text" id="q-img1" placeholder="ชื่อไฟล์หรือลิงก์รูปตารางคิวที่ 1 เช่น queue-1.jpg" required />
-            <input type="text" id="q-label2" placeholder="หัวข้อรูปที่ 2 เช่น ตารางคิวพิธีกรรม (ไม่บังคับ)" />
-            <input type="text" id="q-img2" placeholder="ชื่อไฟล์หรือลิงก์รูปตารางคิวที่ 2 (ไม่บังคับ)" />
-            <button type="submit" class="btn-gold small-btn">+ เพิ่มตารางคิวทันที</button>
-          </form>
-          <div id="list-queue" class="manage-list"></div>
-        </section>
-
-        <!-- 4. เพิ่ม / แก้ไข / ลบ ประกาศและกำหนดการ -->
-        <section class="card admin-panel">
-          <h3>4. ประกาศและกำหนดการ (ใส่รูปได้ทุกหัวข้อ อย่างน้อย 2 รูป + แก้ไขรายการเดิมได้)</h3>
-          <p class="muted small" style="margin-bottom: 12px;">
-            เคล็ดลับจัดข้อความให้อ่านง่าย: กด Enter เว้นบรรทัดแบ่งย่อหน้า หรือขึ้นต้นบรรทัดด้วย <code>- </code> เพื่อทำหัวข้อย่อย และใส่ <code>หัวข้อ: รายละเอียด</code> เพื่อให้ระบบเน้นตัวอักษรสีทองให้อัตโนมัติ
-          </p>
-
-          <form id="form-add-ann" class="ann-form-stack">
-            <div class="form-grid-2">
-              <input type="text" id="ann-tag" placeholder="ป้ายกำกับ เช่น กำหนดการสำคัญ" required />
-              <input type="text" id="ann-title" placeholder="หัวข้อประกาศ" required />
+          <div class="form-grid-2">
+            <div>
+              <label for="p-location">จังหวัด / สถานที่</label>
+              <input type="text" id="p-location" required />
             </div>
+            <div>
+              <label for="p-map">ลิงก์แผนที่ Google Maps</label>
+              <input type="text" id="p-map" required />
+            </div>
+          </div>
 
-            <textarea id="ann-detail" rows="5" placeholder="พิมพ์รายละเอียดประกาศ...&#10;วันเวลา: วันอาทิตย์ที่ 15 ธ.ค. เวลา 09.00 น.&#10;- เตรียมดอกไม้ธูปเทียนให้พร้อม&#10;- กรุณามาก่อนเวลานัดหมาย 15 นาที" required></textarea>
+          <label for="p-avatar">รูปโปรไฟล์ (URL หรือเลือกไฟล์จากเครื่อง)</label>
+          <div class="ann-form-stack">
+            <input type="text" id="p-avatar" placeholder="เช่น profile.jpg หรือ https://..." />
+            <div class="local-file-picker-row">
+              <button type="button" class="btn-outline-sm pick-local-file-btn" data-target="p-avatar" data-accept="image/*">เลือกไฟล์รูปจากเครื่อง</button>
+              <span class="muted small">รองรับไฟล์รูปภาพในเครื่องและอัปเดตลิงก์ให้อัตโนมัติ</span>
+            </div>
+          </div>
 
-            <div class="ann-img-builder">
-              <div class="ann-img-builder-head">
-                <span class="gold-text small">รูปประกอบประกาศ (บังคับอย่างน้อย 2 รูปต่อหัวข้อ เพิ่มต่อได้)</span>
-                <button type="button" id="add-ann-img-field-btn" class="btn-outline-sm">+ เพิ่มช่องรูปที่ 3 เป็นต้นไป</button>
-              </div>
-              <div id="ann-img-inputs" class="form-grid-2">
-                <input type="text" class="ann-img-input" placeholder="รูปที่ 1 (บังคับ) เช่น ann-1.jpg หรือ https://..." required />
-                <input type="text" class="ann-img-input" placeholder="รูปที่ 2 (บังคับ) เช่น ann-2.jpg หรือ https://..." required />
+          <button type="submit" class="btn-gold" style="margin-top: 18px;">บันทึกข้อมูลหลัก</button>
+          <p id="profile-status" class="status-msg"></p>
+        </form>
+      </section>
+
+      <!-- 2. ตารางคิวประจำเดือน -->
+      <section class="card admin-panel">
+        <h3>2. ตารางคิวประจำเดือน (เพิ่ม แก้ไข หรือลบได้หลายชุด)</h3>
+        <form id="queue-form" class="ann-form-stack">
+          <label for="q-note" style="margin-top: 0;">คำอธิบายหัวข้อตารางคิว</label>
+          <input type="text" id="q-note" placeholder="เช่น ตรวจสอบวันและช่วงเวลาเปิดรับคิวของสำนักประจำเดือน" />
+
+          <label for="q-title">ชื่อชุดตารางคิว</label>
+          <input type="text" id="q-title" placeholder="เช่น ตารางคิวเดือนธันวาคม 2569" />
+
+          <div class="form-grid-2">
+            <div>
+              <label for="q-label1">หัวข้อตารางคิวรูปที่ 1</label>
+              <input type="text" id="q-label1" placeholder="เช่น คิวดูดวงสด ณ สำนักหนองคาย" />
+            </div>
+            <div>
+              <label for="q-img1">ลิงก์รูปตารางคิวที่ 1</label>
+              <input type="text" id="q-img1" placeholder="เช่น queue-dec-1.jpg หรือ https://..." />
+              <div class="local-file-picker-row" style="margin-top: 8px;">
+                <button type="button" class="btn-outline-sm pick-local-file-btn" data-target="q-img1" data-accept="image/*">เลือกไฟล์รูปที่ 1</button>
               </div>
             </div>
+          </div>
 
+          <div class="form-grid-2">
             <div>
-              <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ประกาศทันที</button>
+              <label for="q-label2">หัวข้อตารางคิวรูปที่ 2 (ถ้ามี)</label>
+              <input type="text" id="q-label2" placeholder="เช่น คิวพิธีกรรม / คิวออนไลน์" />
             </div>
-          </form>
-
-          <div id="list-ann" class="manage-list"></div>
-        </section>
-
-        <!-- 5. เพิ่ม / แก้ไข / ลบ พิธีเสริมสิริมงคล -->
-        <section class="card admin-panel">
-          <h3>5. รายการพยากรณ์และพิธีเสริมสิริมงคล (เพิ่ม / แก้ไขบรรทัด / ลบ ได้)</h3>
-          <p class="muted small" style="margin-bottom: 12px;">
-            สามารถกด Enter เพื่อขึ้นบรรทัดใหม่ แบ่งย่อหน้า หรือขึ้นต้นด้วย <code>- </code> เพื่อจัดรายการขั้นตอนให้เป็นระเบียบ และกดปุ่ม <strong>แก้ไข</strong> ที่รายการเดิมได้ทันที
-          </p>
-          <form id="form-add-srv" class="ann-form-stack">
-            <div class="form-grid-2">
-              <input type="text" id="srv-title" placeholder="ชื่อบริการหรือพิธีกรรม เช่น พิธีบวงสรวงเสริมดวงชะตา" required />
-              <input type="text" id="srv-note" placeholder="หมายเหตุ เช่น นัดหมายล่วงหน้า" required />
-            </div>
-            <textarea id="srv-desc" rows="5" placeholder="พิมพ์รายละเอียดพิธีกรรม (กด Enter ขึ้นบรรทัดใหม่ได้)...&#10;รูปแบบพิธี: ทำพิธี ณ สำนักจังหวัดหนองคาย&#10;- แจ้งชื่อ-นามสกุล และวันเดือนปีเกิด&#10;- เตรียมเครื่องบูชาตามที่แอดมินแจ้ง" required></textarea>
             <div>
-              <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ทันที</button>
+              <label for="q-img2">ลิงก์รูปตารางคิวที่ 2 (ถ้ามี)</label>
+              <input type="text" id="q-img2" placeholder="เช่น queue-dec-2.jpg หรือ https://..." />
+              <div class="local-file-picker-row" style="margin-top: 8px;">
+                <button type="button" class="btn-outline-sm pick-local-file-btn" data-target="q-img2" data-accept="image/*">เลือกไฟล์รูปที่ 2</button>
+              </div>
             </div>
-          </form>
-          <div id="list-srv" class="manage-list"></div>
-        </section>
+          </div>
 
-        <!-- 5.1 เพิ่ม / แก้ไข / ลบ วิดีโอประกอบหัวข้อ -->
-        <section class="card admin-panel">
-          <h3>5.1 วิดีโอประกอบเนื้อหา (เลือกใส่หัวข้อไหนก็ได้ + แก้ไขรายการเดิมได้)</h3>
-          <p class="muted small" style="margin-bottom: 12px;">
-            รองรับลิงก์ <strong>YouTube, TikTok, Facebook</strong> หรือชื่อไฟล์วิดีโอในโฟลเดอร์เว็บ เช่น <code>ceremony.mp4</code> โดยเลือกได้ว่าจะให้วิดีโอไปแสดงในหัวข้อไหนของหน้าเว็บ
-          </p>
-          <form id="form-add-vid" class="ann-form-stack">
-            <div class="form-grid-3">
-              <select id="vid-section" aria-label="เลือกหัวข้อที่ต้องการแสดงวิดีโอ">
-                <option value="services">แสดงในหัวข้อ: พิธีเสริมสิริมงคล</option>
-                <option value="announcements">แสดงในหัวข้อ: ประกาศและกำหนดการ</option>
-                <option value="auspicious">แสดงในหัวข้อ: ตารางสีมงคลและเครื่องประดับ</option>
-                <option value="testimonials">แสดงในหัวข้อ: ความคิดเห็นจากลูกดวง</option>
-                <option value="contact">แสดงในหัวข้อ: ตารางคิวและติดต่อสำนัก</option>
+          <div>
+            <button type="submit" class="btn-gold" style="margin-top: 6px;">+ เพิ่มชุดตารางคิว</button>
+          </div>
+          <p id="queue-status" class="status-msg"></p>
+        </form>
+
+        <div id="admin-queue-list" class="manage-list"></div>
+      </section>
+
+      <!-- 3. เบอร์ติดต่อแอดมินและช่องทางโซเชียล -->
+      <section class="card admin-panel">
+        <h3>3. เบอร์ติดต่อแอดมิน</h3>
+        <div id="admin-list" class="manage-list" style="margin-top: 0;"></div>
+
+        <h3 style="margin-top: 28px;">ช่องทางการติดต่อสำนัก (LINE, Facebook, Messenger, TikTok, QR Code ฯลฯ)</h3>
+        <form id="social-form" class="ann-form-stack">
+          <div class="form-grid-2">
+            <div>
+              <label for="soc-type">ประเภทช่องทาง</label>
+              <select id="soc-type">
+                <option value="line">LINE</option>
+                <option value="facebook">Facebook</option>
+                <option value="messenger">Messenger</option>
+                <option value="tiktok">TikTok</option>
+                <option value="instagram">Instagram</option>
+                <option value="youtube">YouTube</option>
+                <option value="phone">โทรศัพท์</option>
+                <option value="map">แผนที่</option>
+                <option value="other">อื่นๆ</option>
               </select>
-              <input type="text" id="vid-title" placeholder="ชื่อวิดีโอ เช่น บรรยากาศพิธีเสริมสิริมงคล" required />
-              <input type="text" id="vid-url" placeholder="ลิงก์ YouTube / TikTok / Facebook หรือไฟล์ .mp4" required />
-            </div>
-            <textarea id="vid-desc" rows="3" placeholder="คำอธิบายวิดีโอ (ไม่บังคับ กด Enter จัดบรรทัดได้)"></textarea>
-            <div>
-              <button type="submit" class="btn-gold small-btn">+ เพิ่มวิดีโอทันที</button>
-            </div>
-          </form>
-          <div id="list-vid" class="manage-list"></div>
-        </section>
-
-        <!-- 5.2 แก้ไขตารางสีมงคลและเครื่องประดับประจำวัน -->
-        <section class="card admin-panel">
-          <h3>5.2 แก้ไขตารางสีมงคลและเครื่องประดับประจำวัน</h3>
-          <p class="muted small" style="margin-bottom: 12px;">
-            เลือกวันที่ต้องการแก้ไข ระบบจะดึงข้อมูลปัจจุบันมาให้แก้ เมื่อกดบันทึกจะอัปเดตตารางสีมงคลและเครื่องประดับบนหน้าเว็บทันที
-          </p>
-          <form id="form-edit-color" class="ann-form-stack">
-            <div class="form-grid-3">
-              <div>
-                <label for="col-day-select">เลือกวันประจำสัปดาห์</label>
-                <select id="col-day-select">
-                  <option value="วันอาทิตย์">วันอาทิตย์</option>
-                  <option value="วันจันทร์">วันจันทร์</option>
-                  <option value="วันอังคาร">วันอังคาร</option>
-                  <option value="วันพุธ">วันพุธ</option>
-                  <option value="วันพฤหัสบดี">วันพฤหัสบดี</option>
-                  <option value="วันศุกร์">วันศุกร์</option>
-                  <option value="วันเสาร์">วันเสาร์</option>
-                </select>
-              </div>
-              <div>
-                <label for="col-work">สีเสริมการงาน</label>
-                <input type="text" id="col-work" required />
-              </div>
-              <div>
-                <label for="col-money">สีเสริมการเงิน</label>
-                <input type="text" id="col-money" required />
-              </div>
-              <div>
-                <label for="col-love">สีเสริมความรักและเมตตา</label>
-                <input type="text" id="col-love" required />
-              </div>
-              <div>
-                <label for="col-accessory">เครื่องประดับมงคล</label>
-                <input type="text" id="col-accessory" placeholder="เช่น ทองคำ, ทับทิม, หยกเขียว" required />
-              </div>
-              <div>
-                <label for="col-avoid">สีที่ควรเลี่ยง / กาลกิณี</label>
-                <input type="text" id="col-avoid" required />
-              </div>
             </div>
             <div>
-              <button type="submit" class="btn-gold small-btn">บันทึกตารางสีและเครื่องประดับวันนี้</button>
+              <label for="soc-label">ชื่อช่องทางที่แสดง</label>
+              <input type="text" id="soc-label" required placeholder="เช่น LINE สำนัก @ajarnpan" />
             </div>
-          </form>
-        </section>
+          </div>
 
-        <!-- 6. เพิ่ม / แก้ไข / ลบ รูปรีวิวเลื่อนวน -->
-        <section class="card admin-panel">
-          <h3>6. รีวิว / เสียงตอบรับ (เพิ่ม / แก้ไข / ลบ ได้อิสระ รูปเลื่อนวนอัตโนมัติ)</h3>
-          <form id="form-add-rev" class="form-grid-3">
-            <input type="text" id="rev-img" placeholder="ชื่อไฟล์หรือลิงก์รูปรีวิว เช่น review-1.jpg" required />
-            <input type="text" id="rev-name" placeholder="หัวข้อหรือชื่อผู้รีวิว (ไม่บังคับ)" />
-            <input type="text" id="rev-text" placeholder="คำบรรยายสั้นๆ (ไม่บังคับ)" />
-            <button type="submit" class="btn-gold small-btn">+ เพิ่มและเผยแพร่ทันที</button>
-          </form>
-          <div id="list-rev" class="manage-list"></div>
-        </section>
-      </div>
-    </main>
+          <div class="form-grid-2">
+            <div>
+              <label for="soc-value">ข้อความ / ไอดี / เบอร์ที่แสดง</label>
+              <input type="text" id="soc-value" placeholder="เช่น @ajarnpan หรือ เพจอาจารย์แพน เทพมงคล" />
+            </div>
+            <div>
+              <label for="soc-url">ลิงก์หรือเบอร์โทรปลายทาง</label>
+              <input type="text" id="soc-url" placeholder="https://line.me/ti/p/~... หรือ https://facebook.com/..." />
+            </div>
+          </div>
+
+          <div>
+            <label for="soc-qr">รูป QR Code (ถ้ามี)</label>
+            <input type="text" id="soc-qr" placeholder="เช่น qr-line.png หรือ https://..." />
+            <div class="local-file-picker-row" style="margin-top: 8px;">
+              <button type="button" class="btn-outline-sm pick-local-file-btn" data-target="soc-qr" data-accept="image/*">เลือกไฟล์ QR จากเครื่อง</button>
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn-gold" style="margin-top: 6px;">+ เพิ่มช่องทางติดต่อ</button>
+          </div>
+          <p id="social-status" class="status-msg"></p>
+        </form>
+
+        <div id="admin-social-list" class="manage-list"></div>
+      </section>
+
+      <!-- 4. ประกาศและกำหนดการ -->
+      <section class="card admin-panel">
+        <h3>4. ประกาศและกำหนดการ (รองรับหลายรูปและการจัดย่อหน้า)</h3>
+        <form id="announcement-form" class="ann-form-stack">
+          <div class="form-grid-2">
+            <div>
+              <label for="ann-date">วันที่ / ป้ายกำกับ</label>
+              <input type="text" id="ann-date" required placeholder="เช่น 15 ธันวาคม 2569" />
+            </div>
+            <div>
+              <label for="ann-title">หัวข้อประกาศ</label>
+              <input type="text" id="ann-title" required placeholder="หัวข้อประกาศสำคัญ" />
+            </div>
+          </div>
+
+          <div>
+            <label for="ann-detail">รายละเอียดประกาศ (เว้นบรรทัดเพื่อขึ้นย่อหน้าใหม่ หรือขึ้นต้นด้วย - เพื่อทำหัวข้อย่อย)</label>
+            <textarea id="ann-detail" rows="5" required placeholder="พิมพ์รายละเอียดประกาศ..."></textarea>
+          </div>
+
+          <div class="ann-img-builder">
+            <div class="ann-img-builder-head">
+              <strong style="color: var(--gold-light); font-size: 0.92rem;">รูปภาพประกอบประกาศ</strong>
+              <button type="button" id="add-ann-img-row-btn" class="btn-outline-sm">+ เพิ่มช่องรูปภาพ</button>
+            </div>
+            <div id="ann-image-rows" class="ann-form-stack">
+              <div class="form-grid-2 ann-img-row">
+                <input type="text" class="ann-img-input" placeholder="ลิงก์รูปภาพที่ 1 (เช่น ann-1.jpg)" />
+                <div class="local-file-picker-row">
+                  <button type="button" class="btn-outline-sm pick-local-file-row-btn" data-accept="image/*">เลือกไฟล์รูป</button>
+                  <button type="button" class="danger-btn remove-ann-img-row-btn">ลบช่อง</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn-gold" style="margin-top: 6px;">+ เผยแพร่ประกาศ</button>
+          </div>
+          <p id="ann-status" class="status-msg"></p>
+        </form>
+
+        <div id="admin-announcement-list" class="manage-list"></div>
+      </section>
+
+      <!-- 5. บริการและพิธีกรรม -->
+      <section class="card admin-panel">
+        <h3>5. บริการและพิธีเสริมสิริมงคล</h3>
+        <form id="service-form" class="ann-form-stack">
+          <div class="form-grid-2">
+            <div>
+              <label for="srv-title">ชื่อบริการ / พิธี</label>
+              <input type="text" id="srv-title" required placeholder="เช่น พิธีจุดเทียนเสริมดวง" />
+            </div>
+            <div>
+              <label for="srv-note">ป้ายกำกับสั้นๆ</label>
+              <input type="text" id="srv-note" required placeholder="เช่น ณ สำนักหนองคาย" />
+            </div>
+          </div>
+
+          <div>
+            <label for="srv-desc">รายละเอียดบริการ</label>
+            <textarea id="srv-desc" rows="3" required placeholder="รายละเอียดพิธีหรือบริการ..."></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="btn-gold" style="margin-top: 6px;">+ เพิ่มบริการ / พิธี</button>
+          </div>
+          <p id="srv-status" class="status-msg"></p>
+        </form>
+
+        <div id="admin-service-list" class="manage-list"></div>
+      </section>
+
+      <!-- 6. สีมงคลและเครื่องประดับประจำวัน -->
+      <section class="card admin-panel">
+        <h3>6. สีเสื้อมงคลและเครื่องประดับประจำวัน</h3>
+        <form id="color-form" class="ann-form-stack">
+          <div class="form-grid-2">
+            <div>
+              <label for="c-day">เลือกวัน</label>
+              <select id="c-day"></select>
+            </div>
+            <div>
+              <label for="c-work">เสริมการงาน</label>
+              <input type="text" id="c-work" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div>
+              <label for="c-money">เสริมการเงิน</label>
+              <input type="text" id="c-money" required />
+            </div>
+            <div>
+              <label for="c-love">เสริมความรักและเมตตา</label>
+              <input type="text" id="c-love" required />
+            </div>
+            <div>
+              <label for="c-avoid">สีที่ควรเลี่ยง / กาลกิณี</label>
+              <input type="text" id="c-avoid" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="c-accessory">เครื่องประดับมงคล</label>
+            <input type="text" id="c-accessory" placeholder="เช่น ทองคำ, หยกเขียว, อัญมณีมงคล" />
+          </div>
+
+          <div>
+            <button type="submit" class="btn-gold" style="margin-top: 6px;">บันทึกสีและเครื่องประดับของวันนี้</button>
+          </div>
+          <p id="color-status" class="status-msg"></p>
+        </form>
+      </section>
+
+      <!-- 7. ความคิดเห็นจากลูกดวง -->
+      <section class="card admin-panel">
+        <h3>7. ความคิดเห็นจากลูกดวง (สไลด์รูปรีวิว)</h3>
+        <form id="testimonial-form" class="ann-form-stack">
+          <div class="form-grid-2">
+            <div>
+              <label for="t-name">ชื่อหัวข้อ / ชื่อผู้รีวิว</label>
+              <input type="text" id="t-name" placeholder="เช่น คุณเอ / รีวิวดูดวง" />
+            </div>
+            <div>
+              <label for="t-img">ลิงก์รูปรีวิว (URL หรือเลือกไฟล์จากเครื่อง)</label>
+              <input type="text" id="t-img" placeholder="เช่น review-1.jpg หรือ https://..." />
+              <div class="local-file-picker-row" style="margin-top: 8px;">
+                <button type="button" class="btn-outline-sm pick-local-file-btn" data-target="t-img" data-accept="image/*">เลือกไฟล์รูปรีวิว</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="t-text">ข้อความรีวิวเพิ่มเติม (ถ้ามี)</label>
+            <textarea id="t-text" rows="2" placeholder="รายละเอียดเพิ่มเติม..."></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="btn-gold" style="margin-top: 6px;">+ เพิ่มรีวิว</button>
+          </div>
+          <p id="testi-status" class="status-msg"></p>
+        </form>
+
+        <div id="admin-testimonial-list" class="manage-list"></div>
+      </section>
+
+      <!-- 8. วิดีโอประกอบแต่ละหมวด + ปรับขนาด + ตัวอย่างสด -->
+      <section class="card admin-panel">
+        <h3>8. วิดีโอประกอบแต่ละหมวด</h3>
+        <form id="video-form" class="ann-form-stack">
+          <div class="form-grid-2">
+            <div>
+              <label for="v-section">หมวดที่ต้องการแสดงวิดีโอ</label>
+              <select id="v-section">
+                <option value="announcements">ประกาศและกำหนดการ</option>
+                <option value="services">บริการและพิธีเสริมสิริมงคล</option>
+                <option value="auspicious">สีเสื้อมงคลและเครื่องประดับ</option>
+                <option value="testimonials">ความคิดเห็นจากลูกดวง</option>
+                <option value="contact">ตารางคิวและช่องทางติดต่อ</option>
+              </select>
+            </div>
+            <div>
+              <label for="v-title">ชื่อคลิปวิดีโอ</label>
+              <input type="text" id="v-title" placeholder="เช่น พิธีจุดเทียนตรีวฤทธิ์" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="v-url">ลิงก์วิดีโอ (YouTube, Facebook, TikTok หรือพาธไฟล์ .mp4)</label>
+              <input type="text" id="v-url" required placeholder="https://..." />
+              <div class="local-file-picker-row" style="margin-top: 8px;">
+                <button type="button" class="btn-outline-sm pick-local-file-btn" data-target="v-url" data-accept="video/*">เลือกไฟล์วิดีโอจากเครื่อง</button>
+              </div>
+            </div>
+            <div>
+              <label for="v-size">ปรับขนาดกรอบวิดีโอ</label>
+              <select id="v-size">
+                <option value="auto" selected>อัตโนมัติตามคลิป (แนะนำ)</option>
+                <option value="portrait">แนวตั้ง Reel / TikTok (9:16)</option>
+                <option value="landscape">แนวนอนมาตรฐาน (16:9)</option>
+                <option value="square">จัตุรัส (1:1)</option>
+                <option value="compact">กะทัดรัด (ขนาดย่อม)</option>
+              </select>
+              <span class="muted small" style="display: block; margin-top: 8px;">เลือกขนาดกรอบแล้วดูตัวอย่างสดด้านล่างได้ทันที</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="v-desc">คำอธิบายประกอบคลิป (ถ้ามี)</label>
+            <textarea id="v-desc" rows="2" placeholder="คำอธิบายสั้นๆ..."></textarea>
+          </div>
+
+          <!-- กล่องตัวอย่างสดพร้อมปรับขนาด -->
+          <div class="video-preview-box">
+            <div class="video-preview-head">
+              <strong style="color: var(--gold-light); font-size: 0.92rem;">ตัวอย่างขนาดกรอบวิดีโอ</strong>
+              <span id="v-size-badge" class="tag">อัตโนมัติตามคลิป</span>
+            </div>
+            <div id="v-preview-stage" class="video-preview-stage"></div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn-gold" style="margin-top: 6px;">+ เพิ่มวิดีโอ</button>
+          </div>
+          <p id="video-status" class="status-msg"></p>
+        </form>
+
+        <div id="admin-video-list" class="manage-list"></div>
+      </section>
+
+    </div>
   </div>
 
-  <!-- หน้าต่างแก้ไขรายการเดิมโดยไม่ต้องลบ -->
-  <div id="edit-item-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <!-- หน้าต่างแก้ไขรายการ -->
+  <div id="edit-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true">
     <div class="card edit-modal-card">
       <div class="edit-modal-head">
-        <h3 id="edit-modal-title">แก้ไขข้อมูล</h3>
+        <h3 id="edit-modal-title">แก้ไขรายการ</h3>
         <button type="button" id="close-edit-modal" class="btn-outline-sm">ปิด</button>
       </div>
       <div id="edit-modal-body" class="ann-form-stack"></div>
       <div class="edit-modal-actions">
         <button type="button" id="cancel-edit-modal" class="btn-outline-sm">ยกเลิก</button>
-        <button type="button" id="confirm-edit-modal" class="btn-gold small-btn">บันทึกการแก้ไข</button>
+        <button type="button" id="save-edit-modal" class="btn-gold small-btn">บันทึกการแก้ไข</button>
       </div>
     </div>
   </div>
 
+  <input type="file" id="hidden-file-picker" class="hidden" />
+
   <script src="data.js"></script>
   <script type="module">
-    var loginForm = document.getElementById("login-form");
-    var loginStatus = document.getElementById("login-status");
-    var authScreen = document.getElementById("auth-screen");
-    var dashboard = document.getElementById("admin-dashboard");
-    var syncBadge = document.getElementById("sync-badge");
-
-    if (window.location.protocol === "file:") {
-      loginStatus.textContent = "กรุณาเปิดหน้านี้ผ่าน Live Server (http://127.0.0.1:5500/...) ห้ามเปิดไฟล์ตรงๆ";
-    }
-
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     import { FIREBASE_CONFIG, SITE_DOC_PATH, isFirebaseConfigured } from "./firebase-config.js";
 
-    var useCloud = Boolean(typeof isFirebaseConfigured === "function" && isFirebaseConfigured());
-    var app, auth, db, docRef;
+    var app = initializeApp(FIREBASE_CONFIG);
+    var auth = getAuth(app);
+    var db = getFirestore(app);
+    var siteDocRef = doc(db, SITE_DOC_PATH.collection, SITE_DOC_PATH.docId);
 
-    if (useCloud) {
-      app = initializeApp(FIREBASE_CONFIG);
-      auth = getAuth(app);
-      db = getFirestore(app);
-      docRef = doc(db, SITE_DOC_PATH.collection, SITE_DOC_PATH.docId);
-    }
+    var currentData = mergeAdminData(typeof loadSiteData === "function" ? loadSiteData() : {});
+    var editContext = null;
+    var activePickerCallback = null;
+    var previewObjectUrl = null;
 
     var DEFAULT_ACCESSORIES_BY_DAY = {
       "วันอาทิตย์": "ทองคำ, ทับทิม, เครื่องประดับโทนสีแดงหรือสีทอง",
@@ -340,598 +456,884 @@
       "วันเสาร์": "นิลดำ, อเมทิสต์, ไหมทอง, เครื่องประดับโทนสีม่วงหรือดำ"
     };
 
-    var VIDEO_SECTION_NAMES = {
+    var SECTION_LABELS = {
       announcements: "ประกาศและกำหนดการ",
-      services: "พิธีเสริมสิริมงคล",
-      auspicious: "ตารางสีมงคลและเครื่องประดับ",
+      services: "บริการและพิธีเสริมสิริมงคล",
+      auspicious: "สีเสื้อมงคลและเครื่องประดับ",
       testimonials: "ความคิดเห็นจากลูกดวง",
-      contact: "ตารางคิวและติดต่อสำนัก"
+      contact: "ตารางคิวและช่องทางติดต่อ"
     };
 
-    var baseData = typeof DEFAULT_SITE_DATA !== "undefined" ? DEFAULT_SITE_DATA : {
-      profile: { name: "อาจารย์แพน เทพมงคล", followers: "1.7 หมื่น+ ท่าน", tagline: "", subtitle: "", location: "จังหวัดหนองคาย", mapUrl: "https://shorturl.asia/dkfvF", avatarImage: "", queueNote: "" },
-      admins: [],
-      socialChannels: [],
-      queueTables: [],
-      announcements: [],
-      services: [],
-      videos: [],
-      auspiciousColors: {},
-      testimonials: []
+    var FRAME_SIZE_LABELS = {
+      auto: "อัตโนมัติตามคลิป",
+      portrait: "แนวตั้ง (9:16)",
+      landscape: "แนวนอน (16:9)",
+      square: "จัตุรัส (1:1)",
+      compact: "กะทัดรัด"
     };
 
-    var SOC_LABELS = {
-      facebook: "FACEBOOK",
-      messenger: "MESSENGER",
-      line: "LINE",
-      tiktok: "TIKTOK",
-      instagram: "INSTAGRAM",
-      youtube: "YOUTUBE",
-      phone: "โทรศัพท์",
-      map: "แผนที่",
-      other: "ช่องทางติดต่อ"
-    };
-
-    var siteState = JSON.parse(JSON.stringify(baseData));
-    var editingTarget = null;
-
-    function normalizeState(raw) {
-      var mergedColors = Object.assign({}, baseData.auspiciousColors || {}, (raw && raw.auspiciousColors) || {});
+    function mergeAdminData(raw) {
+      var incoming = raw || {};
+      var mergedColors = Object.assign({}, DEFAULT_SITE_DATA.auspiciousColors || {}, incoming.auspiciousColors || {});
       Object.keys(mergedColors).forEach(function (d) {
         if (mergedColors[d] && !mergedColors[d].accessory) {
           mergedColors[d].accessory = DEFAULT_ACCESSORIES_BY_DAY[d] || "";
         }
       });
 
-      var merged = Object.assign({}, baseData, raw || {}, {
-        profile: Object.assign({}, baseData.profile, (raw && raw.profile) || {}),
-        admins: Array.isArray(raw && raw.admins) ? raw.admins.slice() : (baseData.admins || []).slice(),
-        socialChannels: Array.isArray(raw && raw.socialChannels) ? raw.socialChannels.slice() : [],
-        queueTables: Array.isArray(raw && raw.queueTables) ? raw.queueTables.slice() : [],
-        announcements: Array.isArray(raw && raw.announcements) ? raw.announcements.slice() : (baseData.announcements || []).slice(),
-        services: Array.isArray(raw && raw.services) ? raw.services.slice() : (baseData.services || []).slice(),
-        videos: Array.isArray(raw && raw.videos) ? raw.videos.slice() : [],
+      return Object.assign({}, DEFAULT_SITE_DATA, incoming, {
+        profile: Object.assign({}, DEFAULT_SITE_DATA.profile, incoming.profile || {}),
+        admins: Array.isArray(incoming.admins) ? incoming.admins : (DEFAULT_SITE_DATA.admins || []),
+        socialChannels: Array.isArray(incoming.socialChannels) ? incoming.socialChannels : (DEFAULT_SITE_DATA.socialChannels || []),
+        queueTables: Array.isArray(incoming.queueTables) ? incoming.queueTables : (DEFAULT_SITE_DATA.queueTables || []),
+        announcements: Array.isArray(incoming.announcements) ? incoming.announcements : (DEFAULT_SITE_DATA.announcements || []),
+        services: Array.isArray(incoming.services) ? incoming.services : (DEFAULT_SITE_DATA.services || []),
+        videos: Array.isArray(incoming.videos) ? incoming.videos : (DEFAULT_SITE_DATA.videos || []),
         auspiciousColors: mergedColors,
-        testimonials: Array.isArray(raw && raw.testimonials) ? raw.testimonials.slice() : (baseData.testimonials || []).slice()
-      });
-
-      if (!merged.queueTables.length && merged.profile && (merged.profile.queueImage || merged.profile.queueImage2)) {
-        merged.queueTables.push({
-          id: "q-init-1",
-          title: merged.profile.queueLabel1 || "ตารางคิวประจำเดือน",
-          image1: merged.profile.queueImage || "",
-          label1: merged.profile.queueLabel1 || "ตารางคิวรูปที่ 1",
-          image2: merged.profile.queueImage2 || "",
-          label2: merged.profile.queueLabel2 || "ตารางคิวรูปที่ 2"
-        });
-      }
-      return merged;
-    }
-
-    function setSyncStatus(text) {
-      if (syncBadge) syncBadge.textContent = text;
-    }
-
-    async function loadInitialState() {
-      if (useCloud && docRef) {
-        var snap = await getDoc(docRef);
-        if (snap.exists()) {
-          siteState = normalizeState(snap.data());
-          return;
-        }
-      }
-      var localSaved = localStorage.getItem("AJARN_PAN_SITE_DATA");
-      if (localSaved) {
-        siteState = normalizeState(JSON.parse(localSaved));
-      } else {
-        siteState = normalizeState(baseData);
-      }
-    }
-
-    async function persistState(showAlertMessage) {
-      localStorage.setItem("AJARN_PAN_SITE_DATA", JSON.stringify(siteState));
-      if (useCloud && docRef) {
-        try {
-          setSyncStatus("กำลังบันทึกขึ้นระบบ...");
-          await setDoc(docRef, siteState, { merge: true });
-          setSyncStatus("อัปเดตขึ้นเว็บจริงแล้ว");
-        } catch (err) {
-          console.error(err);
-          setSyncStatus("บันทึกไม่สำเร็จ (ตรวจสอบสิทธิ์ Firestore)");
-          alert("ไม่สามารถบันทึกลงฐานข้อมูลได้ กรุณาตรวจสอบสิทธิ์ผู้ใช้งานใน Firestore Rules");
-          return;
-        }
-      } else {
-        setSyncStatus("บันทึกในเครื่อง (ยังไม่ได้ตั้งค่า Firebase)");
-      }
-      renderAllLists();
-      if (showAlertMessage) {
-        alert("บันทึกข้อมูลและอัปเดตหน้าเว็บเรียบร้อยแล้ว");
-      }
-    }
-
-    function fillProfileInputs() {
-      document.getElementById("f-name").value = siteState.profile.name || "";
-      document.getElementById("f-followers").value = siteState.profile.followers || "";
-      document.getElementById("f-tagline").value = siteState.profile.tagline || "";
-      document.getElementById("f-subtitle").value = siteState.profile.subtitle || "";
-      document.getElementById("f-location").value = siteState.profile.location || "";
-      document.getElementById("f-map").value = siteState.profile.mapUrl || "";
-      document.getElementById("f-avatar").value = siteState.profile.avatarImage || "";
-      document.getElementById("f-queue-note").value = siteState.profile.queueNote || "";
-    }
-
-    function readProfileInputs() {
-      siteState.profile.name = document.getElementById("f-name").value.trim();
-      siteState.profile.followers = document.getElementById("f-followers").value.trim();
-      siteState.profile.tagline = document.getElementById("f-tagline").value.trim();
-      siteState.profile.subtitle = document.getElementById("f-subtitle").value.trim();
-      siteState.profile.location = document.getElementById("f-location").value.trim();
-      siteState.profile.mapUrl = document.getElementById("f-map").value.trim();
-      siteState.profile.avatarImage = document.getElementById("f-avatar").value.trim();
-      siteState.profile.queueNote = document.getElementById("f-queue-note").value.trim();
-    }
-
-    function fillColorEditorForDay(dayName) {
-      var map = siteState.auspiciousColors || {};
-      var info = map[dayName] || {
-        work: "",
-        money: "",
-        love: "",
-        accessory: DEFAULT_ACCESSORIES_BY_DAY[dayName] || "",
-        avoid: ""
-      };
-      document.getElementById("col-work").value = info.work || "";
-      document.getElementById("col-money").value = info.money || "";
-      document.getElementById("col-love").value = info.love || "";
-      document.getElementById("col-accessory").value = info.accessory || DEFAULT_ACCESSORIES_BY_DAY[dayName] || "";
-      document.getElementById("col-avoid").value = info.avoid || "";
-    }
-
-    document.getElementById("col-day-select").addEventListener("change", function (e) {
-      fillColorEditorForDay(e.target.value);
-    });
-
-    document.getElementById("form-edit-color").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var dayName = document.getElementById("col-day-select").value;
-      if (!siteState.auspiciousColors) siteState.auspiciousColors = {};
-      siteState.auspiciousColors[dayName] = {
-        work: document.getElementById("col-work").value.trim(),
-        money: document.getElementById("col-money").value.trim(),
-        love: document.getElementById("col-love").value.trim(),
-        accessory: document.getElementById("col-accessory").value.trim(),
-        avoid: document.getElementById("col-avoid").value.trim()
-      };
-      await persistState(true);
-    });
-
-    function resetAnnouncementImageInputs() {
-      var wrap = document.getElementById("ann-img-inputs");
-      if (!wrap) return;
-      wrap.innerHTML =
-        '<input type="text" class="ann-img-input" placeholder="รูปที่ 1 (บังคับ) เช่น ann-1.jpg หรือ https://..." required />' +
-        '<input type="text" class="ann-img-input" placeholder="รูปที่ 2 (บังคับ) เช่น ann-2.jpg หรือ https://..." required />';
-    }
-
-    document.getElementById("add-ann-img-field-btn").addEventListener("click", function () {
-      var wrap = document.getElementById("ann-img-inputs");
-      if (!wrap) return;
-      var currentCount = wrap.querySelectorAll(".ann-img-input").length;
-      var inp = document.createElement("input");
-      inp.type = "text";
-      inp.className = "ann-img-input";
-      inp.placeholder = "รูปที่ " + (currentCount + 1) + " (เพิ่มเติม) เช่น ann-" + (currentCount + 1) + ".jpg";
-      wrap.appendChild(inp);
-    });
-
-    function extractAnnouncementImagesArray(item) {
-      var imgs = [];
-      if (Array.isArray(item.images)) {
-        item.images.forEach(function (s) {
-          var v = s ? String(s).trim() : "";
-          if (v && imgs.indexOf(v) === -1) imgs.push(v);
-        });
-      }
-      ["image1", "image2", "image3", "image"].forEach(function (k) {
-        var v = item && item[k] ? String(item[k]).trim() : "";
-        if (v && imgs.indexOf(v) === -1) imgs.push(v);
-      });
-      return imgs;
-    }
-
-    function actionButtonsHtml(sectionKey, idx) {
-      return (
-        '<div class="item-action-group">' +
-          '<button type="button" class="edit-btn" onclick="openEditItem(\x27' + sectionKey + '\x27, ' + idx + ')">แก้ไข</button>' +
-          '<button type="button" class="danger-btn" onclick="removeEntry(\x27' + sectionKey + '\x27, ' + idx + ')">ลบ</button>' +
-        '</div>'
-      );
-    }
-
-    function renderAllLists() {
-      document.getElementById("list-adm").innerHTML = (siteState.admins || []).map(function (adm, i) {
-        return (
-          '<div class="manage-item">' +
-            '<div>' +
-              '<strong>' + escapeText(adm.name) + '</strong> &mdash; ' +
-              '<span class="gold-text">' + escapeText(adm.phone) + '</span>' +
-              (adm.role ? ' <span class="muted small">(' + escapeText(adm.role) + ')</span>' : '') +
-            '</div>' +
-            actionButtonsHtml("admins", i) +
-          '</div>'
-        );
-      }).join("");
-
-      document.getElementById("list-soc").innerHTML = (siteState.socialChannels || []).map(function (ch, i) {
-        var badge = ch.customBadge ? ch.customBadge : (SOC_LABELS[ch.type] || "ช่องทางติดต่อ");
-        var detail = [ch.value, ch.url, ch.qrImage ? ("QR: " + ch.qrImage) : ""].filter(Boolean).join(" | ");
-        return (
-          '<div class="manage-item">' +
-            '<div>' +
-              '<span class="tag">' + escapeText(badge) + '</span> ' +
-              '<strong>' + escapeText(ch.label || badge) + '</strong>' +
-              (detail ? ' &mdash; <span class="muted small">' + escapeText(detail) + '</span>' : '') +
-            '</div>' +
-            actionButtonsHtml("socialChannels", i) +
-          '</div>'
-        );
-      }).join("");
-
-      document.getElementById("list-queue").innerHTML = (siteState.queueTables || []).map(function (q, i) {
-        var imgSummary = [q.image1, q.image2].filter(Boolean).join(" , ");
-        return (
-          '<div class="manage-item">' +
-            '<div>' +
-              '<strong>' + escapeText(q.title || ("ชุดตารางคิวที่ " + (i + 1))) + '</strong>' +
-              (imgSummary ? ' &mdash; <span class="muted small">' + escapeText(imgSummary) + '</span>' : '') +
-            '</div>' +
-            actionButtonsHtml("queueTables", i) +
-          '</div>'
-        );
-      }).join("");
-
-      document.getElementById("list-ann").innerHTML = (siteState.announcements || []).map(function (item, i) {
-        var imgCount = extractAnnouncementImagesArray(item).length;
-        return (
-          '<div class="manage-item">' +
-            '<div>' +
-              '<strong>[' + escapeText(item.date) + '] ' + escapeText(item.title) + '</strong> ' +
-              '<span class="tag">' + imgCount + ' รูป</span>' +
-              '<div class="muted small">' + escapeText(String(item.detail || "").replace(/\n+/g, " / ")) + '</div>' +
-            '</div>' +
-            actionButtonsHtml("announcements", i) +
-          '</div>'
-        );
-      }).join("");
-
-      document.getElementById("list-srv").innerHTML = (siteState.services || []).map(function (item, i) {
-        return (
-          '<div class="manage-item">' +
-            '<div>' +
-              '<strong>' + escapeText(item.title) + '</strong> <span class="tag">' + escapeText(item.note) + '</span>' +
-              '<div class="muted small">' + escapeText(String(item.description || "").replace(/\n+/g, " / ")) + '</div>' +
-            '</div>' +
-            actionButtonsHtml("services", i) +
-          '</div>'
-        );
-      }).join("");
-
-      document.getElementById("list-vid").innerHTML = (siteState.videos || []).map(function (item, i) {
-        var secLabel = VIDEO_SECTION_NAMES[item.section] || item.section || "พิธีเสริมสิริมงคล";
-        return (
-          '<div class="manage-item">' +
-            '<div>' +
-              '<span class="tag">หัวข้อ: ' + escapeText(secLabel) + '</span> ' +
-              '<strong>' + escapeText(item.title) + '</strong>' +
-              '<div class="muted small">' + escapeText(item.url) + '</div>' +
-            '</div>' +
-            actionButtonsHtml("videos", i) +
-          '</div>'
-        );
-      }).join("");
-
-      document.getElementById("list-rev").innerHTML = (siteState.testimonials || []).map(function (item, i) {
-        return (
-          '<div class="manage-item">' +
-            '<div>' +
-              '<strong>' + escapeText(item.image || item.name || ("รูปรีวิว #" + (i + 1))) + '</strong>' +
-              (item.name ? ' &mdash; <span class="muted">' + escapeText(item.name) + '</span>' : '') +
-              (item.text ? ' <span class="muted small">(' + escapeText(item.text) + ')</span>' : '') +
-            '</div>' +
-            actionButtonsHtml("testimonials", i) +
-          '</div>'
-        );
-      }).join("");
-    }
-
-    var editModal = document.getElementById("edit-item-modal");
-    var editModalTitle = document.getElementById("edit-modal-title");
-    var editModalBody = document.getElementById("edit-modal-body");
-
-    function closeEditModal() {
-      editingTarget = null;
-      if (editModal) editModal.classList.add("hidden");
-      if (editModalBody) editModalBody.innerHTML = "";
-    }
-
-    document.getElementById("close-edit-modal").addEventListener("click", closeEditModal);
-    document.getElementById("cancel-edit-modal").addEventListener("click", closeEditModal);
-    if (editModal) {
-      editModal.addEventListener("click", function (e) {
-        if (e.target === editModal) closeEditModal();
+        testimonials: Array.isArray(incoming.testimonials) ? incoming.testimonials : (DEFAULT_SITE_DATA.testimonials || [])
       });
     }
 
-    window.openEditItem = function (sectionKey, idx) {
-      var arr = siteState[sectionKey];
-      if (!Array.isArray(arr) || !arr[idx]) return;
-      var item = arr[idx];
-      editingTarget = { sectionKey: sectionKey, idx: idx };
+    async function persistData(nextData, statusElId, okMsg) {
+      currentData = mergeAdminData(nextData);
+      localStorage.setItem("AJARN_PAN_SITE_DATA", JSON.stringify(currentData));
+      renderAdminForms(currentData);
 
-      if (sectionKey === "admins") {
-        editModalTitle.textContent = "แก้ไขข้อมูลแอดมิน";
-        editModalBody.innerHTML =
-          '<label>ชื่อแอดมิน</label><input type="text" id="ed-adm-name" value="' + escapeAttr(item.name || "") + '" />' +
-          '<label>เบอร์โทรศัพท์</label><input type="text" id="ed-adm-phone" value="' + escapeAttr(item.phone || "") + '" />' +
-          '<label>หน้าที่</label><input type="text" id="ed-adm-role" value="' + escapeAttr(item.role || "") + '" />';
-      } else if (sectionKey === "socialChannels") {
-        editModalTitle.textContent = "แก้ไขช่องทางการติดต่อ";
-        var opts = Object.keys(SOC_LABELS).map(function (k) {
-          return '<option value="' + k + '"' + (item.type === k ? ' selected' : '') + '>' + escapeText(SOC_LABELS[k]) + '</option>';
-        }).join("");
-        editModalBody.innerHTML =
-          '<label>ประเภทช่องทาง</label><select id="ed-soc-type">' + opts + '</select>' +
-          '<label>ป้ายชื่อย่อ (ไม่บังคับ)</label><input type="text" id="ed-soc-badge" value="' + escapeAttr(item.customBadge || "") + '" />' +
-          '<label>ชื่อช่องทาง</label><input type="text" id="ed-soc-label" value="' + escapeAttr(item.label || "") + '" />' +
-          '<label>ไอดี / ชื่อบัญชี / เบอร์</label><input type="text" id="ed-soc-value" value="' + escapeAttr(item.value || "") + '" />' +
-          '<label>ลิงก์ URL</label><input type="text" id="ed-soc-url" value="' + escapeAttr(item.url || "") + '" />' +
-          '<label>รูป QR Code</label><input type="text" id="ed-soc-qr" value="' + escapeAttr(item.qrImage || "") + '" />';
-      } else if (sectionKey === "queueTables") {
-        editModalTitle.textContent = "แก้ไขชุดตารางคิวประจำเดือน";
-        editModalBody.innerHTML =
-          '<label>ชื่อชุดตารางคิว</label><input type="text" id="ed-q-title" value="' + escapeAttr(item.title || "") + '" />' +
-          '<label>หัวข้อรูปที่ 1</label><input type="text" id="ed-q-label1" value="' + escapeAttr(item.label1 || "") + '" />' +
-          '<label>ไฟล์หรือลิงก์รูปที่ 1</label><input type="text" id="ed-q-img1" value="' + escapeAttr(item.image1 || "") + '" />' +
-          '<label>หัวข้อรูปที่ 2</label><input type="text" id="ed-q-label2" value="' + escapeAttr(item.label2 || "") + '" />' +
-          '<label>ไฟล์หรือลิงก์รูปที่ 2</label><input type="text" id="ed-q-img2" value="' + escapeAttr(item.image2 || "") + '" />';
-      } else if (sectionKey === "announcements") {
-        editModalTitle.textContent = "แก้ไขประกาศและกำหนดการ";
-        var imgs = extractAnnouncementImagesArray(item);
-        while (imgs.length < 2) imgs.push("");
-        editModalBody.innerHTML =
-          '<label>ป้ายกำกับ</label><input type="text" id="ed-ann-date" value="' + escapeAttr(item.date || "") + '" />' +
-          '<label>หัวข้อประกาศ</label><input type="text" id="ed-ann-title" value="' + escapeAttr(item.title || "") + '" />' +
-          '<label>รายละเอียด (กด Enter จัดย่อหน้าและบรรทัดได้)</label><textarea id="ed-ann-detail" rows="6">' + escapeText(item.detail || "") + '</textarea>' +
-          '<label>รายชื่อรูปประกอบ (อย่างน้อย 2 รูปต่อหัวข้อ แยกบรรทัดหรือคั่นด้วยจุลภาค)</label>' +
-          '<textarea id="ed-ann-imgs" rows="3">' + escapeText(imgs.join("\n")) + '</textarea>';
-      } else if (sectionKey === "services") {
-        editModalTitle.textContent = "แก้ไขรายการพิธีเสริมสิริมงคล";
-        editModalBody.innerHTML =
-          '<label>ชื่อบริการหรือพิธีกรรม</label><input type="text" id="ed-srv-title" value="' + escapeAttr(item.title || "") + '" />' +
-          '<label>หมายเหตุ</label><input type="text" id="ed-srv-note" value="' + escapeAttr(item.note || "") + '" />' +
-          '<label>รายละเอียด (กด Enter จัดบรรทัดและหัวข้อย่อยได้)</label><textarea id="ed-srv-desc" rows="6">' + escapeText(item.description || "") + '</textarea>';
-      } else if (sectionKey === "videos") {
-        editModalTitle.textContent = "แก้ไขวิดีโอประกอบเนื้อหา";
-        var secOpts = Object.keys(VIDEO_SECTION_NAMES).map(function (sk) {
-          return '<option value="' + sk + '"' + ((item.section || "services") === sk ? ' selected' : '') + '>หัวข้อ: ' + escapeText(VIDEO_SECTION_NAMES[sk]) + '</option>';
-        }).join("");
-        editModalBody.innerHTML =
-          '<label>หัวข้อที่จะแสดงวิดีโอ</label><select id="ed-vid-section">' + secOpts + '</select>' +
-          '<label>ชื่อวิดีโอ</label><input type="text" id="ed-vid-title" value="' + escapeAttr(item.title || "") + '" />' +
-          '<label>ลิงก์ YouTube / TikTok / Facebook หรือไฟล์ .mp4</label><input type="text" id="ed-vid-url" value="' + escapeAttr(item.url || "") + '" />' +
-          '<label>คำอธิบายวิดีโอ</label><textarea id="ed-vid-desc" rows="4">' + escapeText(item.description || "") + '</textarea>';
-      } else if (sectionKey === "testimonials") {
-        editModalTitle.textContent = "แก้ไขรูปรีวิว / เสียงตอบรับ";
-        editModalBody.innerHTML =
-          '<label>ไฟล์หรือลิงก์รูปรีวิว</label><input type="text" id="ed-rev-img" value="' + escapeAttr(item.image || "") + '" />' +
-          '<label>หัวข้อหรือชื่อผู้รีวิว</label><input type="text" id="ed-rev-name" value="' + escapeAttr(item.name || "") + '" />' +
-          '<label>คำบรรยายสั้นๆ</label><input type="text" id="ed-rev-text" value="' + escapeAttr(item.text || "") + '" />';
-      }
-
-      editModal.classList.remove("hidden");
-    };
-
-    document.getElementById("confirm-edit-modal").addEventListener("click", async function () {
-      if (!editingTarget) return;
-      var sectionKey = editingTarget.sectionKey;
-      var idx = editingTarget.idx;
-      var arr = siteState[sectionKey];
-      if (!Array.isArray(arr) || !arr[idx]) return;
-
-      if (sectionKey === "admins") {
-        var phoneVal = document.getElementById("ed-adm-phone").value.trim();
-        arr[idx] = Object.assign({}, arr[idx], {
-          name: document.getElementById("ed-adm-name").value.trim(),
-          phone: phoneVal,
-          telLink: phoneVal.replace(/[^0-9+]/g, ""),
-          role: document.getElementById("ed-adm-role").value.trim()
-        });
-      } else if (sectionKey === "socialChannels") {
-        arr[idx] = Object.assign({}, arr[idx], {
-          type: document.getElementById("ed-soc-type").value,
-          customBadge: document.getElementById("ed-soc-badge").value.trim(),
-          label: document.getElementById("ed-soc-label").value.trim(),
-          value: document.getElementById("ed-soc-value").value.trim(),
-          url: document.getElementById("ed-soc-url").value.trim(),
-          qrImage: document.getElementById("ed-soc-qr").value.trim()
-        });
-      } else if (sectionKey === "queueTables") {
-        arr[idx] = Object.assign({}, arr[idx], {
-          title: document.getElementById("ed-q-title").value.trim() || "ตารางคิวประจำเดือน",
-          label1: document.getElementById("ed-q-label1").value.trim() || "ตารางคิวรูปที่ 1",
-          image1: document.getElementById("ed-q-img1").value.trim(),
-          label2: document.getElementById("ed-q-label2").value.trim() || "ตารางคิวรูปที่ 2",
-          image2: document.getElementById("ed-q-img2").value.trim()
-        });
-      } else if (sectionKey === "announcements") {
-        var rawImgs = document.getElementById("ed-ann-imgs").value
-          .split(/[\n,]+/)
-          .map(function (s) { return s.trim(); })
-          .filter(Boolean);
-        if (rawImgs.length < 2) {
-          alert("ประกาศต้องมีรูปประกอบอย่างน้อย 2 รูปครับ");
-          return;
-        }
-        arr[idx] = Object.assign({}, arr[idx], {
-          date: document.getElementById("ed-ann-date").value.trim(),
-          title: document.getElementById("ed-ann-title").value.trim(),
-          detail: document.getElementById("ed-ann-detail").value.trim(),
-          images: rawImgs
-        });
-      } else if (sectionKey === "services") {
-        arr[idx] = Object.assign({}, arr[idx], {
-          title: document.getElementById("ed-srv-title").value.trim(),
-          note: document.getElementById("ed-srv-note").value.trim(),
-          description: document.getElementById("ed-srv-desc").value.trim()
-        });
-      } else if (sectionKey === "videos") {
-        arr[idx] = Object.assign({}, arr[idx], {
-          section: document.getElementById("ed-vid-section").value,
-          title: document.getElementById("ed-vid-title").value.trim(),
-          url: document.getElementById("ed-vid-url").value.trim(),
-          description: document.getElementById("ed-vid-desc").value.trim()
-        });
-      } else if (sectionKey === "testimonials") {
-        arr[idx] = Object.assign({}, arr[idx], {
-          image: document.getElementById("ed-rev-img").value.trim(),
-          name: document.getElementById("ed-rev-name").value.trim(),
-          text: document.getElementById("ed-rev-text").value.trim()
-        });
-      }
-
-      closeEditModal();
-      await persistState(false);
-    });
-
-    window.removeEntry = async function (sectionKey, idx) {
-      if (!Array.isArray(siteState[sectionKey])) return;
-      siteState[sectionKey].splice(idx, 1);
-      await persistState(false);
-    };
-
-    document.getElementById("save-all-profile-btn").addEventListener("click", async function () {
-      readProfileInputs();
-      await persistState(true);
-    });
-
-    document.getElementById("form-add-adm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var phoneVal = document.getElementById("adm-phone").value.trim();
-      siteState.admins.push({
-        id: "adm-" + Date.now(),
-        name: document.getElementById("adm-name").value.trim(),
-        phone: phoneVal,
-        telLink: phoneVal.replace(/[^0-9+]/g, ""),
-        role: document.getElementById("adm-role").value.trim() || "แอดมินผู้ประสานงานสำนัก"
-      });
-      e.target.reset();
-      await persistState(false);
-    });
-
-    document.getElementById("form-add-soc").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var typeVal = document.getElementById("soc-type").value;
-      var customBadgeVal = document.getElementById("soc-custom-badge").value.trim();
-      var labelVal = document.getElementById("soc-label").value.trim();
-      var valueVal = document.getElementById("soc-value").value.trim();
-      var urlVal = document.getElementById("soc-url").value.trim();
-      var qrVal = document.getElementById("soc-qr").value.trim();
-
-      if (!valueVal && !urlVal && !qrVal) {
-        alert("กรุณากรอกไอดี/ชื่อบัญชี ลิงก์ URL หรือรูป QR Code อย่างน้อย 1 ช่อง");
+      var statusEl = statusElId ? document.getElementById(statusElId) : null;
+      if (!isFirebaseConfigured()) {
+        if (statusEl) statusEl.textContent = "บันทึกในเครื่องแล้ว (ยังไม่ได้ตั้งค่า Firebase)";
         return;
       }
 
-      siteState.socialChannels.push({
-        id: "soc-" + Date.now(),
-        type: typeVal,
-        customBadge: customBadgeVal,
-        label: labelVal,
-        value: valueVal,
-        url: urlVal,
-        qrImage: qrVal
-      });
-      e.target.reset();
-      await persistState(false);
+      try {
+        await setDoc(siteDocRef, currentData, { merge: true });
+        if (statusEl) statusEl.textContent = okMsg || "บันทึกและอัปเดตหน้าเว็บเรียบร้อยแล้ว";
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.textContent = "บันทึกไม่สำเร็จ: " + (err && err.message ? err.message : err);
+      }
+    }
+
+    // Video Embed & Size Helper
+    function parseVideoEmbed(url) {
+      var raw = String(url || "").trim();
+      if (!raw) return { kind: "empty" };
+
+      var ytMatch = raw.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        var isShort = raw.indexOf("/shorts/") !== -1;
+        return {
+          kind: "iframe",
+          src: "https://www.youtube.com/embed/" + ytMatch[1],
+          defaultAspect: isShort ? "portrait" : "landscape",
+          platform: "YouTube"
+        };
+      }
+
+      if (/tiktok\.com/i.test(raw)) {
+        var ttMatch = raw.match(/video\/(\d+)/);
+        if (ttMatch) {
+          return {
+            kind: "iframe",
+            src: "https://www.tiktok.com/embed/v2/" + ttMatch[1],
+            defaultAspect: "portrait",
+            platform: "TikTok"
+          };
+        }
+        return { kind: "link", url: raw, defaultAspect: "portrait", platform: "TikTok" };
+      }
+
+      if (/facebook\.com|fb\.watch/i.test(raw)) {
+        var isReel = /\/reel\//i.test(raw);
+        return {
+          kind: "iframe",
+          src: "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(raw) + "&show_text=false",
+          defaultAspect: isReel ? "portrait" : "landscape",
+          platform: "Facebook"
+        };
+      }
+
+      if (/^(blob:|data:video\/)/i.test(raw) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(raw)) {
+        return {
+          kind: "native",
+          src: raw,
+          defaultAspect: "auto",
+          platform: "ไฟล์วิดีโอ"
+        };
+      }
+
+      return { kind: "link", url: raw, defaultAspect: "landscape", platform: "วิดีโอ" };
+    }
+
+    function resolveFrameSizeClass(frameSize, parsed) {
+      var size = frameSize || "auto";
+      if (size === "portrait") return "size-portrait";
+      if (size === "landscape") return "size-landscape";
+      if (size === "square") return "size-square";
+      if (size === "compact") return "size-compact";
+      if (parsed && parsed.kind === "native") return "size-native";
+      if (parsed && parsed.defaultAspect === "portrait") return "size-portrait";
+      return "size-landscape";
+    }
+
+    function renderVideoPreviewStage() {
+      var urlInput = document.getElementById("v-url");
+      var sizeSelect = document.getElementById("v-size");
+      var titleInput = document.getElementById("v-title");
+      var badgeEl = document.getElementById("v-size-badge");
+      var stageEl = document.getElementById("v-preview-stage");
+      if (!urlInput || !sizeSelect || !stageEl) return;
+
+      var chosenSize = sizeSelect.value || "auto";
+      if (badgeEl) badgeEl.textContent = FRAME_SIZE_LABELS[chosenSize] || "อัตโนมัติตามคลิป";
+
+      var rawUrl = (previewObjectUrl || urlInput.value || "").trim();
+      var titleText = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : "ตัวอย่างคลิปวิดีโอ";
+      var parsed = parseVideoEmbed(rawUrl);
+      var sizeClass = resolveFrameSizeClass(chosenSize, parsed);
+
+      var innerHtml = "";
+      if (parsed.kind === "native") {
+        innerHtml = '<video src="' + escapeAttr(parsed.src) + '" controls playsinline></video>';
+      } else if (parsed.kind === "iframe") {
+        innerHtml = '<iframe src="' + escapeAttr(parsed.src) + '" allowfullscreen loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>';
+      } else if (parsed.kind === "link") {
+        innerHtml =
+          '<div class="video-preview-placeholder">' +
+            '<div class="video-preview-title">' + escapeHtml(titleText) + '</div>' +
+            '<span class="muted small">ลิงก์ ' + escapeHtml(parsed.platform) + ' • กรอบขนาด ' + escapeHtml(FRAME_SIZE_LABELS[chosenSize] || "") + '</span>' +
+          '</div>';
+      } else {
+        innerHtml =
+          '<div class="video-preview-placeholder">' +
+            '<div class="video-preview-title">' + escapeHtml(titleText) + '</div>' +
+            '<span class="muted small">วางลิงก์หรือเลือกไฟล์วิดีโอ เพื่อดูตัวอย่างขนาดกรอบ (' + escapeHtml(FRAME_SIZE_LABELS[chosenSize] || "") + ')</span>' +
+          '</div>';
+      }
+
+      stageEl.innerHTML = '<div class="video-preview-frame ' + sizeClass + '">' + innerHtml + '</div>';
+    }
+
+    document.getElementById("v-url").addEventListener("input", function () {
+      if (previewObjectUrl && !this.value.startsWith("blob:")) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+      }
+      renderVideoPreviewStage();
+    });
+    document.getElementById("v-size").addEventListener("change", renderVideoPreviewStage);
+    document.getElementById("v-title").addEventListener("input", renderVideoPreviewStage);
+
+    // File Picker
+    var hiddenFilePicker = document.getElementById("hidden-file-picker");
+    hiddenFilePicker.addEventListener("change", function () {
+      var file = hiddenFilePicker.files && hiddenFilePicker.files[0];
+      if (file && typeof activePickerCallback === "function") {
+        activePickerCallback(file);
+      }
+      hiddenFilePicker.value = "";
+      activePickerCallback = null;
     });
 
-    document.getElementById("form-add-queue").addEventListener("submit", async function (e) {
+    document.addEventListener("click", function (e) {
+      var pickBtn = e.target.closest(".pick-local-file-btn");
+      if (pickBtn) {
+        var targetId = pickBtn.dataset.target;
+        hiddenFilePicker.accept = pickBtn.dataset.accept || "*/*";
+        activePickerCallback = function (file) {
+          var inputEl = document.getElementById(targetId);
+          if (inputEl) {
+            inputEl.value = file.name;
+            inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          if (targetId === "v-url" && file && file.type && file.type.startsWith("video/")) {
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = URL.createObjectURL(file);
+            renderVideoPreviewStage();
+          }
+        };
+        hiddenFilePicker.click();
+        return;
+      }
+
+      var rowPickBtn = e.target.closest(".pick-local-file-row-btn");
+      if (rowPickBtn) {
+        var row = rowPickBtn.closest(".ann-img-row");
+        hiddenFilePicker.accept = rowPickBtn.dataset.accept || "image/*";
+        activePickerCallback = function (file) {
+          var inp = row ? row.querySelector(".ann-img-input") : null;
+          if (inp) inp.value = file.name;
+        };
+        hiddenFilePicker.click();
+        return;
+      }
+
+      var remRowBtn = e.target.closest(".remove-ann-img-row-btn");
+      if (remRowBtn) {
+        var rowsWrap = document.getElementById("ann-image-rows");
+        var currentRow = remRowBtn.closest(".ann-img-row");
+        if (rowsWrap && currentRow) {
+          if (rowsWrap.querySelectorAll(".ann-img-row").length > 1) {
+            currentRow.remove();
+          } else {
+            var inp = currentRow.querySelector(".ann-img-input");
+            if (inp) inp.value = "";
+          }
+        }
+      }
+    });
+
+    document.getElementById("add-ann-img-row-btn").addEventListener("click", function () {
+      var wrap = document.getElementById("ann-image-rows");
+      var idx = wrap.querySelectorAll(".ann-img-row").length + 1;
+      var div = document.createElement("div");
+      div.className = "form-grid-2 ann-img-row";
+      div.innerHTML =
+        '<input type="text" class="ann-img-input" placeholder="ลิงก์รูปภาพที่ ' + idx + '" />' +
+        '<div class="local-file-picker-row">' +
+          '<button type="button" class="btn-outline-sm pick-local-file-row-btn" data-accept="image/*">เลือกไฟล์รูป</button>' +
+          '<button type="button" class="danger-btn remove-ann-img-row-btn">ลบช่อง</button>' +
+        '</div>';
+      wrap.appendChild(div);
+    });
+
+    function renderAdminForms(data) {
+      var p = data.profile || {};
+      if (document.activeElement !== document.getElementById("p-name")) document.getElementById("p-name").value = p.name || "";
+      if (document.activeElement !== document.getElementById("p-followers")) document.getElementById("p-followers").value = p.followers || "";
+      if (document.activeElement !== document.getElementById("p-tagline")) document.getElementById("p-tagline").value = p.tagline || "";
+      if (document.activeElement !== document.getElementById("p-subtitle")) document.getElementById("p-subtitle").value = p.subtitle || "";
+      if (document.activeElement !== document.getElementById("p-location")) document.getElementById("p-location").value = p.location || "";
+      if (document.activeElement !== document.getElementById("p-map")) document.getElementById("p-map").value = p.mapUrl || "";
+      if (document.activeElement !== document.getElementById("p-avatar")) document.getElementById("p-avatar").value = p.avatarImage || "";
+      if (document.activeElement !== document.getElementById("q-note")) document.getElementById("q-note").value = p.queueNote || "";
+
+      // Queue List
+      var qListEl = document.getElementById("admin-queue-list");
+      var qTables = Array.isArray(data.queueTables) ? data.queueTables : [];
+      qListEl.innerHTML = qTables.length
+        ? qTables.map(function (q, idx) {
+            var thumb = q.image1 || q.image2 || "";
+            return (
+              '<div class="manage-item admin-rich-item">' +
+                '<div class="admin-rich-left">' +
+                  (thumb
+                    ? '<img src="' + escapeAttr(thumb) + '" alt="" class="admin-item-thumb" />'
+                    : '<div class="admin-item-thumb empty">คิว</div>') +
+                  '<div class="admin-item-meta">' +
+                    '<div class="admin-item-title">#' + (idx + 1) + ' ' + escapeHtml(q.title || "ตารางคิวประจำเดือน") + '</div>' +
+                    '<div class="admin-item-sub">' + escapeHtml(q.label1 || "") + (q.label2 ? ' • ' + escapeHtml(q.label2) : '') + '</div>' +
+                    (thumb ? '<div class="admin-item-url">' + escapeHtml(thumb) + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="item-action-group">' +
+                  '<button type="button" class="edit-btn" data-edit-type="queue" data-index="' + idx + '">แก้ไข</button>' +
+                  '<button type="button" class="danger-btn" data-del-type="queue" data-index="' + idx + '">ลบ</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("")
+        : '<p class="muted small">ยังไม่มีชุดตารางคิว</p>';
+
+      // Admins List
+      var admListEl = document.getElementById("admin-list");
+      var admins = Array.isArray(data.admins) ? data.admins : [];
+      admListEl.innerHTML = admins.map(function (a, idx) {
+        return (
+          '<div class="manage-item admin-rich-item">' +
+            '<div class="admin-item-meta">' +
+              '<div class="admin-item-title">' + escapeHtml(a.name || "") + '</div>' +
+              '<div class="admin-item-sub">' + escapeHtml(a.role || "") + ' • ' + escapeHtml(a.phone || "") + '</div>' +
+            '</div>' +
+            '<div class="item-action-group">' +
+              '<button type="button" class="edit-btn" data-edit-type="admin" data-index="' + idx + '">แก้ไข</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      // Social Channels List
+      var socListEl = document.getElementById("admin-social-list");
+      var socials = Array.isArray(data.socialChannels) ? data.socialChannels : [];
+      socListEl.innerHTML = socials.length
+        ? socials.map(function (s, idx) {
+            return (
+              '<div class="manage-item admin-rich-item">' +
+                '<div class="admin-rich-left">' +
+                  (s.qrImage
+                    ? '<img src="' + escapeAttr(s.qrImage) + '" alt="" class="admin-item-thumb" />'
+                    : '<div class="admin-item-thumb empty">' + escapeHtml((s.type || "LINK").toUpperCase().slice(0, 4)) + '</div>') +
+                  '<div class="admin-item-meta">' +
+                    '<div class="admin-item-title">' + escapeHtml(s.label || s.type || "ช่องทางติดต่อ") + '</div>' +
+                    '<div class="admin-item-sub">' + escapeHtml(s.value || "") + '</div>' +
+                    (s.url ? '<div class="admin-item-url">' + escapeHtml(s.url) + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="item-action-group">' +
+                  '<button type="button" class="edit-btn" data-edit-type="social" data-index="' + idx + '">แก้ไข</button>' +
+                  '<button type="button" class="danger-btn" data-del-type="social" data-index="' + idx + '">ลบ</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("")
+        : '<p class="muted small">ยังไม่มีช่องทางติดต่อ</p>';
+
+      // Announcements List
+      var annListEl = document.getElementById("admin-announcement-list");
+      var anns = Array.isArray(data.announcements) ? data.announcements : [];
+      annListEl.innerHTML = anns.length
+        ? anns.map(function (a, idx) {
+            var imgs = Array.isArray(a.images) ? a.images : (a.image ? [a.image] : []);
+            var firstImg = imgs[0] || "";
+            return (
+              '<div class="manage-item admin-rich-item">' +
+                '<div class="admin-rich-left">' +
+                  (firstImg
+                    ? '<img src="' + escapeAttr(firstImg) + '" alt="" class="admin-item-thumb" />'
+                    : '<div class="admin-item-thumb empty">ประกาศ</div>') +
+                  '<div class="admin-item-meta">' +
+                    '<div class="admin-item-title">#' + (idx + 1) + ' ' + escapeHtml(a.title || "") + '</div>' +
+                    '<div class="admin-item-sub">' + escapeHtml(a.date || "") + (imgs.length ? ' • รูป ' + imgs.length + ' รูป' : '') + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="item-action-group">' +
+                  '<button type="button" class="edit-btn" data-edit-type="announcement" data-index="' + idx + '">แก้ไข</button>' +
+                  '<button type="button" class="danger-btn" data-del-type="announcement" data-index="' + idx + '">ลบ</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("")
+        : '<p class="muted small">ยังไม่มีประกาศ</p>';
+
+      // Services List
+      var srvListEl = document.getElementById("admin-service-list");
+      var srvs = Array.isArray(data.services) ? data.services : [];
+      srvListEl.innerHTML = srvs.length
+        ? srvs.map(function (s, idx) {
+            return (
+              '<div class="manage-item admin-rich-item">' +
+                '<div class="admin-item-meta">' +
+                  '<div class="admin-item-title">#' + (idx + 1) + ' ' + escapeHtml(s.title || "") + '</div>' +
+                  '<div class="admin-item-sub">' + escapeHtml(s.note || "") + '</div>' +
+                '</div>' +
+                '<div class="item-action-group">' +
+                  '<button type="button" class="edit-btn" data-edit-type="service" data-index="' + idx + '">แก้ไข</button>' +
+                  '<button type="button" class="danger-btn" data-del-type="service" data-index="' + idx + '">ลบ</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("")
+        : '<p class="muted small">ยังไม่มีบริการ</p>';
+
+      // Days Select
+      var daySelect = document.getElementById("c-day");
+      var days = Object.keys(data.auspiciousColors || DEFAULT_SITE_DATA.auspiciousColors);
+      var prevSelectedDay = daySelect.value || days[0];
+      daySelect.innerHTML = days.map(function (d) {
+        return '<option value="' + escapeAttr(d) + '">' + escapeHtml(d) + '</option>';
+      }).join("");
+      daySelect.value = days.indexOf(prevSelectedDay) !== -1 ? prevSelectedDay : days[0];
+      fillColorInputsForDay(daySelect.value);
+
+      // Testimonials List
+      var testListEl = document.getElementById("admin-testimonial-list");
+      var tests = Array.isArray(data.testimonials) ? data.testimonials : [];
+      testListEl.innerHTML = tests.length
+        ? tests.map(function (t, idx) {
+            var imgSrc = t && t.image ? String(t.image).trim() : "";
+            var titleLabel = (t && t.name) ? String(t.name).trim() : ("รีวิวลูกดวงที่ " + (idx + 1));
+            var descLabel = (t && t.text) ? String(t.text).trim() : "";
+            return (
+              '<div class="manage-item admin-rich-item">' +
+                '<div class="admin-rich-left">' +
+                  (imgSrc
+                    ? '<img src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(titleLabel) + '" class="admin-item-thumb" loading="lazy" />'
+                    : '<div class="admin-item-thumb empty">รีวิว</div>') +
+                  '<div class="admin-item-meta">' +
+                    '<div class="admin-item-title">#' + (idx + 1) + ' ' + escapeHtml(titleLabel) + '</div>' +
+                    (descLabel ? '<div class="admin-item-sub">' + escapeHtml(descLabel) + '</div>' : '') +
+                    (imgSrc ? '<div class="admin-item-url" title="' + escapeAttr(imgSrc) + '">' + escapeHtml(imgSrc) + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="item-action-group">' +
+                  '<button type="button" class="edit-btn" data-edit-type="testimonial" data-index="' + idx + '">แก้ไข</button>' +
+                  '<button type="button" class="danger-btn" data-del-type="testimonial" data-index="' + idx + '">ลบ</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("")
+        : '<p class="muted small">ยังไม่มีรูปรีวิว</p>';
+
+      // Videos List
+      var vidListEl = document.getElementById("admin-video-list");
+      var vids = Array.isArray(data.videos) ? data.videos : [];
+      vidListEl.innerHTML = vids.length
+        ? vids.map(function (v, idx) {
+            var secName = SECTION_LABELS[v.section] || v.section || "บริการ";
+            var sizeLabel = FRAME_SIZE_LABELS[v.frameSize || "auto"] || "อัตโนมัติตามคลิป";
+            return (
+              '<div class="manage-item admin-rich-item">' +
+                '<div class="admin-rich-left">' +
+                  '<div class="admin-item-thumb empty">วิดีโอ</div>' +
+                  '<div class="admin-item-meta">' +
+                    '<div class="admin-item-title">#' + (idx + 1) + ' ' + escapeHtml(v.title || "วิดีโอประกอบหมวด") + '</div>' +
+                    '<div class="admin-item-sub">หมวด: ' + escapeHtml(secName) + ' • ขนาด: ' + escapeHtml(sizeLabel) + '</div>' +
+                    '<div class="admin-item-url">' + escapeHtml(v.url || "") + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="item-action-group">' +
+                  '<button type="button" class="edit-btn" data-edit-type="video" data-index="' + idx + '">แก้ไข</button>' +
+                  '<button type="button" class="danger-btn" data-del-type="video" data-index="' + idx + '">ลบ</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("")
+        : '<p class="muted small">ยังไม่มีวิดีโอ</p>';
+
+      renderVideoPreviewStage();
+    }
+
+    function fillColorInputsForDay(day) {
+      var info = (currentData.auspiciousColors && currentData.auspiciousColors[day]) || {};
+      document.getElementById("c-work").value = info.work || "";
+      document.getElementById("c-money").value = info.money || "";
+      document.getElementById("c-love").value = info.love || "";
+      document.getElementById("c-avoid").value = info.avoid || "";
+      document.getElementById("c-accessory").value = info.accessory || DEFAULT_ACCESSORIES_BY_DAY[day] || "";
+    }
+
+    document.getElementById("c-day").addEventListener("change", function () {
+      fillColorInputsForDay(this.value);
+    });
+
+    // Form Submits
+    document.getElementById("profile-form").addEventListener("submit", async function (e) {
       e.preventDefault();
-      siteState.queueTables.push({
+      var next = Object.assign({}, currentData, {
+        profile: Object.assign({}, currentData.profile, {
+          name: document.getElementById("p-name").value.trim(),
+          followers: document.getElementById("p-followers").value.trim(),
+          tagline: document.getElementById("p-tagline").value.trim(),
+          subtitle: document.getElementById("p-subtitle").value.trim(),
+          location: document.getElementById("p-location").value.trim(),
+          mapUrl: document.getElementById("p-map").value.trim(),
+          avatarImage: document.getElementById("p-avatar").value.trim(),
+          queueNote: document.getElementById("q-note").value.trim()
+        })
+      });
+      await persistData(next, "profile-status", "บันทึกข้อมูลหลักเรียบร้อยแล้ว");
+    });
+
+    document.getElementById("queue-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var img1 = document.getElementById("q-img1").value.trim();
+      var img2 = document.getElementById("q-img2").value.trim();
+      if (!img1 && !img2) {
+        document.getElementById("queue-status").textContent = "กรุณากรอกหรือเลือกรูปตารางคิวอย่างน้อย 1 รูป";
+        return;
+      }
+      var nextList = currentData.queueTables.slice();
+      nextList.push({
         id: "q-" + Date.now(),
         title: document.getElementById("q-title").value.trim() || "ตารางคิวประจำเดือน",
         label1: document.getElementById("q-label1").value.trim() || "ตารางคิวรูปที่ 1",
-        image1: document.getElementById("q-img1").value.trim(),
+        image1: img1,
         label2: document.getElementById("q-label2").value.trim() || "ตารางคิวรูปที่ 2",
-        image2: document.getElementById("q-img2").value.trim()
+        image2: img2
       });
-      e.target.reset();
-      await persistState(false);
+      var nextProfile = Object.assign({}, currentData.profile, {
+        queueNote: document.getElementById("q-note").value.trim()
+      });
+      await persistData(Object.assign({}, currentData, { profile: nextProfile, queueTables: nextList }), "queue-status", "เพิ่มชุดตารางคิวเรียบร้อยแล้ว");
+      document.getElementById("q-title").value = "";
+      document.getElementById("q-label1").value = "";
+      document.getElementById("q-img1").value = "";
+      document.getElementById("q-label2").value = "";
+      document.getElementById("q-img2").value = "";
     });
 
-    document.getElementById("form-add-ann").addEventListener("submit", async function (e) {
+    document.getElementById("social-form").addEventListener("submit", async function (e) {
       e.preventDefault();
-      var imgInputs = Array.prototype.slice.call(document.querySelectorAll("#ann-img-inputs .ann-img-input"));
-      var imgs = imgInputs.map(function (el) { return el.value.trim(); }).filter(Boolean);
+      var nextList = currentData.socialChannels.slice();
+      nextList.push({
+        id: "soc-" + Date.now(),
+        type: document.getElementById("soc-type").value,
+        label: document.getElementById("soc-label").value.trim(),
+        value: document.getElementById("soc-value").value.trim(),
+        url: document.getElementById("soc-url").value.trim(),
+        qrImage: document.getElementById("soc-qr").value.trim()
+      });
+      await persistData(Object.assign({}, currentData, { socialChannels: nextList }), "social-status", "เพิ่มช่องทางติดต่อเรียบร้อยแล้ว");
+      document.getElementById("soc-label").value = "";
+      document.getElementById("soc-value").value = "";
+      document.getElementById("soc-url").value = "";
+      document.getElementById("soc-qr").value = "";
+    });
 
-      if (imgs.length < 2) {
-        alert("กรุณาใส่รูปประกอบประกาศอย่างน้อย 2 รูปต่อหัวข้อครับ");
-        return;
-      }
-
-      siteState.announcements.unshift({
+    document.getElementById("announcement-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var imgs = [];
+      document.querySelectorAll("#ann-image-rows .ann-img-input").forEach(function (inp) {
+        var val = inp.value ? inp.value.trim() : "";
+        if (val && imgs.indexOf(val) === -1) imgs.push(val);
+      });
+      var nextList = currentData.announcements.slice();
+      nextList.unshift({
         id: "ann-" + Date.now(),
-        date: document.getElementById("ann-tag").value.trim(),
+        date: document.getElementById("ann-date").value.trim(),
         title: document.getElementById("ann-title").value.trim(),
         detail: document.getElementById("ann-detail").value.trim(),
-        images: imgs
+        images: imgs,
+        image: imgs[0] || ""
       });
-      e.target.reset();
-      resetAnnouncementImageInputs();
-      await persistState(false);
+      await persistData(Object.assign({}, currentData, { announcements: nextList }), "ann-status", "เผยแพร่ประกาศเรียบร้อยแล้ว");
+      document.getElementById("ann-date").value = "";
+      document.getElementById("ann-title").value = "";
+      document.getElementById("ann-detail").value = "";
+      document.getElementById("ann-image-rows").innerHTML =
+        '<div class="form-grid-2 ann-img-row">' +
+          '<input type="text" class="ann-img-input" placeholder="ลิงก์รูปภาพที่ 1 (เช่น ann-1.jpg)" />' +
+          '<div class="local-file-picker-row">' +
+            '<button type="button" class="btn-outline-sm pick-local-file-row-btn" data-accept="image/*">เลือกไฟล์รูป</button>' +
+            '<button type="button" class="danger-btn remove-ann-img-row-btn">ลบช่อง</button>' +
+          '</div>' +
+        '</div>';
     });
 
-    document.getElementById("form-add-srv").addEventListener("submit", async function (e) {
+    document.getElementById("service-form").addEventListener("submit", async function (e) {
       e.preventDefault();
-      siteState.services.push({
+      var nextList = currentData.services.slice();
+      nextList.push({
         id: "srv-" + Date.now(),
         title: document.getElementById("srv-title").value.trim(),
         note: document.getElementById("srv-note").value.trim(),
         description: document.getElementById("srv-desc").value.trim()
       });
-      e.target.reset();
-      await persistState(false);
+      await persistData(Object.assign({}, currentData, { services: nextList }), "srv-status", "เพิ่มบริการเรียบร้อยแล้ว");
+      document.getElementById("srv-title").value = "";
+      document.getElementById("srv-note").value = "";
+      document.getElementById("srv-desc").value = "";
     });
 
-    document.getElementById("form-add-vid").addEventListener("submit", async function (e) {
+    document.getElementById("color-form").addEventListener("submit", async function (e) {
       e.preventDefault();
-      if (!Array.isArray(siteState.videos)) siteState.videos = [];
-      siteState.videos.unshift({
+      var day = document.getElementById("c-day").value;
+      var nextColors = Object.assign({}, currentData.auspiciousColors);
+      nextColors[day] = {
+        work: document.getElementById("c-work").value.trim(),
+        money: document.getElementById("c-money").value.trim(),
+        love: document.getElementById("c-love").value.trim(),
+        avoid: document.getElementById("c-avoid").value.trim(),
+        accessory: document.getElementById("c-accessory").value.trim()
+      };
+      await persistData(Object.assign({}, currentData, { auspiciousColors: nextColors }), "color-status", "บันทึกสีมงคลของ" + day + "เรียบร้อยแล้ว");
+    });
+
+    document.getElementById("testimonial-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var nextList = currentData.testimonials.slice();
+      nextList.push({
+        id: "t-" + Date.now(),
+        name: document.getElementById("t-name").value.trim(),
+        image: document.getElementById("t-img").value.trim(),
+        text: document.getElementById("t-text").value.trim()
+      });
+      await persistData(Object.assign({}, currentData, { testimonials: nextList }), "testi-status", "เพิ่มรีวิวเรียบร้อยแล้ว");
+      document.getElementById("t-name").value = "";
+      document.getElementById("t-img").value = "";
+      document.getElementById("t-text").value = "";
+    });
+
+    document.getElementById("video-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var nextList = currentData.videos.slice();
+      nextList.push({
         id: "vid-" + Date.now(),
-        section: document.getElementById("vid-section").value,
-        title: document.getElementById("vid-title").value.trim(),
-        url: document.getElementById("vid-url").value.trim(),
-        description: document.getElementById("vid-desc").value.trim()
+        section: document.getElementById("v-section").value,
+        title: document.getElementById("v-title").value.trim(),
+        url: document.getElementById("v-url").value.trim(),
+        frameSize: document.getElementById("v-size").value || "auto",
+        description: document.getElementById("v-desc").value.trim()
       });
-      e.target.reset();
-      await persistState(false);
+      await persistData(Object.assign({}, currentData, { videos: nextList }), "video-status", "เพิ่มวิดีโอเรียบร้อยแล้ว");
+      if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+      }
+      document.getElementById("v-title").value = "";
+      document.getElementById("v-url").value = "";
+      document.getElementById("v-size").value = "auto";
+      document.getElementById("v-desc").value = "";
+      renderVideoPreviewStage();
     });
 
-    document.getElementById("form-add-rev").addEventListener("submit", async function (e) {
+    // Delete & Edit Actions
+    document.addEventListener("click", async function (e) {
+      var delBtn = e.target.closest("[data-del-type]");
+      if (delBtn) {
+        var delType = delBtn.dataset.delType;
+        var delIdx = Number(delBtn.dataset.index);
+        if (!confirm("ยืนยันการลบรายการนี้?")) return;
+
+        if (delType === "queue") {
+          var qArr = currentData.queueTables.slice();
+          qArr.splice(delIdx, 1);
+          await persistData(Object.assign({}, currentData, { queueTables: qArr }), "queue-status", "ลบชุดตารางคิวแล้ว");
+        } else if (delType === "social") {
+          var socArr = currentData.socialChannels.slice();
+          socArr.splice(delIdx, 1);
+          await persistData(Object.assign({}, currentData, { socialChannels: socArr }), "social-status", "ลบช่องทางติดต่อแล้ว");
+        } else if (delType === "announcement") {
+          var annArr = currentData.announcements.slice();
+          annArr.splice(delIdx, 1);
+          await persistData(Object.assign({}, currentData, { announcements: annArr }), "ann-status", "ลบประกาศแล้ว");
+        } else if (delType === "service") {
+          var srvArr = currentData.services.slice();
+          srvArr.splice(delIdx, 1);
+          await persistData(Object.assign({}, currentData, { services: srvArr }), "srv-status", "ลบบริการแล้ว");
+        } else if (delType === "testimonial") {
+          var tArr = currentData.testimonials.slice();
+          tArr.splice(delIdx, 1);
+          await persistData(Object.assign({}, currentData, { testimonials: tArr }), "testi-status", "ลบรีวิวแล้ว");
+        } else if (delType === "video") {
+          var vArr = currentData.videos.slice();
+          vArr.splice(delIdx, 1);
+          await persistData(Object.assign({}, currentData, { videos: vArr }), "video-status", "ลบวิดีโอแล้ว");
+        }
+        return;
+      }
+
+      var editBtn = e.target.closest("[data-edit-type]");
+      if (editBtn) {
+        openEditModal(editBtn.dataset.editType, Number(editBtn.dataset.index));
+      }
+    });
+
+    var editModal = document.getElementById("edit-modal");
+    var editModalBody = document.getElementById("edit-modal-body");
+
+    function closeEditModal() {
+      editModal.classList.add("hidden");
+      editModalBody.innerHTML = "";
+      editContext = null;
+    }
+
+    document.getElementById("close-edit-modal").addEventListener("click", closeEditModal);
+    document.getElementById("cancel-edit-modal").addEventListener("click", closeEditModal);
+
+    function openEditModal(type, index) {
+      editContext = { type: type, index: index };
+      var modalTitle = document.getElementById("edit-modal-title");
+      var html = "";
+
+      if (type === "admin") {
+        var adm = currentData.admins[index] || {};
+        modalTitle.textContent = "แก้ไขข้อมูลแอดมิน";
+        html =
+          '<label>ชื่อแอดมิน</label><input type="text" id="em-adm-name" value="' + escapeAttr(adm.name || "") + '" />' +
+          '<label>ตำแหน่ง / หน้าที่</label><input type="text" id="em-adm-role" value="' + escapeAttr(adm.role || "") + '" />' +
+          '<label>เบอร์โทรศัพท์ที่แสดง</label><input type="text" id="em-adm-phone" value="' + escapeAttr(adm.phone || "") + '" />' +
+          '<label>เบอร์สำหรับปุ่มโทรออก</label><input type="text" id="em-adm-tel" value="' + escapeAttr(adm.telLink || "") + '" />';
+      } else if (type === "queue") {
+        var q = currentData.queueTables[index] || {};
+        modalTitle.textContent = "แก้ไขชุดตารางคิว";
+        html =
+          '<label>ชื่อชุดตารางคิว</label><input type="text" id="em-q-title" value="' + escapeAttr(q.title || "") + '" />' +
+          '<label>หัวข้อรูปที่ 1</label><input type="text" id="em-q-lbl1" value="' + escapeAttr(q.label1 || "") + '" />' +
+          '<label>ลิงก์รูปที่ 1</label><input type="text" id="em-q-img1" value="' + escapeAttr(q.image1 || "") + '" />' +
+          '<label>หัวข้อรูปที่ 2</label><input type="text" id="em-q-lbl2" value="' + escapeAttr(q.label2 || "") + '" />' +
+          '<label>ลิงก์รูปที่ 2</label><input type="text" id="em-q-img2" value="' + escapeAttr(q.image2 || "") + '" />';
+      } else if (type === "social") {
+        var s = currentData.socialChannels[index] || {};
+        modalTitle.textContent = "แก้ไขช่องทางติดต่อ";
+        html =
+          '<label>ประเภทช่องทาง</label><input type="text" id="em-soc-type" value="' + escapeAttr(s.type || "other") + '" />' +
+          '<label>ชื่อช่องทาง</label><input type="text" id="em-soc-label" value="' + escapeAttr(s.label || "") + '" />' +
+          '<label>ข้อความ / ไอดีที่แสดง</label><input type="text" id="em-soc-val" value="' + escapeAttr(s.value || "") + '" />' +
+          '<label>ลิงก์ปลายทาง</label><input type="text" id="em-soc-url" value="' + escapeAttr(s.url || "") + '" />' +
+          '<label>รูป QR Code</label><input type="text" id="em-soc-qr" value="' + escapeAttr(s.qrImage || "") + '" />';
+      } else if (type === "announcement") {
+        var a = currentData.announcements[index] || {};
+        var imgs = Array.isArray(a.images) ? a.images : (a.image ? [a.image] : []);
+        modalTitle.textContent = "แก้ไขประกาศ";
+        html =
+          '<label>วันที่ / ป้ายกำกับ</label><input type="text" id="em-ann-date" value="' + escapeAttr(a.date || "") + '" />' +
+          '<label>หัวข้อประกาศ</label><input type="text" id="em-ann-title" value="' + escapeAttr(a.title || "") + '" />' +
+          '<label>รายละเอียด</label><textarea id="em-ann-detail" rows="5">' + escapeHtml(a.detail || "") + '</textarea>' +
+          '<label>ลิงก์รูปภาพ (คั่นด้วยเครื่องหมายจุลภาค , หรือขึ้นบรรทัดใหม่)</label><textarea id="em-ann-imgs" rows="2">' + escapeHtml(imgs.join("\n")) + '</textarea>';
+      } else if (type === "service") {
+        var srv = currentData.services[index] || {};
+        modalTitle.textContent = "แก้ไขบริการ / พิธี";
+        html =
+          '<label>ชื่อบริการ / พิธี</label><input type="text" id="em-srv-title" value="' + escapeAttr(srv.title || "") + '" />' +
+          '<label>ป้ายกำกับสั้นๆ</label><input type="text" id="em-srv-note" value="' + escapeAttr(srv.note || "") + '" />' +
+          '<label>รายละเอียด</label><textarea id="em-srv-desc" rows="3">' + escapeHtml(srv.description || "") + '</textarea>';
+      } else if (type === "testimonial") {
+        var t = currentData.testimonials[index] || {};
+        modalTitle.textContent = "แก้ไขความคิดเห็นจากลูกดวง";
+        html =
+          '<label>ชื่อหัวข้อ / ชื่อผู้รีวิว</label><input type="text" id="em-t-name" value="' + escapeAttr(t.name || "") + '" />' +
+          '<label>ลิงก์รูปรีวิว</label><input type="text" id="em-t-img" value="' + escapeAttr(t.image || "") + '" />' +
+          '<label>ข้อความรีวิวเพิ่มเติม</label><textarea id="em-t-text" rows="3">' + escapeHtml(t.text || "") + '</textarea>';
+      } else if (type === "video") {
+        var v = currentData.videos[index] || {};
+        var curSize = v.frameSize || "auto";
+        modalTitle.textContent = "แก้ไขวิดีโอและขนาดกรอบ";
+        html =
+          '<label>หมวด (announcements, services, auspicious, testimonials, contact)</label><input type="text" id="em-v-sec" value="' + escapeAttr(v.section || "services") + '" />' +
+          '<label>ชื่อคลิป</label><input type="text" id="em-v-title" value="' + escapeAttr(v.title || "") + '" />' +
+          '<label>ลิงก์วิดีโอ</label><input type="text" id="em-v-url" value="' + escapeAttr(v.url || "") + '" />' +
+          '<label>ขนาดกรอบวิดีโอ</label>' +
+          '<select id="em-v-size">' +
+            '<option value="auto"' + (curSize === "auto" ? " selected" : "") + '>อัตโนมัติตามคลิป</option>' +
+            '<option value="portrait"' + (curSize === "portrait" ? " selected" : "") + '>แนวตั้ง Reel / TikTok (9:16)</option>' +
+            '<option value="landscape"' + (curSize === "landscape" ? " selected" : "") + '>แนวนอนมาตรฐาน (16:9)</option>' +
+            '<option value="square"' + (curSize === "square" ? " selected" : "") + '>จัตุรัส (1:1)</option>' +
+            '<option value="compact"' + (curSize === "compact" ? " selected" : "") + '>กะทัดรัด (ขนาดย่อม)</option>' +
+          '</select>' +
+          '<label>คำอธิบาย</label><textarea id="em-v-desc" rows="2">' + escapeHtml(v.description || "") + '</textarea>';
+      }
+
+      editModalBody.innerHTML = html;
+      editModal.classList.remove("hidden");
+    }
+
+    document.getElementById("save-edit-modal").addEventListener("click", async function () {
+      if (!editContext) return;
+      var type = editContext.type;
+      var index = editContext.index;
+
+      if (type === "admin") {
+        var admList = currentData.admins.slice();
+        admList[index] = Object.assign({}, admList[index], {
+          name: document.getElementById("em-adm-name").value.trim(),
+          role: document.getElementById("em-adm-role").value.trim(),
+          phone: document.getElementById("em-adm-phone").value.trim(),
+          telLink: document.getElementById("em-adm-tel").value.trim()
+        });
+        await persistData(Object.assign({}, currentData, { admins: admList }), null, "");
+      } else if (type === "queue") {
+        var qList = currentData.queueTables.slice();
+        qList[index] = Object.assign({}, qList[index], {
+          title: document.getElementById("em-q-title").value.trim(),
+          label1: document.getElementById("em-q-lbl1").value.trim(),
+          image1: document.getElementById("em-q-img1").value.trim(),
+          label2: document.getElementById("em-q-lbl2").value.trim(),
+          image2: document.getElementById("em-q-img2").value.trim()
+        });
+        await persistData(Object.assign({}, currentData, { queueTables: qList }), "queue-status", "บันทึกการแก้ไขตารางคิวแล้ว");
+      } else if (type === "social") {
+        var socList = currentData.socialChannels.slice();
+        socList[index] = Object.assign({}, socList[index], {
+          type: document.getElementById("em-soc-type").value.trim() || "other",
+          label: document.getElementById("em-soc-label").value.trim(),
+          value: document.getElementById("em-soc-val").value.trim(),
+          url: document.getElementById("em-soc-url").value.trim(),
+          qrImage: document.getElementById("em-soc-qr").value.trim()
+        });
+        await persistData(Object.assign({}, currentData, { socialChannels: socList }), "social-status", "บันทึกการแก้ไขช่องทางติดต่อแล้ว");
+      } else if (type === "announcement") {
+        var annList = currentData.announcements.slice();
+        var rawImgs = document.getElementById("em-ann-imgs").value.split(/[\n,]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        annList[index] = Object.assign({}, annList[index], {
+          date: document.getElementById("em-ann-date").value.trim(),
+          title: document.getElementById("em-ann-title").value.trim(),
+          detail: document.getElementById("em-ann-detail").value.trim(),
+          images: rawImgs,
+          image: rawImgs[0] || ""
+        });
+        await persistData(Object.assign({}, currentData, { announcements: annList }), "ann-status", "บันทึกการแก้ไขประกาศแล้ว");
+      } else if (type === "service") {
+        var srvList = currentData.services.slice();
+        srvList[index] = Object.assign({}, srvList[index], {
+          title: document.getElementById("em-srv-title").value.trim(),
+          note: document.getElementById("em-srv-note").value.trim(),
+          description: document.getElementById("em-srv-desc").value.trim()
+        });
+        await persistData(Object.assign({}, currentData, { services: srvList }), "srv-status", "บันทึกการแก้ไขบริการแล้ว");
+      } else if (type === "testimonial") {
+        var tList = currentData.testimonials.slice();
+        tList[index] = Object.assign({}, tList[index], {
+          name: document.getElementById("em-t-name").value.trim(),
+          image: document.getElementById("em-t-img").value.trim(),
+          text: document.getElementById("em-t-text").value.trim()
+        });
+        await persistData(Object.assign({}, currentData, { testimonials: tList }), "testi-status", "บันทึกการแก้ไขรีวิวแล้ว");
+      } else if (type === "video") {
+        var vList = currentData.videos.slice();
+        vList[index] = Object.assign({}, vList[index], {
+          section: document.getElementById("em-v-sec").value.trim() || "services",
+          title: document.getElementById("em-v-title").value.trim(),
+          url: document.getElementById("em-v-url").value.trim(),
+          frameSize: document.getElementById("em-v-size").value || "auto",
+          description: document.getElementById("em-v-desc").value.trim()
+        });
+        await persistData(Object.assign({}, currentData, { videos: vList }), "video-status", "บันทึกการแก้ไขวิดีโอแล้ว");
+      }
+
+      closeEditModal();
+    });
+
+    // Auth & Realtime Sync
+    document.getElementById("login-form").addEventListener("submit", async function (e) {
       e.preventDefault();
-      siteState.testimonials.unshift({
-        id: "rev-" + Date.now(),
-        image: document.getElementById("rev-img").value.trim(),
-        name: document.getElementById("rev-name").value.trim(),
-        text: document.getElementById("rev-text").value.trim()
-      });
-      e.target.reset();
-      await persistState(false);
+      var email = document.getElementById("login-email").value.trim();
+      var pass = document.getElementById("login-password").value;
+      var statusEl = document.getElementById("login-status");
+      statusEl.textContent = "กำลังตรวจสอบสิทธิ์...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        statusEl.textContent = "";
+      } catch (err) {
+        statusEl.textContent = "เข้าสู่ระบบไม่สำเร็จ: " + (err && err.message ? err.message : err);
+      }
     });
 
-    function escapeText(v) {
-      var s = String(v === undefined || v === null ? "" : v);
+    document.getElementById("logout-btn").addEventListener("click", async function () {
+      await signOut(auth);
+    });
+
+    var unsubDoc = null;
+    onAuthStateChanged(auth, async function (user) {
+      var loginView = document.getElementById("login-view");
+      var dashView = document.getElementById("dashboard-view");
+      var syncStatus = document.getElementById("sync-status");
+
+      if (user) {
+        loginView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        syncStatus.textContent = "เชื่อมต่อฐานข้อมูลแล้ว (" + user.email + ")";
+
+        try {
+          var snap = await getDoc(siteDocRef);
+          if (snap.exists()) {
+            currentData = mergeAdminData(snap.data() || {});
+          }
+        } catch (e) {
+          console.warn(e);
+        }
+        renderAdminForms(currentData);
+
+        if (unsubDoc) unsubDoc();
+        unsubDoc = onSnapshot(siteDocRef, function (s) {
+          if (s.exists()) {
+            currentData = mergeAdminData(s.data() || {});
+            localStorage.setItem("AJARN_PAN_SITE_DATA", JSON.stringify(currentData));
+            renderAdminForms(currentData);
+          }
+        });
+      } else {
+        if (unsubDoc) {
+          unsubDoc();
+          unsubDoc = null;
+        }
+        dashView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    });
+
+    function escapeHtml(str) {
+      var s = String(str === undefined || str === null ? "" : str);
       s = s.replace(/&/g, "\x26amp;");
       s = s.replace(/</g, "\x26lt;");
       s = s.replace(/>/g, "\x26gt;");
@@ -940,57 +1342,8 @@
       return s;
     }
 
-    function escapeAttr(v) {
-      return escapeText(v);
-    }
-
-    if (useCloud && auth) {
-      onAuthStateChanged(auth, async function (user) {
-        if (user) {
-          authScreen.classList.add("hidden");
-          dashboard.classList.remove("hidden");
-          await loadInitialState();
-          fillProfileInputs();
-          fillColorEditorForDay(document.getElementById("col-day-select").value);
-          renderAllLists();
-          setSyncStatus("เชื่อมต่อฐานข้อมูลแล้ว");
-        } else {
-          authScreen.classList.remove("hidden");
-          dashboard.classList.add("hidden");
-        }
-      });
-
-      loginForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        loginStatus.textContent = "กำลังตรวจสอบสิทธิ์...";
-        try {
-          await signInWithEmailAndPassword(
-            auth,
-            document.getElementById("admin-email").value.trim(),
-            document.getElementById("admin-password").value
-          );
-          loginStatus.textContent = "";
-        } catch (err) {
-          loginStatus.textContent = "ล็อกอินไม่สำเร็จ: " + (err && err.code ? err.code : "อีเมลหรือรหัสผ่านไม่ถูกต้อง");
-        }
-      });
-
-      document.getElementById("logout-btn").addEventListener("click", async function () {
-        await signOut(auth);
-      });
-    } else {
-      loginForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        loginStatus.textContent = "ยังไม่ได้ตั้งค่า Firebase Config ในไฟล์ firebase-config.js";
-      });
-      authScreen.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-      loadInitialState().then(function () {
-        fillProfileInputs();
-        fillColorEditorForDay(document.getElementById("col-day-select").value);
-        renderAllLists();
-        setSyncStatus("โหมดทดลอง (ตั้งค่า firebase-config.js เพื่ออัปเดตสด)");
-      });
+    function escapeAttr(str) {
+      return escapeHtml(str);
     }
   </script>
 </body>
