@@ -53,9 +53,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261209f" />
+  <link rel="stylesheet" href="style.css?v=20261212b" />
 </head>
-<body class="public-page">
+<body class="public-page" id="top">
 
   <header class="navbar">
     <div class="container nav-content">
@@ -63,13 +63,25 @@
         <span class="brand-symbol">❖</span>
         <span id="nav-name">อาจารย์แพน เทพมงคล</span>
       </div>
-      <nav class="nav-links" aria-label="เมนูหลักของเว็บไซต์">
-        <a href="#announcements">ประกาศ</a>
-        <a href="#services">บริการและพิธีกรรม</a>
-        <a href="#auspicious">สีและเครื่องประดับมงคล</a>
-        <a href="#testimonials">เสียงตอบรับ</a>
-        <a href="#contact" class="btn-outline-sm">ตารางคิว / ติดต่อสำนัก</a>
-      </nav>
+
+      <div class="nav-right-group">
+        <nav class="nav-links" aria-label="เมนูหลักของเว็บไซต์">
+          <a href="#announcements">ประกาศ</a>
+          <a href="#services">บริการและพิธีกรรม</a>
+          <a href="#auspicious">สีและเครื่องประดับมงคล</a>
+          <a href="#testimonials">เสียงตอบรับ</a>
+          <a href="#contact" class="btn-outline-sm">ตารางคิว / ติดต่อสำนัก</a>
+        </nav>
+
+        <a
+          href="#top"
+          class="header-logo-badge"
+          title="บริษัท อาจารย์แพน เทพมงคล จำกัด"
+          aria-label="โลโก้บริษัท อาจารย์แพน เทพมงคล จำกัด"
+        >
+          <img src="IMG_2369.JPG" alt="โลโก้บริษัท อาจารย์แพน เทพมงคล จำกัด" />
+        </a>
+      </div>
     </div>
   </header>
 
@@ -239,8 +251,9 @@
       var incoming = raw || {};
       var mergedColors = Object.assign({}, DEFAULT_SITE_DATA.auspiciousColors || {}, incoming.auspiciousColors || {});
       Object.keys(mergedColors).forEach(function (d) {
-        if (mergedColors[d] && !mergedColors[d].accessory) {
-          mergedColors[d].accessory = DEFAULT_ACCESSORIES_BY_DAY[d] || "";
+        if (mergedColors[d]) {
+          var accVal = mergedColors[d].accessory || mergedColors[d].jewelry || DEFAULT_ACCESSORIES_BY_DAY[d] || "";
+          mergedColors[d] = Object.assign({}, mergedColors[d], { accessory: accVal });
         }
       });
 
@@ -395,6 +408,52 @@
       };
     }
 
+    function buildSingleVideoCardHtml(videoObj, fallbackTitle) {
+      var rawUrl = videoObj && videoObj.url ? String(videoObj.url).trim() : "";
+      if (!rawUrl) return "";
+      var parsed = parseVideoSource({
+        url: rawUrl,
+        frameSize: videoObj.frameSize || "auto"
+      });
+      var titleText = (videoObj && videoObj.title) ? videoObj.title : (fallbackTitle || "");
+      var titleHtml = titleText ? '<h4 class="video-card-title">' + escapeHtml(titleText) + '</h4>' : '';
+      var descHtml = (videoObj && videoObj.description)
+        ? '<div class="video-card-desc">' + formatReadableDetail(videoObj.description) + '</div>'
+        : '';
+
+      var mediaHtml = "";
+      if (parsed.kind === "iframe") {
+        mediaHtml =
+          '<div class="video-embed-frame ' + parsed.frameClass + '">' +
+            '<iframe src="' + escapeAttr(parsed.src) + '" title="' + escapeAttr(titleText || "วิดีโอจากสำนัก") + '" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>' +
+          '</div>';
+      } else if (parsed.kind === "video") {
+        mediaHtml =
+          '<div class="video-embed-frame ' + parsed.frameClass + '">' +
+            '<video controls preload="metadata" playsinline src="' + escapeAttr(parsed.src) + '"></video>' +
+          '</div>';
+      } else {
+        mediaHtml =
+          '<div class="video-link-fallback">' +
+            '<p class="muted small">คลิกปุ่มด้านล่างเพื่อรับชมวิดีโอ</p>' +
+            '<a href="' + escapeAttr(parsed.raw) + '" target="_blank" rel="noopener" class="btn-gold small-btn">เปิดรับชมวิดีโอ</a>' +
+          '</div>';
+      }
+
+      var bodyHtml = (titleHtml || descHtml)
+        ? '<div class="video-card-body">' + titleHtml + descHtml + '</div>'
+        : '';
+
+      return (
+        '<div class="video-grid video-grid-1" style="margin-top:14px;">' +
+          '<article class="card video-card">' +
+            mediaHtml +
+            bodyHtml +
+          '</article>' +
+        '</div>'
+      );
+    }
+
     function renderSectionVideos(data) {
       var sections = ["announcements", "services", "auspicious", "testimonials", "contact"];
       var allVideos = Array.isArray(data.videos) ? data.videos : [];
@@ -407,6 +466,14 @@
           return v && (v.section || "services") === secKey && String(v.url || "").trim();
         });
 
+        if (secKey === "auspicious" && data.profile && String(data.profile.videoUrl || "").trim()) {
+          matched.unshift({
+            title: "วิดีโอแนะนำสีมงคลและเครื่องประดับ",
+            url: String(data.profile.videoUrl).trim(),
+            frameSize: "auto"
+          });
+        }
+
         if (!matched.length) {
           container.innerHTML = "";
           return;
@@ -416,7 +483,7 @@
 
         container.innerHTML =
           '<div class="video-subsection-head">' +
-            '<span class="tag">วิดีโอประกอบหัวข้อนี้ (' + matched.length + ' คลิป)</span>' +
+            '<span class="tag">วิดีโอพิธีการ (' + matched.length + ' คลิป)</span>' +
           '</div>' +
           '<div class="video-grid ' + gridClass + '">' +
             matched.map(function (v) {
@@ -504,6 +571,10 @@
             '</div>';
         }
 
+        var itemVideoHtml = (item && item.videoUrl)
+          ? buildSingleVideoCardHtml({ url: item.videoUrl, title: item.title ? ("วิดีโอ: " + item.title) : "วิดีโอประกาศ" })
+          : "";
+
         return (
           '<article class="card announcement-card" data-ann-index="' + idx + '">' +
             '<div class="announcement-top-row">' +
@@ -513,6 +584,7 @@
             '<h3>' + escapeHtml(item.title || "") + '</h3>' +
             '<div class="announcement-body">' + formatReadableDetail(item.detail || "") + '</div>' +
             galleryHtml +
+            itemVideoHtml +
           '</article>'
         );
       }).join("");
@@ -675,7 +747,8 @@
           image1: p.queueImage,
           label1: p.queueLabel1 || "ตารางคิวรูปที่ 1",
           image2: p.queueImage2 || "",
-          label2: p.queueLabel2 || "ตารางคิวรูปที่ 2"
+          label2: p.queueLabel2 || "ตารางคิวรูปที่ 2",
+          videoUrl: p.queueVideoUrl || ""
         });
       } else if (p.queueImage2) {
         legacyList.push({
@@ -684,7 +757,8 @@
           image1: p.queueImage2,
           label1: p.queueLabel2 || "ตารางคิวรูปที่ 2",
           image2: "",
-          label2: ""
+          label2: "",
+          videoUrl: p.queueVideoUrl || ""
         });
       }
       return legacyList;
@@ -735,11 +809,15 @@
           : "";
 
         var gridClass = (img1 && img2) ? "queue-dual-grid" : "queue-single-grid";
+        var qVideoHtml = grp.videoUrl
+          ? buildSingleVideoCardHtml({ url: grp.videoUrl, title: "วิดีโอแจ้งคิว: " + groupTitle })
+          : "";
 
         return (
           '<div class="queue-group-block">' +
             '<div class="queue-group-heading">' + groupTitle + '</div>' +
             '<div class="' + gridClass + '">' + (card1 + card2) + '</div>' +
+            qVideoHtml +
           '</div>'
         );
       }).join("");
@@ -755,7 +833,7 @@
     function getReviewSlides(data) {
       var list = Array.isArray(data.testimonials) ? data.testimonials : [];
       return list.filter(function (item) {
-        return item && ((item.image && String(item.image).trim()) || (item.text && String(item.text).trim()));
+        return item && ((item.image && String(item.image).trim()) || (item.text && String(item.text).trim()) || (item.videoUrl && String(item.videoUrl).trim()));
       });
     }
 
@@ -794,6 +872,9 @@
         var imgSrc = item.image ? String(item.image).trim() : "";
         var label = item.name ? escapeHtml(item.name) : ("รีวิวที่ " + (idx + 1));
         var caption = item.text ? escapeHtml(item.text) : "";
+        var revVideoHtml = item.videoUrl
+          ? buildSingleVideoCardHtml({ url: item.videoUrl, title: item.name ? ("วิดีโอรีวิว: " + item.name) : "วิดีโอรีวิวจากลูกดวง" })
+          : "";
 
         if (imgSrc) {
           return (
@@ -808,6 +889,7 @@
                       (caption ? '<p class="muted small">' + caption + '</p>' : '') +
                     '</figcaption>'
                   : '') +
+                revVideoHtml +
               '</figure>' +
             '</div>'
           );
@@ -816,8 +898,9 @@
         return (
           '<div class="review-slide">' +
             '<article class="card quote-card">' +
-              '<p class="quote-text">“' + caption + '”</p>' +
+              (caption ? '<p class="quote-text">“' + caption + '”</p>' : '') +
               '<div class="quote-author">— ' + label + '</div>' +
+              revVideoHtml +
             '</article>' +
           '</div>'
         );
@@ -914,11 +997,16 @@
       var srvContainer = document.getElementById("service-list");
       if (srvContainer) {
         srvContainer.innerHTML = (data.services || []).map(function (srv) {
+          var srvVideoHtml = (srv && srv.videoUrl)
+            ? buildSingleVideoCardHtml({ url: srv.videoUrl, title: srv.title ? ("วิดีโอ: " + srv.title) : "วิดีโอพิธีกรรม" })
+            : "";
+
           return (
             '<article class="card service-card">' +
               '<span class="service-note">' + escapeHtml(srv.note) + '</span>' +
               '<h3>' + escapeHtml(srv.title) + '</h3>' +
               '<div class="service-body">' + formatReadableDetail(srv.description || "") + '</div>' +
+              srvVideoHtml +
             '</article>'
           );
         }).join("");
@@ -936,7 +1024,7 @@
 
         var accessoryText = (info.accessory && String(info.accessory).trim())
           ? info.accessory
-          : (DEFAULT_ACCESSORIES_BY_DAY[dayName] || "ทองคำ, เงินแท้, อัญมณีมงคลประจำวัน");
+          : ((info.jewelry && String(info.jewelry).trim()) ? info.jewelry : (DEFAULT_ACCESSORIES_BY_DAY[dayName] || "ทองคำ, เงินแท้, อัญมณีมงคลประจำวัน"));
 
         document.querySelectorAll(".day-tab").forEach(function (btn) {
           btn.classList.toggle("active", btn.dataset.day === dayName);
@@ -1067,6 +1155,38 @@
         }
       );
     }
+  </script>
+
+  <script>
+    (function () {
+      document.addEventListener("pointermove", function (e) {
+        var target = e.target.closest(".card, .color-item, .queue-item-card, .social-item-row");
+        if (!target) return;
+        var rect = target.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+        var y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+        target.style.setProperty("--spot-x", x.toFixed(1) + "%");
+        target.style.setProperty("--spot-y", y.toFixed(1) + "%");
+      }, { passive: true });
+
+      var targets = document.querySelectorAll(".section-header, .card, .color-result-box, .booking-box");
+      targets.forEach(function (el) { el.classList.add("reveal-ready"); });
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("reveal-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+        targets.forEach(function (el) { io.observe(el); });
+      } else {
+        targets.forEach(function (el) { el.classList.add("reveal-visible"); });
+      }
+    })();
   </script>
 </body>
 </html>
