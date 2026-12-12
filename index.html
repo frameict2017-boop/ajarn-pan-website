@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261212b" />
+  <link rel="stylesheet" href="style.css?v=20261212c" />
 </head>
 <body class="public-page" id="top">
 
@@ -1039,6 +1039,10 @@
             '<div class="color-item accessory"><span>เครื่องประดับมงคล</span><strong>' + escapeHtml(accessoryText) + '</strong></div>' +
             '<div class="color-item avoid"><span>สีที่ควรเลี่ยง / กาลกิณี</span><strong>' + escapeHtml(info.avoid) + '</strong></div>' +
           '</div>';
+
+        if (typeof window.__mountAppleColorToolbar === "function") {
+          window.__mountAppleColorToolbar();
+        }
       }
 
       if (dayTabs) {
@@ -1087,6 +1091,10 @@
       renderSocialChannels(data);
       renderQueueSection(data);
       renderSectionVideos(data);
+
+      if (typeof window.__refreshAppleReveal === "function") {
+        window.__refreshAppleReveal();
+      }
     }
 
     var lightboxModal = document.getElementById("queue-lightbox");
@@ -1169,23 +1177,145 @@
         target.style.setProperty("--spot-y", y.toFixed(1) + "%");
       }, { passive: true });
 
-      var targets = document.querySelectorAll(".section-header, .card, .color-result-box, .booking-box");
-      targets.forEach(function (el) { el.classList.add("reveal-ready"); });
+      var io = ("IntersectionObserver" in window)
+        ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("reveal-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" })
+        : null;
 
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("reveal-visible");
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-
-        targets.forEach(function (el) { io.observe(el); });
-      } else {
-        targets.forEach(function (el) { el.classList.add("reveal-visible"); });
+      function refreshAppleReveal() {
+        var targets = document.querySelectorAll(".section-header, .card, .color-result-box, .booking-box");
+        targets.forEach(function (el) {
+          el.classList.add("reveal-ready");
+          if (io) {
+            io.observe(el);
+          } else {
+            el.classList.add("reveal-visible");
+          }
+        });
       }
+
+      window.__refreshAppleReveal = refreshAppleReveal;
+      refreshAppleReveal();
+
+      if (window.__appleWidgetsLoaded) return;
+      window.__appleWidgetsLoaded = true;
+
+      // 1. Scroll Progress Bar
+      var progressBar = document.createElement("div");
+      progressBar.className = "apple-scroll-progress";
+      document.body.prepend(progressBar);
+
+      // 2. Toast Notification
+      var toast = document.createElement("div");
+      toast.className = "apple-toast";
+      document.body.appendChild(toast);
+
+      var toastTimer = null;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      // 3. Back to Top Floating Button
+      var backTopBtn = document.createElement("button");
+      backTopBtn.type = "button";
+      backTopBtn.className = "apple-back-top";
+      backTopBtn.setAttribute("aria-label", "กลับขึ้นด้านบน");
+      backTopBtn.textContent = "↑";
+      backTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.body.appendChild(backTopBtn);
+
+      function updateScrollUI() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        progressBar.style.width = pct + "%";
+        backTopBtn.classList.toggle("visible", scrollTop > 360);
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 4. Quick Today Tab & Copy Auspicious Summary
+      function mountAppleColorToolbar() {
+        var colorBox = document.querySelector(".color-result-box");
+        var dayTabsWrap = document.querySelector(".day-tabs");
+        if (!colorBox || !dayTabsWrap || colorBox.querySelector(".color-toolbar")) return;
+
+        var toolbar = document.createElement("div");
+        toolbar.className = "color-toolbar";
+
+        var dayLabel = document.createElement("span");
+        dayLabel.className = "small muted";
+        dayLabel.textContent = "เลือกวันเพื่อดูสีมงคลและเครื่องประดับเสริมดวง";
+
+        var actions = document.createElement("div");
+        actions.className = "color-quick-actions";
+
+        var todayBtn = document.createElement("button");
+        todayBtn.type = "button";
+        todayBtn.className = "btn-outline-sm";
+        todayBtn.textContent = "วันนี้ตรงกับวันไหน";
+        todayBtn.addEventListener("click", function () {
+          var dayIndex = new Date().getDay();
+          var tabs = Array.from(dayTabsWrap.querySelectorAll(".day-tab"));
+          var targetTab = tabs[dayIndex];
+          if (targetTab) {
+            targetTab.click();
+            showToast("สลับไปยัง" + targetTab.textContent.trim() + "แล้ว");
+          }
+        });
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn-outline-sm";
+        copyBtn.textContent = "คัดลอกสีมงคล";
+        copyBtn.addEventListener("click", async function () {
+          var headingEl = colorBox.querySelector(".result-day-title");
+          var heading = headingEl ? headingEl.textContent.trim() : "สีมงคล";
+          var items = Array.from(colorBox.querySelectorAll(".color-item"))
+            .map(function (el) {
+              var sEl = el.querySelector("span");
+              var stEl = el.querySelector("strong");
+              var label = sEl ? sEl.textContent.trim() : "";
+              var val = stEl ? stEl.textContent.trim() : "";
+              return (label && val) ? ("• " + label + ": " + val) : "";
+            })
+            .filter(Boolean);
+
+          var textToCopy = heading + "\n" + items.join("\n");
+          try {
+            await navigator.clipboard.writeText(textToCopy);
+          } catch (e) {
+            var area = document.createElement("textarea");
+            area.value = textToCopy;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            document.body.removeChild(area);
+          }
+          showToast("คัดลอกข้อมูลสีมงคลเรียบร้อยแล้ว");
+        });
+
+        actions.append(todayBtn, copyBtn);
+        toolbar.append(dayLabel, actions);
+        colorBox.prepend(toolbar);
+      }
+
+      window.__mountAppleColorToolbar = mountAppleColorToolbar;
+      mountAppleColorToolbar();
     })();
   </script>
 </body>
